@@ -1,40 +1,40 @@
 # Bascule vers automachine.net
 
 Ce que l'on fait, dans l'ordre, le jour où le site remplace l'ancien sur le domaine définitif.
-Rien de ce document n'est à faire avant que l'hébergement Infomaniak soit souscrit et que le
-lot 2b (formulaire, courriel d'envoi, déploiement rsync, dépôt privé) soit livré.
 
-Périmètre rappelé : on ne touche ni au registrar, ni aux serveurs de courrier, ni à EX2,
-Mailinblack ou Microsoft 365. La seule modification DNS est celle qui pointe le site web
-vers Infomaniak, faite par le dirigeant sur les indications d'Infomaniak.
+Depuis le 17 décembre 2026, le site n'a plus de formulaire : il est entièrement statique.
+Ni script PHP, ni compte d'envoi, ni enregistrement SPF à modifier.
+
+Périmètre rappelé : on ne touche ni aux serveurs de courrier, ni à Mailinblack, ni à
+Microsoft 365. La migration du domaine et de l'ancien site chez Infomaniak est faite par le
+dirigeant.
 
 ## 1. Avant la bascule
 
-- [ ] Hébergement Infomaniak souscrit, site déployé dessus par rsync depuis GitHub Actions
-      (`docs/DEPLOIEMENT.md`), accessible par son adresse provisoire Infomaniak.
-- [ ] Dépôt passé en privé, relais OAuth PHP en place, connexion au CMS vérifiée.
-- [ ] `content/reglages/site.json` : adresse électronique renseignée (elle n'apparaît nulle
-      part tant que le dépôt est public), `formulaire_actif` à vrai une fois le PHP testé.
-- [ ] Un courriel de test envoyé par le formulaire, reçu, sans passer en indésirable.
+- [ ] Hébergement Infomaniak souscrit, utilisateur FTP / SSH créé, réglages renseignés dans
+      le dépôt (`docs/DEPLOIEMENT.md`) : le nouveau site arrive tout seul dans **son propre
+      dossier**, distinct de celui de l'ancien site.
+- [ ] Nouveau site vérifié par l'URL de prévisualisation d'Infomaniak.
 - [ ] Table des redirections ci-dessous validée par le dirigeant.
-- [ ] Copie de l'ancien site conservée (export de l'hébergeur actuel), au cas où.
+- [ ] Copie de l'ancien site conservée, au cas où.
 
 ## 2. Le jour même
 
-1. **Adresse du site** : dans `astro.config.mjs`, remplacer `SITE` par `https://automachine.net`.
-   Le plan du site, les adresses canoniques, les balises de partage et `robots.txt` en
-   découlent. Un commit, une publication.
-2. **DNS** : faire pointer `automachine.net` et `www.automachine.net` vers l'hébergement
-   Infomaniak, selon les valeurs données dans la console Infomaniak. Ne rien changer aux
-   enregistrements MX ni à ceux de Microsoft 365.
-3. **SPF** : ajouter l'inclusion Infomaniak à l'enregistrement SPF du domaine, pour que les
-   courriels du formulaire ne soient pas rejetés. La valeur exacte est fournie par
-   Infomaniak ; à recopier telle quelle, sans supprimer ce qui existe.
-4. **Certificat** : activer le certificat Let's Encrypt dans la console Infomaniak une fois le
-   DNS propagé, et forcer HTTPS.
-5. **Redirections** : le fichier `public/.htaccess` est publié avec le site. Vérifier une par
+1. **Dossier du site** : dans le Manager d'Infomaniak, faire servir `automachine.net` par le
+   dossier du nouveau site (FAQ Infomaniak n° 963, « modifier le dossier d'un site » :
+   `https://www.infomaniak.com/fr/support/faq/963`). Retour arrière possible à tout moment en
+   remettant l'ancien dossier.
+2. **DNS**, si le domaine ne pointe pas encore vers Infomaniak : faire pointer
+   `automachine.net` et `www.automachine.net` vers l'hébergement, selon les valeurs données
+   par Infomaniak. Ne rien changer aux enregistrements MX ni à ceux de Microsoft 365.
+3. **Certificat** : activer le certificat Let's Encrypt dans le Manager une fois le domaine
+   pointé, et forcer HTTPS.
+4. **Redirections** : le fichier `public/.htaccess` est publié avec le site. Vérifier une par
    une les adresses de la table ci-dessous : chacune doit répondre par une redirection
    permanente (code 301) vers la nouvelle page.
+
+L'adresse du site (`https://automachine.net`) est déjà celle de la version envoyée chez
+Infomaniak : rien à changer dans le code.
 
 ## 3. Après la bascule
 

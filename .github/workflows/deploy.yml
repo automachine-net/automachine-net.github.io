@@ -1,10 +1,21 @@
 # Déploiement automatique du site.
 #
-# Phase de test (lot 0) : construction avec Astro puis publication sur GitHub Pages.
-# À la bascule vers Infomaniak, l'étape de publication sera remplacée par un envoi rsync via SSH.
+# À chaque modification de la branche main (y compris celles enregistrées depuis le CMS), et
+# manuellement depuis l'onglet « Actions » de GitHub, deux publications partent en parallèle :
 #
-# Déclenché à chaque modification de la branche main (y compris celles enregistrées depuis le CMS),
-# et manuellement depuis l'onglet « Actions » de GitHub.
+# 1. GitHub Pages, l'adresse provisoire https://automachine-net.github.io/ ;
+# 2. Infomaniak, l'hébergement définitif, construit pour https://automachine.net. Cette
+#    publication est sautée tant que ses réglages ne sont pas renseignés dans le dépôt
+#    (Settings > Secrets and variables > Actions) :
+#      - variable INFOMANIAK_SERVEUR : nom du serveur FTP / SSH donné par Infomaniak
+#        (de la forme xxxx.ftp.infomaniak.com) ;
+#      - variable INFOMANIAK_UTILISATEUR : utilisateur FTP / SSH ;
+#      - variable INFOMANIAK_DOSSIER : dossier réservé au site sur l'hébergement, relatif à
+#        la racine de l'utilisateur. Son contenu est remplacé à chaque envoi : jamais un
+#        dossier qui contient autre chose (l'ancien site, par exemple) ;
+#      - variable INFOMANIAK_PROTOCOLE, facultative : sftp (par défaut) ou ftp ;
+#      - secret INFOMANIAK_MOT_DE_PASSE : mot de passe de cet utilisateur.
+#    Voir docs/DEPLOIEMENT.md.
 
 name: Déploiement
 
@@ -59,3 +70,58 @@ jobs:
       - name: Déployer
         id: deploiement
         uses: actions/deploy-pages@v5
+
+  infomaniak:
+    name: Envoyer chez Infomaniak
+    if: ${{ vars.INFOMANIAK_SERVEUR != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Construire pour automachine.net
+        run: npm run build
+        env:
+          SITE_URL: https://automachine.net
+
+      # lftp envoie le dossier dist/ par SFTP (ou FTP chiffré) et retire du serveur les
+      # fichiers qui n'existent plus dans le site. Peu de tentatives : Infomaniak bannit
+      # l'adresse d'une machine qui échoue trop souvent à se connecter.
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Envoyer
+        env:
+          SERVEUR: ${{ vars.INFOMANIAK_SERVEUR }}
+          UTILISATEUR: ${{ vars.INFOMANIAK_UTILISATEUR }}
+          DOSSIER: ${{ vars.INFOMANIAK_DOSSIER }}
+          PROTOCOLE: ${{ vars.INFOMANIAK_PROTOCOLE || 'sftp' }}
+          LFTP_PASSWORD: ${{ secrets.INFOMANIAK_MOT_DE_PASSE }}
+        run: |
+          case "$DOSSIER" in
+            '' | '/' | '.' | './' | '~' | '~/')
+              echo "INFOMANIAK_DOSSIER doit nommer un dossier réservé au site, pas la racine."
+              exit 1 ;;
+          esac
+          if [ -z "$UTILISATEUR" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "Il manque INFOMANIAK_UTILISATEUR ou le secret INFOMANIAK_MOT_DE_PASSE."
+            exit 1
+          fi
+          lftp -c "
+            set net:max-retries 2;
+            set net:timeout 30;
+            set sftp:auto-confirm yes;
+            set ftp:ssl-force true;
+            set ssl:verify-certificate yes;
+            open --env-password -u \"$UTILISATEUR\" $PROTOCOLE://$SERVEUR;
+            mirror --reverse --delete --parallel=4 --verbose=1 dist/ \"$DOSSIER\";
+          "

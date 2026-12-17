@@ -28,9 +28,21 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   ni Cloudflare Worker).
 - Hébergement : Infomaniak « Hébergement Web » mutualisé (HTML, CSS, JS, PHP, Python, MySQL).
   Pas de Node.js serveur. Dynamique = côté client ou script PHP minimal.
-- Déploiement : GitHub Actions construit à chaque modification et pousse sur Infomaniak
-  (rsync via SSH). Aucune étape manuelle.
-- Formulaire de contact : script PHP, SMTP authentifié via un compte mail Infomaniak dédié
+- Déploiement : GitHub Actions construit à chaque modification et pousse sur Infomaniak.
+  Aucune étape manuelle. **2026-12-17** : envoi par lftp (SFTP, ou FTP chiffré pour l'offre
+  Starter) plutôt que rsync, dont la présence chez Infomaniak n'est pas documentée ; mot de
+  passe FTP / SSH en secret GitHub, serveur, utilisateur et dossier en variables
+  (`docs/DEPLOIEMENT.md`). Envoi sauté tant que `INFOMANIAK_SERVEUR` est vide. Adresse du
+  site choisie au déploiement (`SITE_URL`) : `https://automachine.net` pour Infomaniak,
+  l'adresse provisoire pour GitHub Pages ; `robots.txt` produit par `src/pages/robots.txt.ts`.
+  Le nouveau site va dans **son propre dossier** de l'hébergement, jamais celui de l'ancien :
+  la bascule consiste à faire servir le domaine par ce dossier dans le Manager.
+- **Formulaire de contact supprimé (décision du dirigeant, 2026-12-17)**, pour une mise en
+  ligne rapide : la page Contact affiche le téléphone et l'adresse électronique en grand
+  (`src/components/Coordonnees.astro`, adresse dans `content/reglages/site.json`, publique
+  par choix du dirigeant). Plus de PHP, plus de compte d'envoi, plus de SPF à modifier.
+  Les lignes ci-dessous sur le formulaire ne s'appliquent plus.
+- ~~Formulaire de contact~~ (abandonné) : script PHP, SMTP authentifié via un compte mail Infomaniak dédié
   (`site@` ou `noreply@`), jamais Microsoft 365. Destinataires dans un JSON éditable dans le CMS.
   Anti-spam : champ piège + limitation de fréquence, pas de captcha externe. Aucun stockage.
   L'adresse d'envoi Infomaniak devra être ajoutée au SPF du domaine le jour de la bascule
@@ -381,3 +393,9 @@ suppression des maquettes, polices, images de partage, `BASCULE.md`, README).
   (formulaire de contact en PHP, compte mail d'envoi, Matomo et son rapport mensuel) reste
   donc en attente, ainsi que le relais OAuth PHP, le déploiement rsync et le passage du dépôt
   en privé. Ne pas relancer sur ce point : c'est au dirigeant de dire quand.
+- **2026-12-17 : mise en ligne chez Infomaniak décidée par le dirigeant**, qui migre lui-même
+  le domaine et l'ancien site. Objectif : un site autonome, publiable au plus vite sur
+  automachine.net. Formulaire supprimé (voir Architecture), envoi automatique vers
+  Infomaniak ajouté au workflow. Le dépôt reste public pour l'instant ; relais OAuth,
+  dépôt privé et Matomo ne sont pas nécessaires à la mise en ligne et restent à faire.
+  Projet cloné sur le PC du dirigeant dans `Documents\GitHub\automachine-net.github.io`.

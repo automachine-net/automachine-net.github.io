@@ -1,13 +1,41 @@
 # Déploiement
 
-Ce document explique ce qui se passe quand on enregistre une modification, où regarder si ça
-échoue, et comment modifier les destinataires des mails. Il est mis à jour au fil du projet.
+Ce document explique ce qui se passe quand on enregistre une modification, et où regarder si
+ça échoue. Il est mis à jour au fil du projet.
 
-## État actuel : phase de test sur GitHub Pages (depuis le 2 septembre 2026)
+## État actuel (17 décembre 2026)
 
 - Dépôt : `https://github.com/automachine-net/automachine-net.github.io` (public).
 - Site provisoire : `https://automachine-net.github.io/`.
-- Hébergement final Infomaniak : pas encore souscrit. Cette section sera remplacée à la bascule.
+- Hébergement définitif : Infomaniak, en cours de mise en place par le dirigeant. Le site est
+  entièrement statique (pas de formulaire, pas de PHP) : il suffit de copier les fichiers
+  produits par la construction dans un dossier de l'hébergement.
+
+## Envoi chez Infomaniak
+
+Le workflow envoie le site chez Infomaniak à chaque modification, en plus de GitHub Pages,
+dès que ses réglages sont renseignés dans le dépôt : onglet **Settings**, puis **Secrets and
+variables** > **Actions**.
+
+| Nom                       | Sorte    | Valeur                                                      |
+| ------------------------- | -------- | ----------------------------------------------------------- |
+| `INFOMANIAK_SERVEUR`      | variable | serveur FTP / SSH, de la forme `xxxx.ftp.infomaniak.com`    |
+| `INFOMANIAK_UTILISATEUR`  | variable | utilisateur FTP / SSH créé dans le Manager                  |
+| `INFOMANIAK_DOSSIER`      | variable | dossier réservé au nouveau site, par exemple `sites/nouveau` |
+| `INFOMANIAK_PROTOCOLE`    | variable | facultatif : `sftp` (par défaut) ou `ftp` (offre Starter)   |
+| `INFOMANIAK_MOT_DE_PASSE` | secret   | mot de passe de l'utilisateur FTP / SSH                     |
+
+- Tant que `INFOMANIAK_SERVEUR` est vide, l'envoi est sauté, sans erreur.
+- Le dossier est **remplacé** à chaque envoi : les fichiers qui ne font plus partie du site
+  sont effacés. Il doit être réservé au nouveau site, jamais celui de l'ancien.
+- Le site construit pour Infomaniak a pour adresse `https://automachine.net` (adresses
+  canoniques, plan du site, robots.txt). Celui de GitHub Pages garde l'adresse provisoire.
+- Infomaniak bannit l'adresse d'une machine qui échoue trop souvent à se connecter : le
+  workflow ne fait que deux tentatives. En cas d'échec répété, vérifier l'utilisateur et le
+  mot de passe avant de relancer.
+- Pour voir le site avant que le domaine pointe vers Infomaniak : URL de prévisualisation,
+  offres payantes seulement (FAQ Infomaniak n° 2060 :
+  `https://www.infomaniak.com/fr/support/faq/2060`).
 
 ## Ce qui se passe quand on enregistre
 
@@ -16,8 +44,8 @@ Ce document explique ce qui se passe quand on enregistre une modification, où r
 2. GitHub Actions lance automatiquement le workflow « Déploiement »
    (fichier `.github/workflows/deploy.yml`).
 3. Le workflow installe Node.js, construit le site avec Astro, puis publie le dossier `dist/`
-   sur GitHub Pages.
-4. Deux à trois minutes plus tard, le site provisoire affiche la modification.
+   sur GitHub Pages et, si ses réglages sont renseignés, l'envoie chez Infomaniak.
+4. Deux à trois minutes plus tard, le site affiche la modification.
 
 Aucune étape manuelle. Il n'y a rien à faire d'autre qu'enregistrer.
 
@@ -37,17 +65,6 @@ Aucune étape manuelle. Il n'y a rien à faire d'autre qu'enregistrer.
 
 Onglet **Actions** du dépôt, workflow « Déploiement » dans la colonne de gauche, bouton
 **Run workflow**, puis **Run workflow** à nouveau pour confirmer.
-
-## Destinataires des mails
-
-Pas encore en place : le formulaire de contact et le rapport Matomo arrivent avec
-l'hébergement Infomaniak (lot 2). Tant que le dépôt est public, aucune adresse mail n'y est
-stockée.
-
-## Note pour le jour de la bascule
-
-L'adresse d'envoi Infomaniak du formulaire de contact devra être ajoutée à l'enregistrement
-SPF du domaine `automachine.net`. Voir `docs/BASCULE.md`.
 
 ## Fichiers publiés avec le site, utiles seulement chez Infomaniak
 

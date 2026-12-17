@@ -8,9 +8,11 @@ import sitemap from '@astrojs/sitemap';
 // écartée des moteurs et retirée du plan du site, sans liste à tenir (voir le fichier).
 import chantier from './src/integrations/chantier.mjs';
 
-// Adresse du site. Elle sert aux adresses canoniques, aux balises de partage et au plan du site.
-// À changer le jour de la bascule vers le domaine définitif (voir docs/BASCULE.md).
-const SITE = 'https://automachine-net.github.io';
+// Adresse du site. Elle sert aux adresses canoniques, aux balises de partage, au plan du site
+// et à robots.txt. Elle est choisie au déploiement (variable SITE_URL) : le même code est
+// construit pour l'adresse provisoire de GitHub Pages et pour automachine.net chez
+// Infomaniak (voir .github/workflows/deploy.yml). Sans variable, adresse provisoire.
+const SITE = process.env.SITE_URL || 'https://automachine-net.github.io';
 
 /**
  * Pages écrites en dur dans src/pages/ qui ne doivent pas être référencées.
