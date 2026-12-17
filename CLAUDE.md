@@ -137,7 +137,10 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   propre site, #2A7288). Restent possibles : Norelem, Misumi.
 - **Ton des textes (2026-12-17)** : professionnel et vendeur, phrases courtes, peu de
   texte. Pas de longues listes à puces dans un bloc « texte » : utiliser le bloc « cartes »
-  (étapes numérotées, compétences, secteurs). Atout à mettre en avant : ceux qui conçoivent
+  (étapes numérotées, compétences, secteurs). **Trois formes distinctes** (2026-12-17, filets identiques
+  jugés « brouillons », « on ne sait pas où on est ») : étapes en frise de pastilles
+  numérotées reliées par un trait, secteurs en pictogrammes centrés dans une pastille, autres
+  cartes en tuiles (aplats). Plus de filet au-dessus des cartes. Atout à mettre en avant : ceux qui conçoivent
   la machine sont ceux qui la construisent (« monte » jugé familier). L'avantage réel est la
   continuité de la conception à la mise au point (« entre les plans et la fabrication »
   refusé). **Textes des machines : rien de générique** (dossier remis au client, carters,
