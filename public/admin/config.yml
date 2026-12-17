@@ -196,6 +196,37 @@ collections:
                   - { name: legende, label: Légende, widget: string }
               - *fond
 
+          # ------------------------------------------------ Cartes
+          - name: cartes
+            label: Cartes (étapes, compétences, secteurs)
+            summary: '[{{fields.fond}}] Cartes — {{fields.titre}}'
+            fields:
+              - { name: titre, label: Titre, widget: string, required: false }
+              - { name: introduction, label: Introduction (une ou deux phrases), widget: text, required: false }
+              - name: numerotees
+                label: Cartes numérotées (étapes)
+                widget: boolean
+                required: false
+                default: false
+              - name: secteurs
+                label: Afficher les secteurs servis
+                widget: boolean
+                required: false
+                default: false
+                hint: Coché, le bloc affiche les secteurs (Réglages > Secteurs) avec leurs pictogrammes, à la place des cartes ci-dessous.
+              - name: cartes
+                label: Cartes
+                label_singular: Carte
+                widget: list
+                required: false
+                collapsed: true
+                summary: '{{fields.titre}}'
+                hint: Un titre court et une ou deux phrases par carte.
+                fields:
+                  - { name: titre, label: Titre, widget: string }
+                  - { name: texte, label: Texte, widget: text, required: false }
+              - *fond
+
           # ------------------------------------------------ Machines
           - name: fiche-machine
             label: Cartes de machines

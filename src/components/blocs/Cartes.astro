@@ -1,0 +1,146 @@
+---
+// Bloc « cartes ». Un titre, une phrase d'introduction et des cartes de quelques mots :
+// étapes numérotées, compétences, ou secteurs servis (pris dans
+// content/reglages/secteurs.json, avec leurs pictogrammes).
+// Ajouté le 2026-12-17 : en liste à puces dans un bloc « texte », ces contenus faisaient une
+// longue colonne de texte gris, jugée pénible à lire par le dirigeant. En cartes, on les
+// parcourt d'un coup d'œil.
+import { typo } from '../../scripts/typographie';
+import { classeFond as classeFond_ } from '../../scripts/blocs';
+import reglagesSecteurs from '../../../content/reglages/secteurs.json';
+import IconeSecteur from '../IconeSecteur.astro';
+
+export interface BlocCartes {
+	type: 'cartes';
+	titre?: string;
+	introduction?: string;
+	numerotees?: boolean;
+	secteurs?: boolean;
+	cartes?: { titre: string; texte?: string }[];
+	fond?: 'blanc' | 'clair' | 'sombre';
+}
+
+const { bloc } = Astro.props as { bloc: BlocCartes };
+const classeFond = classeFond_(bloc.fond);
+
+const cartes: { titre: string; texte?: string; secteur?: string }[] = bloc.secteurs
+	? reglagesSecteurs.secteurs.map((s) => ({ titre: s.nom, texte: s.description, secteur: s.slug }))
+	: (bloc.cartes ?? []);
+
+// Nombre de colonnes choisi d'après le nombre de cartes, pour éviter une carte orpheline
+// sur la dernière rangée : 4 → une rangée de 4, 5 → 3 + 2, 6 → 3 + 3, 7 → 4 + 3.
+const n = cartes.length;
+const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 || n === 5 ? 3 : 4;
+const style = `--colonnes: ${colonnes}`;
+---
+
+<section class={`bloc ${classeFond}`}>
+	<div class="bloc__interieur">
+		{bloc.titre && <h2>{typo(bloc.titre)}</h2>}
+		{bloc.introduction && <p class="cartes__intro">{typo(bloc.introduction)}</p>}
+		{
+			(() => {
+				const elements = cartes.map((c) => (
+					<li class="carte">
+						{c.secteur && (
+							<span class="carte__icone">
+								<IconeSecteur secteur={c.secteur} taille={44} />
+							</span>
+						)}
+						<h3 class="carte__titre">{typo(c.titre)}</h3>
+						{c.texte && <p class="carte__texte">{typo(c.texte)}</p>}
+					</li>
+				));
+				// Étapes : liste ordonnée, les lecteurs d'écran annoncent l'ordre.
+				return bloc.numerotees ? (
+					<ol class="cartes cartes--numerotees" style={style}>
+						{elements}
+					</ol>
+				) : (
+					<ul class="cartes" style={style}>
+						{elements}
+					</ul>
+				);
+			})()
+		}
+	</div>
+</section>
+
+<style>
+	.cartes__intro {
+		max-width: var(--mesure);
+		font-size: 1.1rem;
+		margin: -0.25rem 0 2.5rem;
+	}
+
+	.cartes {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+		gap: 2.5rem 2.5rem;
+	}
+	@media (max-width: 60rem) {
+		.cartes {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 36rem) {
+		.cartes {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+	}
+
+	/* Un filet bleu clair au-dessus de chaque carte : c'est lui qui structure la rangée, pas
+	   un cadre. Le bleu clair n'est ici qu'un décor, jamais un texte. */
+	.carte {
+		padding-top: 1.25rem;
+		border-top: 2px solid var(--bleu-clair);
+	}
+	.carte__titre {
+		font-size: 1.2rem;
+		margin: 0 0 0.5rem;
+	}
+	.carte__texte {
+		margin: 0;
+		font-size: 0.95rem;
+		line-height: 1.55;
+	}
+	.carte__icone {
+		display: block;
+		color: var(--bleu);
+		margin-bottom: 0.75rem;
+	}
+
+	/* Numéros des étapes, en grand. Bleu profond : 4,75:1 sur blanc, 4,3:1 sur le gris clair,
+	   au-dessus du seuil de 3:1 des grands caractères. */
+	.cartes--numerotees {
+		counter-reset: carte;
+	}
+	.cartes--numerotees .carte {
+		counter-increment: carte;
+	}
+	.cartes--numerotees .carte::before {
+		content: counter(carte, decimal-leading-zero);
+		display: block;
+		font-family: var(--titres);
+		font-weight: 700;
+		font-size: 2.5rem;
+		line-height: 1;
+		color: var(--bleu);
+		margin-bottom: 0.75rem;
+	}
+
+	.bloc--sombre .carte {
+		border-top-color: rgba(255, 255, 255, 0.25);
+	}
+	.bloc--sombre .carte__texte {
+		color: rgba(255, 255, 255, 0.85);
+	}
+	.bloc--sombre .carte__icone,
+	.bloc--sombre .cartes--numerotees .carte::before {
+		color: var(--bleu-clair);
+	}
+</style>

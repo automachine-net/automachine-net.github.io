@@ -16,6 +16,11 @@ export interface BlocClients {
 const { bloc } = Astro.props as { bloc: BlocClients };
 const classeFond = classeFond_(bloc.fond);
 const reglages = bloc.liste === 'marques' ? reglagesMarques : reglagesClients;
+// Toujours par ordre alphabétique (décision du dirigeant, 2026-12-17), quel que soit l'ordre
+// dans lequel les logos ont été ajoutés dans le CMS.
+const logos = [...reglages.clients].sort((a, b) =>
+	a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' })
+);
 // « ?? » laissait passer la chaîne vide que le CMS enregistre quand le champ n'est pas
 // rempli, et le titre disparaissait. « || » retombe bien sur le titre par défaut.
 const titre = bloc.titre || reglages.titre;
@@ -26,7 +31,7 @@ const titre = bloc.titre || reglages.titre;
 		<h2 class="clients__titre">{titre}</h2>
 		<ul class={bloc.liste === 'marques' ? 'clients clients--marques' : 'clients'}>
 			{
-				reglages.clients.map((c) => (
+				logos.map((c) => (
 					<li>
 						<img
 							src={c.logo}
@@ -81,13 +86,28 @@ const titre = bloc.titre || reglages.titre;
 		height: 3.75rem;
 		object-fit: contain;
 	}
+	/* Plusieurs logos clients sont fournis sur fond blanc opaque : sur un fond gris clair,
+	   ils formaient des carrés blancs. Le mode « produit » rend le blanc invisible sur un
+	   fond clair sans modifier les logos. Jamais sur fond sombre, où il les éteindrait. */
+	.bloc:not(.bloc--sombre) .clients img {
+		mix-blend-mode: multiply;
+	}
 
 	/* Les logos des marques sont des bandeaux allongés (jusqu'à six fois plus larges que
 	   hauts), rognés au plus près. Des cases plus larges et moins hautes : chaque logo
-	   occupe la largeur de sa case au lieu de rétrécir dans un carré. */
+	   occupe la largeur de sa case au lieu de rétrécir dans un carré. Rangées centrées et
+	   limitées à quatre cases, pour que sept logos se répartissent en quatre et trois plutôt
+	   qu'en six et un. */
 	.clients--marques {
-		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-		gap: 2.5rem 2.5rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 2.5rem;
+		max-width: 48rem;
+		margin-inline: auto;
+	}
+	.clients--marques li {
+		flex: 0 1 10rem;
 	}
 	.clients--marques img {
 		height: 2.5rem;

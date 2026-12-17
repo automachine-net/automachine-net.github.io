@@ -33,9 +33,9 @@ blocs:
     lien_libelle: Découvrir l’entreprise
     lien_url: /entreprise
     texte: |-
-      Depuis 2011, Automachine conçoit et réalise des machines spéciales pour l’industrie, la recherche et des secteurs spécialisés.
+      Depuis 2011, Automachine conçoit et réalise des machines spéciales pour l’industrie, la recherche, l’agriculture et le tertiaire.
 
-      Mécanique, automatisme, robotique, électrotechnique : l’équipe réunit sous le même toit les compétences nécessaires pour transformer un besoin précis en machine fiable, adaptée à son environnement.
+      Mécanique, automatisme, robotique, électrotechnique : toutes les compétences sont réunies dans une seule équipe, et celui qui dessine la machine est celui qui la monte. Votre besoin devient une machine fiable, sans perte d’information en route.
 
       Cette exigence s’est traduite en 2023 par l’obtention des certifications **ISO 9001** et **ISO 14001**. Les méthodes de travail qu’elles ont installées sont restées les nôtres.
     fond: sombre

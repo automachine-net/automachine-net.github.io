@@ -1,105 +1,84 @@
 ---
 libelle: Entreprise
 titre: Entreprise
-description: Automachine, conception et fabrication de machines spéciales près de Tours depuis 2011. Méthode, savoir-faire, secteurs servis.
+description: Automachine conçoit et fabrique des machines spéciales près de Tours depuis 2011. Celui qui dessine la machine est celui qui la monte.
 blocs:
   - type: hero
     surtitre: L’entreprise
-    titre: Une équipe qui conçoit et fabrique sous le même toit
-    chapeau: Le bureau d’études et l’atelier sont au même endroit. Celui qui dessine la machine voit celui qui la monte, et inversement. C’est ce qui permet de corriger vite et de tenir les délais sur des pièces uniques.
-
-  - type: texte
-    fond: blanc
-    titre: Notre histoire
-    texte: |
-      L’entreprise est créée le 10 mars 2011 sous le nom de **Sourcitem**. Elle devient
-      **Automachine** en 2017, un nom qui dit ce qu’elle fait : des machines, automatisées.
-
-      Le siège est à Rochecorbon, aux portes de Tours, en Indre-et-Loire. L’activité n’a pas
-      changé de nature depuis le début : concevoir et fabriquer des équipements que le marché
-      ne propose pas, pour des clients qui vont de la PME au grand groupe industriel et aux
-      organismes de recherche.
-
-  - type: texte
-    fond: clair
-    titre: De l’idée à la machine en service
-    texte: |
-      Une machine spéciale est un exemplaire unique. On ne peut pas la corriger sur la série
-      suivante : elle doit être juste du premier coup. Notre façon de travailler découle
-      entièrement de cette contrainte.
-
-      1. **Étudier.** Avant de dessiner quoi que ce soit, nous regardons ce que vous faites
-         aujourd’hui. Nous pouvons aussi intervenir en amont seuls : étude de faisabilité,
-         rédaction du cahier des charges fonctionnel, préparation d’un brevet.
-      2. **Concevoir.** Mécanique, électricité, automatisme et sécurité sont menés ensemble,
-         pas l’un après l’autre. L’analyse des risques se fait pendant la conception, pas
-         après coup.
-      3. **Fabriquer et essayer.** L’atelier monte la machine et la fait tourner chez nous
-         avant qu’elle parte.
-      4. **Mettre en service.** Nous installons, réglons et formons vos opérateurs sur site.
-
-      Chaque machine neuve part avec sa déclaration de conformité, son marquage CE et sa
-      notice d’instructions. Elle reste ensuite connue de ceux qui l’ont conçue : réglages et
-      évolutions se traitent avec la même équipe.
-
-      Nous intervenons aussi sur des machines existantes, y compris celles que nous n’avons
-      pas construites : rétrofit, modification, mise aux normes.
+    titre: Celui qui dessine votre machine est celui qui la monte
+    chapeau: Pas de relais entre un bureau d’études et un atelier, pas d’information perdue en route. Chaque choix de conception est fait par quelqu’un qui devra le réaliser de ses mains. C’est notre meilleure garantie d’une machine juste du premier coup.
 
   - type: texte-image
     fond: blanc
-    titre: Six métiers dans la même équipe
+    titre: Depuis 2011, près de Tours
     position_image: droite
     image: /images/contenu/atelier-assemblage.jpg
     image_alt: Installation d’une machine dans un hall d’essais. Le bâti est suspendu au palan pendant qu’un membre de l’équipe contrôle sa position au mètre ruban.
     texte: |
-      - **Mécanique.** Conception 3D, calcul par éléments finis, plans de fabrication.
-      - **Automatisme.** Asservissements de position, de vitesse, de débit, et réglage des
-        boucles de régulation.
-      - **Robotique.** Robots polyarticulés et cartésiens, intégrés et livrés en état de
-        marche.
-      - **Électrotechnique.** Distribution d’énergie, commande des moteurs et des
-        actionneurs, armoires électriques.
-      - **Supervision.** Interfaces opérateur lisibles par ceux qui s’en servent tous les
-        jours.
-      - **Sécurité.** Analyse des risques, protections adaptées à la machine et à son
-        environnement.
+      Fondée en 2011 sous le nom de Sourcitem, devenue Automachine en 2017, l’entreprise
+      conçoit et fabrique à Rochecorbon des machines que le marché ne propose pas.
 
-  - type: texte
-    titre: Qualité et environnement
+      PME, grands groupes industriels, organismes de recherche : nos clients arrivent avec
+      un besoin précis et repartent avec une machine unique, mise en service chez eux.
+
+  - type: cartes
     fond: clair
-    texte: |
-      En 2023, Automachine a obtenu de l’AFNOR les certifications ISO 9001 et ISO 14001 pour
-      la conception et la fabrication de machines spéciales.
+    titre: De l’idée à la machine en service
+    introduction: Une machine spéciale n’a pas de deuxième version. Elle doit être juste du premier coup.
+    numerotees: true
+    cartes:
+      - titre: Étudier
+        texte: 'Nous partons de votre opération réelle. Faisabilité, cahier des charges, brevet : nous intervenons aussi seuls, en amont.'
+      - titre: Concevoir
+        texte: Mécanique, électricité, automatisme et sécurité avancent ensemble. Les risques sont analysés dès les premiers plans.
+      - titre: Fabriquer et essayer
+        texte: La machine est montée et mise en route dans notre atelier avant de partir chez vous.
+      - titre: Mettre en service
+        texte: Installation, réglages, formation de vos opérateurs. Déclaration de conformité, marquage CE et notice fournis.
 
-      Les méthodes de travail mises en place à cette occasion sont restées les nôtres.
+  - type: cartes
+    fond: blanc
+    titre: Six métiers, une seule équipe
+    introduction: 'Les mêmes compétences remettent à niveau vos machines existantes, même construites par d’autres : rétrofit, modification, mise aux normes.'
+    cartes:
+      - titre: Mécanique
+        texte: Conception 3D et calcul par éléments finis, pour des machines robustes et précises.
+      - titre: Automatisme
+        texte: Asservissements de position, de vitesse et de débit, réglage des boucles de régulation.
+      - titre: Robotique
+        texte: Robots polyarticulés et cartésiens, intégrés et livrés clés en main.
+      - titre: Électrotechnique
+        texte: Distribution d’énergie, commande des moteurs et des actionneurs, armoires électriques.
+      - titre: Supervision
+        texte: Des interfaces opérateur claires, sur Wonderware, Siemens WinCC ou ABB 800xA.
+      - titre: Sécurité
+        texte: Analyse des risques avec un outil dédié, protections adaptées à chaque machine.
 
   - type: texte
+    fond: sombre
+    titre: Qualité et environnement
+    texte: |
+      En 2023, Automachine a obtenu de l’AFNOR les certifications **ISO 9001** et
+      **ISO 14001** pour la conception et la fabrication de machines spéciales. Les méthodes
+      mises en place à cette occasion structurent toujours notre travail.
+
+  - type: cartes
     fond: blanc
     titre: Les secteurs que nous servons
-    texte: |
-      Nos machines partent dans des contextes très différents. Ce qui les relie, c’est la
-      commande : un besoin précis, un exemplaire, et une exigence de fiabilité qui ne souffre
-      pas d’à-peu-près.
-
-      - **Industrie.** Lignes de production, postes d’assemblage, manutention, conditionnement.
-      - **Agriculture.** Équipements adaptés aux contraintes du terrain et des matières vivantes.
-      - **Recherche.** Bancs et machines de laboratoire construits à l’unité, pour des
-        protocoles que rien d’existant ne permet de mener.
-      - **Bancs de test.** Mise en charge, mesure, acquisition et restitution des résultats.
-      - **Tertiaire et grand public.** Bornes et dispositifs interactifs destinés à un public
-        non formé, donc à toute épreuve.
+    introduction: Un besoin précis, un exemplaire unique, aucune place pour l’à-peu-près.
+    secteurs: true
 
   - type: clients
     fond: clair
 
   - type: clients
     liste: marques
-    fond: blanc
+    fond: clair
 
   - type: appel
-    fond: clair
-    titre: Travaillons ensemble
-    texte: Décrivez-nous votre besoin. Nous vous dirons franchement si c’est un sujet pour nous.
+    fond: blanc
+    titre: Un projet de machine ?
+    texte: Décrivez-nous votre besoin. Nous vous dirons franchement si nous sommes les bons interlocuteurs.
     lien_libelle: Nous contacter
     lien_url: /contact
 ---

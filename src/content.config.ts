@@ -151,6 +151,19 @@ const bloc = z.discriminatedUnion('type', [
 		.strict(),
 	z
 		.object({
+			type: z.literal('cartes'),
+			titre: z.string().optional(),
+			introduction: z.string().optional(),
+			numerotees: z.boolean().optional(),
+			secteurs: z.boolean().optional(),
+			cartes: z
+				.array(z.object({ titre: z.string(), texte: z.string().optional() }).strict())
+				.optional(),
+			fond,
+		})
+		.strict(),
+	z
+		.object({
 			type: z.literal('clients'),
 			titre: z.string().optional(),
 			liste: z.enum(['clients', 'marques']).optional(),

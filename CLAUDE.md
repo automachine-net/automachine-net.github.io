@@ -108,10 +108,19 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   afficher les logos AFAQ (marque réservée aux certificats valides).
 - **Logos clients (2026-09-02)** : droit d'usage confirmé par le dirigeant pour Airbus, SNCF,
   EDF, CEA, Faiveley Transport, Filtratech et Yoteq. Section « Ils nous ont fait confiance ».
-- **Logos des marques (2026-12-17, demandé par le dirigeant)** : Siemens, ABB, Schneider
-  Electric, Wago, Unitronics, Fanuc, Fusion 360, CATIA, SolidWorks, repris des ressources
-  graphiques d'Automachine (page « moyens utilisés » de l'ancien site). Liste dans
-  `content/reglages/marques.json`, affichée par le bloc de logos avec `liste: marques`.
+  **2026-12-17** : le dirigeant remplace Filtratech par l'ESRF (logo tiré de la lettre de
+  l'appel d'offres, dossier client ESRF). Logos toujours triés par ordre alphabétique, par
+  le code (`Clients.astro`), quel que soit l'ordre du fichier.
+- **Logos des marques (2026-12-17, demandé par le dirigeant)** : ABB, Fanuc, Fusion 360,
+  Schneider Electric, Siemens, Unitronics, Wago, repris des ressources graphiques
+  d'Automachine (page « moyens utilisés » de l'ancien site). CATIA et SolidWorks retirés à
+  sa demande. Liste dans `content/reglages/marques.json`, affichée par le bloc de logos avec
+  `liste: marques`. Marques les plus présentes dans les dossiers clients, proposées en
+  complément (logos à se procurer) : Festo, Stäubli, Norelem, KUKA, Keyence, Misumi.
+- **Ton des textes (2026-12-17)** : professionnel et vendeur, phrases courtes, peu de
+  texte. Pas de longues listes à puces dans un bloc « texte » : utiliser le bloc « cartes »
+  (étapes numérotées, compétences, secteurs). Atout à mettre en avant : chez Automachine,
+  celui qui dessine la machine est celui qui la monte.
 - **Passe commune page par page (2026-12-17)** : l'ancien site sert de source de contenu,
   jamais de modèle ; on reprend ce qui est utile, réécrit, et on retire ce qui n'apporte
   rien. Le dirigeant ne veut pas de l'engagement « machines à impact positif depuis 2022 ».
