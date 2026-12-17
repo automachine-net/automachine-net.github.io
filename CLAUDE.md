@@ -160,7 +160,11 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   gauche du contenu, contenu juste en dessous, jamais centré dans une colonne étroite avec de
   grands vides : « le bordel », « perdu au milieu de rien »), **dans un bandeau gris clair**
   qui marque le passage au contenu (bloc d'en-tête : champ `fond`, gris clair par défaut,
-  blanc sur l'accueil) ; pas de filets entre sections (Réalisations : fonds alternés) ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
+  blanc sur l'accueil) ; pas de filets entre sections (Réalisations : fonds alternés) ;
+  **jamais un titre seul dans une bande vide** (jugé « bizarre », « stagiaire ») : sur
+  L'entreprise, le haut de page est une ouverture (titre, accroche, texte, photo à droite :
+  champ « image » du bloc d'en-tête) ; sur Nos réalisations, titre sur fond blanc collé à la
+  première machine ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
   page (masse sombre) : appels de fin en fond clair. Pied de page sans logo. Logo de
   l'en-tête avec « SPÉCIALES » en orange (`avec-texte-orange.svg`). Carrousel : flèches à
   cheval sur le bord des cartes coupées. LinkedIn de la page Contact au nom du gérant, en

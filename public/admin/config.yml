@@ -114,6 +114,17 @@ collections:
                 hint: >-
                   Gris clair par défaut : le haut de la page forme un bandeau, distinct du contenu
                   qui suit. Blanc sur l'accueil.
+              - name: image
+                label: Image à droite
+                widget: image
+                required: false
+                hint: >-
+                  Facultative. Le titre et le texte passent à gauche, l'image à droite : le haut
+                  de la page devient une vraie ouverture (page Entreprise).
+              - name: image_alt
+                label: Description de l'image
+                widget: string
+                required: false
 
           # ------------------------------------------------ Texte
           - name: texte

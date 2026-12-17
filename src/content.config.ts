@@ -28,6 +28,8 @@ const bloc = z.discriminatedUnion('type', [
 			lien_secondaire_url: z.string().optional(),
 			afficher_secteurs: z.boolean().optional(),
 			titre_principal: z.boolean().optional(),
+			image: z.string().optional(),
+			image_alt: z.string().optional(),
 			fond,
 		})
 		.strict(),

@@ -32,7 +32,10 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 
 	{
 		machines.map((m, i) => (
-			<section class={`machine ${i % 2 === 1 ? 'machine--inverse' : ''}`} id={m.id}>
+			<section
+				class={`machine ${i % 2 === 1 ? 'machine--inverse' : ''} ${i === 0 ? 'machine--premiere' : ''}`}
+				id={m.id}
+			>
 				<div class="machine__interieur">
 					<div class={`machine__visuel ${estPhoto(m.data.image) ? 'machine__visuel--photo' : ''}`}>
 						{m.data.image ? (
@@ -144,13 +147,22 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 		/* L'en-tête collé en haut ne masque pas la machine visée par un lien de l'accueil. */
 		scroll-margin-top: 6rem;
 	}
+	/* La première machine suit le titre de la page sans vide, sur le même fond blanc, comme
+	   les vignettes de la page Outils sous leur titre. */
+	.machine--premiere {
+		padding-top: 0;
+	}
 	.machine__interieur {
 		max-width: var(--largeur);
 		margin: 0 auto;
 		display: grid;
 		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 		gap: clamp(1.5rem, 4vw, 3rem);
-		/* En haut et non au centre : ouvrir le détail ne fait pas bouger l'image. */
+		/* Texte centré face à l'image ; en haut dès que le détail est ouvert, pour que l'image
+		   ne bouge pas quand le texte s'allonge. */
+		align-items: center;
+	}
+	.machine__interieur:has(.detail[open]) {
 		align-items: start;
 	}
 	@media (max-width: 860px) {
@@ -177,12 +189,16 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 		width: 100%;
 		aspect-ratio: 900 / 620;
 		background: var(--gris-clair);
-		border: 1px solid var(--gris-moyen);
 		border-radius: var(--rayon);
 		/* Les rendus sont détourés : les inscrire en entier plutôt que les rogner. */
 		object-fit: contain;
 		padding: 1rem;
 		box-sizing: border-box;
+	}
+	/* Rendu détouré sur une section grise : fond blanc derrière lui. */
+	.machine--inverse .machine__visuel img,
+	.machine--inverse .machine__visuel canvas {
+		background: var(--blanc);
 	}
 	/* Les photos remplissent le cadre, sans marge intérieure. */
 	.machine__visuel--photo img {

@@ -5,4 +5,5 @@ description: 'Réalisations d''Automachine, concepteur et fabricant de machines 
 blocs:
   - type: hero
     titre: Nos réalisations
+    fond: blanc
 ---
