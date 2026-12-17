@@ -115,8 +115,10 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   Schneider Electric, Siemens, Unitronics, Wago, repris des ressources graphiques
   d'Automachine (page « moyens utilisés » de l'ancien site). CATIA et SolidWorks retirés à
   sa demande. Liste dans `content/reglages/marques.json`, affichée par le bloc de logos avec
-  `liste: marques`. Marques les plus présentes dans les dossiers clients, proposées en
-  complément (logos à se procurer) : Festo, Stäubli, Norelem, KUKA, Keyence, Misumi.
+  `liste: marques`. Ajoutées le même jour à sa demande, parce qu'elles reviennent le plus
+  dans les dossiers clients : Festo, Keyence, KUKA, Stäubli (SVG pris sur leurs sites
+  officiels ; Stäubli n'y publie qu'une version blanche, recolorée dans le bleu-vert de son
+  propre site, #2A7288). Restent possibles : Norelem, Misumi.
 - **Ton des textes (2026-12-17)** : professionnel et vendeur, phrases courtes, peu de
   texte. Pas de longues listes à puces dans un bloc « texte » : utiliser le bloc « cartes »
   (étapes numérotées, compétences, secteurs). Atout à mettre en avant : ceux qui conçoivent

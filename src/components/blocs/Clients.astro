@@ -24,12 +24,18 @@ const logos = [...reglages.clients].sort((a, b) =>
 // « ?? » laissait passer la chaîne vide que le CMS enregistre quand le champ n'est pas
 // rempli, et le titre disparaissait. « || » retombe bien sur le titre par défaut.
 const titre = bloc.titre || reglages.titre;
+// Marques : rangées équilibrées, six logos au plus par rangée (11 → 6 + 5, 7 → 4 + 3).
+const rangees = Math.ceil(logos.length / 6) || 1;
+const parRangee = Math.ceil(logos.length / rangees) || 1;
 ---
 
 <section class={`bloc ${classeFond}`}>
 	<div class="bloc__interieur">
 		<h2 class="clients__titre">{titre}</h2>
-		<ul class={bloc.liste === 'marques' ? 'clients clients--marques' : 'clients'}>
+		<ul
+			class={bloc.liste === 'marques' ? 'clients clients--marques' : 'clients'}
+			style={bloc.liste === 'marques' ? `--par-rangee: ${parRangee}` : undefined}
+		>
 			{
 				logos.map((c) => (
 					<li>
@@ -97,15 +103,15 @@ const titre = bloc.titre || reglages.titre;
 
 	/* Les logos des marques sont des bandeaux allongés (jusqu'à six fois plus larges que
 	   hauts), rognés au plus près. Des cases plus larges et moins hautes : chaque logo
-	   occupe la largeur de sa case au lieu de rétrécir dans un carré. Rangées centrées et
-	   limitées à quatre cases, pour que sept logos se répartissent en quatre et trois plutôt
-	   qu'en six et un. */
+	   occupe la largeur de sa case au lieu de rétrécir dans un carré. Rangées centrées, dont
+	   la largeur est calculée pour « --par-rangee » cases : onze logos se répartissent en six
+	   et cinq plutôt qu'en sept et quatre. */
 	.clients--marques {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
 		gap: 2.5rem;
-		max-width: 48rem;
+		max-width: calc(var(--par-rangee, 4) * 9rem + (var(--par-rangee, 4) - 1) * 2.5rem + 1px);
 		margin-inline: auto;
 	}
 	/* Un peu plus petits que les logos clients, qui doivent rester les plus visibles. */
