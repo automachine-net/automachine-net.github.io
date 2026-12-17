@@ -35,7 +35,7 @@
     {
       "cle": "entree",
       "titre": "Ce qui entre",
-      "commentaire": "Tout ce qu'une industrie française traite en un an : ce qu'elle importe, et ce qu'elle extrait de son propre sol.",
+      "commentaire": "Tout ce que l'économie française mobilise en un an : ce qu'elle importe, et ce qu'elle extrait de son propre sol.",
       "actifs": ["importations", "extraction", "apports"],
       "chiffre": "apports"
     },
