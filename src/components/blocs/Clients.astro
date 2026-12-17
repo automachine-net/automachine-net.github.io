@@ -65,7 +65,7 @@ const rangees = Math.ceil(logos.length / maxParRangee) || 1;
 const parRangee = Math.ceil(logos.length / rangees) || 1;
 ---
 
-<section class={`bloc ${classeFond}`}>
+<section class={`bloc ${classeFond} bandeau-logos`}>
 	<div class="bloc__interieur">
 		<h2 class="clients__titre">{titre}</h2>
 		<ul class={marques ? 'clients clients--marques' : 'clients'} style={`--par-rangee: ${parRangee}`}>
@@ -99,7 +99,12 @@ const parRangee = Math.ceil(logos.length / rangees) || 1;
 		letter-spacing: 0.09em;
 		color: var(--gris-leger);
 		font-weight: 600;
-		margin-bottom: 2.5rem;
+		margin-bottom: 1.25rem;
+	}
+	/* Espacements regroupés par sens (dirigeant, 2026-12-17) : chaque titre près de ses
+	   logos, les rangées d'un même groupe serrées, et un vrai écart entre deux groupes. */
+	.bandeau-logos + .bandeau-logos {
+		padding-top: 1.5rem;
 	}
 	.bloc--sombre .clients__titre {
 		color: var(--bleu-clair);
@@ -118,7 +123,7 @@ const parRangee = Math.ceil(logos.length / rangees) || 1;
 		flex-wrap: wrap;
 		justify-content: center;
 		align-items: center;
-		gap: 2.25rem var(--ecart);
+		gap: 1rem var(--ecart);
 		max-width: calc(
 			var(--par-rangee, 6) * var(--case) + (var(--par-rangee, 6) - 1) * var(--ecart) + 1px
 		);
