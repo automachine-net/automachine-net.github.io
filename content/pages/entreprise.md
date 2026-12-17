@@ -15,7 +15,7 @@ blocs:
       L’entreprise est créée le 10 mars 2011 sous le nom de **Sourcitem**. Elle devient
       **Automachine** en 2017, un nom qui dit ce qu’elle fait : des machines, automatisées.
 
-      Le siège est à Tours, en Indre-et-Loire. L’activité n’a pas changé de nature depuis le
+      Le siège est à Rochecorbon, aux portes de Tours, en Indre-et-Loire. L’activité n’a pas changé de nature depuis le
       début : concevoir et fabriquer des équipements que le marché ne propose pas, pour des
       clients qui vont de la PME au grand groupe industriel et aux organismes de recherche.
 

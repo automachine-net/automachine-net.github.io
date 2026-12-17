@@ -33,8 +33,7 @@ const aCompleter = (v: string) => v.trim().startsWith('[');
 				<div>
 					<dt>Siège social</dt>
 					<dd>
-						{site.adresse_voie}, {site.adresse_code_postal}
-						{site.adresse_ville}, {site.adresse_pays}
+						{`${site.adresse_voie}, ${site.adresse_code_postal} ${site.adresse_ville}, ${site.adresse_pays}`}
 					</dd>
 				</div>
 				<div><dt>SIREN</dt><dd>{legal.siren}</dd></div>

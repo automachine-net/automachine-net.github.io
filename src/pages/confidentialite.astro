@@ -27,8 +27,10 @@ const statistiques = (site as { statistiques_actives?: boolean }).statistiques_a
 
 			<h2>Responsable du traitement</h2>
 			<p>
-				{legal.raison_sociale}, {site.adresse_voie}, {site.adresse_code_postal}
-				{site.adresse_ville}, {site.adresse_pays}. Responsable : {legal.directeur_publication}.
+				{
+					`${legal.raison_sociale}, ${site.adresse_voie}, ${site.adresse_code_postal} ${site.adresse_ville}, ${site.adresse_pays}.`
+				}
+				Responsable : {legal.directeur_publication}.
 			</p>
 
 			<h2>Messages que vous nous envoyez</h2>

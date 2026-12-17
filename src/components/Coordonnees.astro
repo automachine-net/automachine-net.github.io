@@ -29,8 +29,7 @@ const numero = site.telephone.replace(/\s/g, '');
 			<p class="coordonnees__libelle">Par courrier</p>
 			<address class="coordonnees__adresse">
 				{site.adresse_voie}<br />
-				{site.adresse_code_postal}
-				{site.adresse_ville}
+				{`${site.adresse_code_postal} ${site.adresse_ville}`}
 			</address>
 		</div>
 		{

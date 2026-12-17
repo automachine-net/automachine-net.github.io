@@ -22,11 +22,23 @@ const { carte = true } = Astro.props;
 </div>
 
 <script>
+	// Avant l'échéance : le nombre de jours. À partir du 20 janvier 2027, le bloc ne compte
+	// plus rien et dit que le règlement s'applique : le site vit au-delà de cette date.
 	for (const el of document.querySelectorAll<HTMLElement>('[data-echeance]')) {
 		const cible = new Date(el.dataset.echeance + 'T00:00:00');
 		const jours = Math.ceil((cible.getTime() - Date.now()) / 86_400_000);
 		const sortie = el.querySelector('[data-jours]');
-		if (sortie && jours > 0) sortie.textContent = String(jours);
+		if (jours > 0) {
+			if (sortie) sortie.textContent = String(jours);
+			continue;
+		}
+		const valeur = el.querySelector('.compte__valeur');
+		const legende = el.querySelector('.compte__legende');
+		if (valeur) valeur.textContent = 'En vigueur';
+		if (legende) {
+			legende.innerHTML =
+				'depuis le <strong>20 janvier 2027</strong> : le règlement machines (UE) 2023/1230 remplace la directive machines 2006/42/CE.';
+		}
 	}
 </script>
 

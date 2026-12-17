@@ -21,8 +21,7 @@ const aCompleter = (v: string) => v.trim().startsWith('[');
 				<h2>Nous trouver</h2>
 				<address>
 					{site.adresse_voie}<br />
-					{site.adresse_code_postal}
-					{site.adresse_ville}<br />
+					{`${site.adresse_code_postal} ${site.adresse_ville}`}<br />
 					{site.adresse_pays}
 				</address>
 				<p class="pied__telephone">

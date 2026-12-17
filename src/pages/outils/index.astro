@@ -1,9 +1,9 @@
 ---
 // Sommaire des outils : une entrée par module, avec ce qu'il fait en une phrase.
 //
-// C'est la cible de l'onglet « Outils » du menu. Les modules en préparation y figurent
-// aussi, pour qu'on puisse les ouvrir facilement ; ils restent non indexés tant qu'ils ne
-// sont pas validés, et la page l'est avec eux.
+// C'est la cible de l'onglet « Outils » du menu. Seuls les outils publics y figurent : un
+// module en préparation (le simulateur carbone) reste accessible par son adresse, sans
+// lien depuis le site, jusqu'à sa validation (décision du 2026-12-17, mise en ligne).
 import Base from '../../layouts/Base.astro';
 import EntetePage from '../../components/EntetePage.astro';
 
@@ -14,13 +14,6 @@ const outils = [
 		texte:
 			'Le règlement (UE) 2023/1230 remplace la directive machines le 20 janvier 2027. Un quiz pour mesurer ce qui change.',
 		etat: null,
-	},
-	{
-		href: '/outils/simulateur-carbone',
-		titre: 'Empreinte carbone d’une machine',
-		texte:
-			'Un ordre de grandeur des émissions sur le cycle de vie, à partir de ce que vous savez de la machine.',
-		etat: 'En préparation',
 	},
 	{
 		href: '/outils/flux-matieres',
