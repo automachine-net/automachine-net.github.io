@@ -28,9 +28,19 @@ const cartes: { titre: string; texte?: string; secteur?: string }[] = bloc.secte
 	: (bloc.cartes ?? []);
 
 // Nombre de colonnes choisi d'après le nombre de cartes, pour éviter une carte orpheline
-// sur la dernière rangée : 4 → une rangée de 4, 5 → 3 + 2, 6 → 3 + 3, 7 → 4 + 3.
+// sur la dernière rangée : 4 → une rangée de 4, 5 → 3 + 2, 6 → 3 + 3, 7 → 4 + 3. Les
+// secteurs, courts, tiennent sur une rangée jusqu'à cinq.
 const n = cartes.length;
-const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 || n === 5 ? 3 : 4;
+const colonnes =
+	n <= 4 || (bloc.secteurs && n <= 5) ? Math.max(n, 1) : n % 3 === 0 || n === 5 ? 3 : 4;
+
+// Trois formes bien distinctes, pour qu'on sache où l'on est en faisant défiler une page
+// qui en enchaîne plusieurs (dirigeant, 2026-12-17 : les filets identiques au-dessus de
+// chaque carte rendaient le tout « brouillon » et sans repère) :
+// - étapes : une frise, numéros dans des pastilles reliées par un trait ;
+// - secteurs : pictogramme dans une pastille, centré ;
+// - autres : des tuiles, aplats sans filet.
+const forme = bloc.numerotees ? 'cartes--numerotees' : bloc.secteurs ? 'cartes--secteurs' : 'cartes--tuiles';
 const style = `--colonnes: ${colonnes}`;
 ---
 
@@ -53,11 +63,11 @@ const style = `--colonnes: ${colonnes}`;
 				));
 				// Étapes : liste ordonnée, les lecteurs d'écran annoncent l'ordre.
 				return bloc.numerotees ? (
-					<ol class="cartes cartes--numerotees" style={style}>
+					<ol class={`cartes ${forme}`} style={style}>
 						{elements}
 					</ol>
 				) : (
-					<ul class="cartes" style={style}>
+					<ul class={`cartes ${forme}`} style={style}>
 						{elements}
 					</ul>
 				);
@@ -93,12 +103,6 @@ const style = `--colonnes: ${colonnes}`;
 		}
 	}
 
-	/* Un filet bleu clair au-dessus de chaque carte : c'est lui qui structure la rangée, pas
-	   un cadre. Le bleu clair n'est ici qu'un décor, jamais un texte. */
-	.carte {
-		padding-top: 1.25rem;
-		border-top: 2px solid var(--bleu-clair);
-	}
 	.carte__titre {
 		font-size: 1.2rem;
 		margin: 0 0 0.5rem;
@@ -114,33 +118,88 @@ const style = `--colonnes: ${colonnes}`;
 		margin-bottom: 0.75rem;
 	}
 
-	/* Numéros des étapes, en grand. Bleu profond : 4,75:1 sur blanc, 4,3:1 sur le gris clair,
-	   au-dessus du seuil de 3:1 des grands caractères. */
+	/* Tuiles : un aplat par carte, gris clair sur fond blanc, blanc sur fond gris clair. */
+	.cartes--tuiles {
+		gap: 1.25rem;
+	}
+	.cartes--tuiles .carte {
+		background: var(--gris-clair);
+		border-radius: var(--rayon);
+		padding: 1.5rem 1.5rem 1.75rem;
+	}
+	.bloc--clair .cartes--tuiles .carte {
+		background: var(--blanc);
+	}
+	.bloc--sombre .cartes--tuiles .carte {
+		background: rgba(255, 255, 255, 0.07);
+	}
+
+	/* Frise des étapes : numéro dans une pastille bleue, pastilles reliées par un trait bleu
+	   clair (décor seulement). Blanc sur bleu profond : 4,75:1. */
 	.cartes--numerotees {
 		counter-reset: carte;
+		--ecart: 2.5rem;
+		--pastille: 3.5rem;
+		gap: 2rem var(--ecart);
 	}
 	.cartes--numerotees .carte {
 		counter-increment: carte;
+		position: relative;
 	}
 	.cartes--numerotees .carte::before {
-		content: counter(carte, decimal-leading-zero);
-		display: block;
+		content: counter(carte);
+		position: relative;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: var(--pastille);
+		height: var(--pastille);
+		border-radius: 50%;
+		background: var(--bleu);
+		color: var(--blanc);
 		font-family: var(--titres);
 		font-weight: 700;
-		font-size: 2.5rem;
+		font-size: 1.4rem;
 		line-height: 1;
-		color: var(--bleu);
-		margin-bottom: 0.75rem;
+		margin-bottom: 1.25rem;
+	}
+	.cartes--numerotees .carte:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		top: calc(var(--pastille) / 2 - 1px);
+		left: calc(var(--pastille) + 0.75rem);
+		right: calc(0.75rem - var(--ecart));
+		height: 2px;
+		background: var(--bleu-clair);
+	}
+	/* Sur deux colonnes ou une, le trait ne relierait plus les étapes dans l'ordre. */
+	@media (max-width: 60rem) {
+		.cartes--numerotees .carte::after {
+			display: none;
+		}
 	}
 
-	.bloc--sombre .carte {
-		border-top-color: rgba(255, 255, 255, 0.25);
+	/* Secteurs : pictogramme dans une pastille, le tout centré. */
+	.cartes--secteurs .carte {
+		text-align: center;
 	}
+	.cartes--secteurs .carte__icone {
+		display: grid;
+		place-items: center;
+		width: 5rem;
+		height: 5rem;
+		margin: 0 auto 1rem;
+		border-radius: 50%;
+		background: var(--gris-clair);
+	}
+	.bloc--clair .cartes--secteurs .carte__icone {
+		background: var(--blanc);
+	}
+
 	.bloc--sombre .carte__texte {
 		color: rgba(255, 255, 255, 0.85);
 	}
-	.bloc--sombre .carte__icone,
-	.bloc--sombre .cartes--numerotees .carte::before {
+	.bloc--sombre .carte__icone {
 		color: var(--bleu-clair);
 	}
 </style>
