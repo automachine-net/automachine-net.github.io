@@ -19,7 +19,8 @@ import BoucleHelice from '../../components/modules/BoucleHelice.astro';
 		chapeau="Réverser, c’est ramener à l’état antérieur. L’idée est simple à énoncer, difficile à appliquer à une machine."
 	/>
 
-	<section class="bloc bloc--clair">
+	{/* Fond blanc : le bandeau gris clair ne porte que le titre et le chapeau. */}
+	<section class="bloc bloc--blanc">
 		<div class="bloc__interieur fil-conducteur">
 			{/* « Réverser » et « réversible » sont déjà dans le titre et le chapeau : seuls les deux
 			    critères restent ici (épuration du 2026-12-17). */}
@@ -39,7 +40,7 @@ import BoucleHelice from '../../components/modules/BoucleHelice.astro';
 </Base>
 
 <style>
-	.fil-conducteur {
+	.fil-conducteur > * {
 		max-width: 46rem;
 	}
 	.note {
