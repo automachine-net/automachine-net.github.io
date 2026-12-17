@@ -13,13 +13,5 @@ description: |
 caracteristiques: []
 image: /images/machines/elevateur-atex.jpg
 image_alt: Chariot d’un élévateur pneumatique et son vérin, entre les montants en profilés aluminium de la colonne.
-blocs:
-  - type: galerie
-    titre: En fabrication
-    colonnes: 2
-    images:
-      - image: /images/machines/elevateur-atex-tables.jpg
-        alt: Tables à rouleaux en cours de montage dans notre atelier.
-      - image: /images/machines/elevateur-atex-pupitre.jpg
-        alt: Pupitre de commande d’un élévateur, sélecteur monter-descendre, voyants de position et arrêt d’urgence.
+blocs: []
 ---

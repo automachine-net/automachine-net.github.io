@@ -139,7 +139,10 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   continuité de la conception à la mise au point (« entre les plans et la fabrication »
   refusé). **Textes des machines : rien de générique** (dossier remis au client, carters,
   pupitre, enceinte protégée, accélérations douces, définition de l'ATEX…) : seulement ce
-  qui est propre à la machine. Ne jamais promettre une
+  qui est propre à la machine. Gardées à sa demande : « mécanique, automatisme et interface
+  pensés pour le libre-service » (bornes de livres), « simples d'usage et soignées d'aspect »
+  (bornes d'enquête). Pas de photos d'atelier pour l'élévateur ATEX (retirées à sa demande).
+  Page Outils sans chapeau. Ne jamais promettre une
   machine « juste du premier coup » : c'est faux, une machine spéciale se met au point ;
   on dit que l'essentiel de la mise au point se fait dans notre atelier.
 - **Pages (2026-12-17, dirigeant)** : le grand titre d'une page de premier niveau est son
