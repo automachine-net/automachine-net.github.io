@@ -22,9 +22,10 @@ const machines = (await getCollection('machines')).sort((a, b) => a.data.ordre -
 
 // Un rendu détouré (PNG transparent) s'affiche en entier ; une photo remplit son cadre.
 const estPhoto = (src?: string) => !!src && !/\.png$/i.test(src);
-// Les machines alternent fond blanc et gris clair (plus de filet entre elles, jugé laid) ;
-// l'appel final prend le fond opposé à celui de la dernière machine.
-const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
+// La première machine est dans le bandeau gris du titre, comme les coordonnées de la page
+// Contact ; les suivantes alternent blanc et gris clair (plus de filet entre elles, jugé
+// laid). L'appel final prend le fond opposé à celui de la dernière machine.
+const fondAppel = machines.length % 2 === 1 ? 'bloc--blanc' : 'bloc--clair';
 ---
 
 <Base titre={page.data.titre} description={page.data.description}>
@@ -33,7 +34,7 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 	{
 		machines.map((m, i) => (
 			<section
-				class={`machine ${i % 2 === 1 ? 'machine--inverse' : ''} ${i === 0 ? 'machine--premiere' : ''}`}
+				class={`machine ${i % 2 === 0 ? 'machine--grise' : ''} ${i % 2 === 1 ? 'machine--inverse' : ''} ${i === 0 ? 'machine--premiere' : ''}`}
 				id={m.id}
 			>
 				<div class="machine__interieur">
@@ -147,8 +148,7 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 		/* L'en-tête collé en haut ne masque pas la machine visée par un lien de l'accueil. */
 		scroll-margin-top: 6rem;
 	}
-	/* La première machine suit le titre de la page sans vide, sur le même fond blanc, comme
-	   les vignettes de la page Outils sous leur titre. */
+	/* La première machine suit le titre de la page sans vide, dans le même bandeau gris. */
 	.machine--premiere {
 		padding-top: 0;
 	}
@@ -170,7 +170,7 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 			grid-template-columns: 1fr;
 		}
 	}
-	.machine--inverse {
+	.machine--grise {
 		background: var(--gris-clair);
 	}
 	.machine--inverse .machine__visuel {
@@ -196,8 +196,8 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 		box-sizing: border-box;
 	}
 	/* Rendu détouré sur une section grise : fond blanc derrière lui. */
-	.machine--inverse .machine__visuel img,
-	.machine--inverse .machine__visuel canvas {
+	.machine--grise .machine__visuel img,
+	.machine--grise .machine__visuel canvas {
 		background: var(--blanc);
 	}
 	/* Les photos remplissent le cadre, sans marge intérieure. */
