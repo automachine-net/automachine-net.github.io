@@ -142,7 +142,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   qui est propre à la machine. Gardées à sa demande : « mécanique, automatisme et interface
   pensés pour le libre-service » (bornes de livres), « simples d'usage et soignées d'aspect »
   (bornes d'enquête). Pas de photos d'atelier pour l'élévateur ATEX (retirées à sa demande).
-  Page Outils sans chapeau. Ne jamais promettre une
+  Page Outils sans chapeau, avec une grande vignette illustrée par outil (première version
+  en cartes de texte seules jugée « tristesse absolue ») : dessins calculés à la
+  construction, blanc et orange sur le bleu de la charte (`src/pages/outils/index.astro`). Ne jamais promettre une
   machine « juste du premier coup » : c'est faux, une machine spéciale se met au point ;
   on dit que l'essentiel de la mise au point se fait dans notre atelier.
 - **Pages (2026-12-17, dirigeant)** : le grand titre d'une page de premier niveau est son

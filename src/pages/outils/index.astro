@@ -1,39 +1,157 @@
 ---
-// Sommaire des outils : une entrée par module, avec ce qu'il fait en une phrase.
+// Sommaire des outils : une grande vignette illustrée par module, avec ce qu'il fait en une
+// phrase.
 //
 // C'est la cible de l'onglet « Outils » du menu. Seuls les outils publics y figurent : un
 // module en préparation (le simulateur carbone) reste accessible par son adresse, sans
 // lien depuis le site, jusqu'à sa validation (décision du 2026-12-17, mise en ligne).
+//
+// Les illustrations sont dessinées ici, à la construction, et non importées : le compte à
+// rebours du quiz (mis à jour chez le visiteur), le flux de matières tracé à l'échelle
+// depuis content/donnees/flux-matieres.json (recyclage en orange, qui revient à l'entrée),
+// l'hélice de la réversibilité, et les curseurs de l'estimateur qui donnent une fourchette.
+// La première version, quatre cartes de texte seules, a été jugée triste par le dirigeant
+// (2026-12-17).
 import Base from '../../layouts/Base.astro';
 import EntetePage from '../../components/EntetePage.astro';
+import fluxMatieres from '../../../content/donnees/flux-matieres.json';
+import { typo } from '../../scripts/typographie';
+
+const ECHEANCE = '2027-01-20';
+const arrondi = (n: number) => Math.round(n * 10) / 10;
+
+// Quiz : jours restants avant l'application du règlement (recalculés chez le visiteur).
+const joursRestants = Math.ceil(
+	(new Date(ECHEANCE + 'T00:00:00').getTime() - Date.now()) / 86_400_000
+);
+
+// Flux de matières : deux entrées (extraction, importations) et la matière recyclée forment
+// le tronc ; il se divise en sorties ; le recyclage, en bas, repart vers l'entrée.
+function dessinFlux(): string {
+	const valeur = (cle: string) => fluxMatieres.flux.find((f) => f.cle === cle)?.valeur ?? 0;
+	const recyclage = valeur('recyclage');
+	const W = 124;
+	const haut = 46;
+	const x0 = 16;
+	const xa = 190;
+	const xs = 270;
+	const xe = 624;
+	const s = W / (valeur('extraction') + valeur('importations') + recyclage);
+	const entrees: [number, number][] = [
+		[valeur('extraction'), 18],
+		[valeur('importations'), 150],
+	];
+	let p = '';
+	let y = haut;
+	for (const [v, depart] of entrees) {
+		const w = v * s;
+		const yc = y + w / 2;
+		const yd = depart + w / 2;
+		p += `<path class="v-plein" d="M${x0} ${arrondi(yd)} C${xa - 90} ${arrondi(yd)}, ${xa - 80} ${arrondi(yc)}, ${xa} ${arrondi(yc)} H${xs + 1}" stroke-width="${arrondi(w)}"/>`;
+		y += w;
+	}
+	const wRe = recyclage * s;
+	const yRe = y + wRe / 2;
+	const sorties = [
+		valeur('exportations'),
+		valeur('emissions_hors_incineration'),
+		valeur('dissipatifs'),
+		valeur('accumulation'),
+		valeur('traitement') - recyclage,
+	];
+	const so = W / (sorties.reduce((a, b) => a + b, 0) + recyclage);
+	const ecart = 12;
+	let yDepart = haut;
+	let yArrivee = 14;
+	for (const v of sorties) {
+		const w = v * so;
+		const y1 = yDepart + w / 2;
+		const y2 = yArrivee + w / 2;
+		p += `<path class="v-pale" d="M${xs} ${arrondi(y1)} C${xs + 150} ${arrondi(y1)}, ${xe - 170} ${arrondi(y2)}, ${xe} ${arrondi(y2)}" stroke-width="${arrondi(w)}"/>`;
+		yDepart += w;
+		yArrivee += w + ecart;
+	}
+	const y1 = yDepart + (recyclage * so) / 2;
+	const yb = 258;
+	p += `<path class="v-orange" d="M${xs} ${arrondi(y1)} C${xs + 120} ${arrondi(y1)}, 470 ${yb}, 400 ${yb} H130 C60 ${yb}, 60 ${arrondi(yRe)}, ${xa - 40} ${arrondi(yRe)} H${xs + 1}" stroke-width="${arrondi(wRe)}"/>`;
+	return p;
+}
+
+// Boucle ou hélice : cinq tours en perspective qui descendent vers le sol. Chaque demi-tour
+// est un tracé à part : celui de devant plein, celui de derrière estompé.
+function dessinHelice(): string {
+	const cx = 320;
+	const R = 150;
+	const r = 30;
+	const haut = 52;
+	const tours = 5;
+	const chute = 34;
+	const point = (t: number) =>
+		`${arrondi(cx + R * Math.cos(t))} ${arrondi(haut + r * Math.sin(t) + (chute * t) / (2 * Math.PI))}`;
+	let p = '<line class="v-sol" x1="70" y1="252" x2="570" y2="252"/>';
+	for (let i = 0; i < tours * 2; i++) {
+		const pas = Array.from({ length: 25 }, (_, k) => point((i + k / 24) * Math.PI));
+		p += `<path class="${i % 2 === 0 ? 'v-devant' : 'v-derriere'}" d="M${pas.join(' L')}"/>`;
+	}
+	return p;
+}
+
+// Estimateur : les curseurs de l'aperçu, puis la fourchette de prix qui en sort.
+function dessinPrix(): string {
+	const lignes: [string, number][] = [
+		['Robots', 0.62],
+		['Axes motorisés', 0.35],
+		['Contrôle', 0.8],
+		['Encombrement', 0.5],
+	];
+	const x1 = 200;
+	const x2 = 420;
+	let p = '';
+	lignes.forEach(([nom, v], i) => {
+		const y = 46 + i * 42;
+		const x = arrondi(x1 + (x2 - x1) * v);
+		p += `<text class="v-libelle" x="${x1 - 18}" y="${y + 6}" text-anchor="end">${nom}</text>`;
+		p += `<line class="v-piste" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`;
+		p += `<line class="v-curseur" x1="${x1}" y1="${y}" x2="${x}" y2="${y}"/>`;
+		p += `<circle class="v-bouton" cx="${x}" cy="${y}" r="9"/>`;
+	});
+	const y = 238;
+	const a = 250;
+	const b = 520;
+	p += `<line class="v-piste" x1="80" y1="${y}" x2="600" y2="${y}"/>`;
+	p += `<rect class="v-fourchette" x="${a}" y="${y - 12}" width="${b - a}" height="24"/>`;
+	p += `<rect class="v-borne" x="${a - 3}" y="${y - 20}" width="6" height="40"/>`;
+	p += `<rect class="v-borne" x="${b - 3}" y="${y - 20}" width="6" height="40"/>`;
+	return p;
+}
 
 const outils = [
 	{
 		href: '/outils/quiz-reglement-machines',
 		titre: 'Quiz : le nouveau règlement machines',
 		texte: 'Le règlement (UE) 2023/1230 remplace la directive machines le 20 janvier 2027.',
-		etat: null,
+		dessin: null,
 	},
 	{
 		href: '/outils/flux-matieres',
 		titre: 'Où va la matière ?',
 		texte:
 			'Ce qui entre chaque année dans l’économie française, ce qui en ressort, ce qui est perdu, ce qui est recyclé.',
-		etat: null,
+		dessin: dessinFlux(),
 	},
 	{
 		href: '/outils/reversibilite',
 		titre: 'Boucle ou hélice ?',
 		texte:
 			'Quatre critères décident si un cycle de matière se referme sur lui-même ou dérive vers le déchet.',
-		etat: null,
+		dessin: dessinHelice(),
 	},
 	{
 		href: '/outils/estimateur-prix',
 		titre: 'Quel est le prix de votre machine ?',
 		texte:
 			'Quelques réponses sur votre projet, même approximatives, et une fourchette de prix en retour.',
-		etat: null,
+		dessin: dessinPrix(),
 	},
 ];
 ---
@@ -42,9 +160,7 @@ const outils = [
 	titre="Outils"
 	description="Quiz, simulateurs et animations : des outils pour comprendre avant de décider."
 >
-	<EntetePage
-		titre="Outils"
-	/>
+	<EntetePage titre="Outils" large />
 
 	<section class="bloc bloc--clair">
 		<div class="bloc__interieur">
@@ -53,13 +169,25 @@ const outils = [
 					outils.map((o) => (
 						<li class="outil">
 							<a class="outil__lien" href={o.href}>
-								<span class="outil__tete">
-									<span class="outil__titre">{o.titre}</span>
-									{o.etat && <span class="outil__etat">{o.etat}</span>}
+								<span class="outil__visuel" aria-hidden="true">
+									{o.dessin === null ? (
+										<svg viewBox="0 0 640 280" data-echeance={ECHEANCE}>
+											<text class="v-nombre" x="320" y="176" text-anchor="middle" data-jours>
+												{joursRestants > 0 ? joursRestants : 'En vigueur'}
+											</text>
+											<text class="v-legende" x="320" y="228" text-anchor="middle" data-legende>
+												{joursRestants > 0 ? 'jours restants' : 'depuis le 20 janvier 2027'}
+											</text>
+											<rect class="v-borne" x="280" y="246" width="80" height="4" />
+										</svg>
+									) : (
+										<svg viewBox="0 0 640 280" set:html={o.dessin} />
+									)}
 								</span>
-								<span class="outil__texte">{o.texte}</span>
-								<span class="outil__ouvrir" aria-hidden="true">
-									Ouvrir →
+								<span class="outil__corps">
+									<span class="outil__titre">{typo(o.titre)}</span>
+									<span class="outil__texte">{typo(o.texte)}</span>
+									<span class="outil__ouvrir">Ouvrir →</span>
 								</span>
 							</a>
 						</li>
@@ -70,20 +198,38 @@ const outils = [
 	</section>
 </Base>
 
+<script>
+	// Le nombre de jours écrit à la construction vieillit : il est recalculé à l'affichage.
+	for (const el of document.querySelectorAll<SVGElement>('[data-echeance]')) {
+		const cible = new Date(el.dataset.echeance + 'T00:00:00');
+		const jours = Math.ceil((cible.getTime() - Date.now()) / 86_400_000);
+		const nombre = el.querySelector('[data-jours]');
+		const legende = el.querySelector('[data-legende]');
+		if (!nombre || !legende) continue;
+		nombre.textContent = jours > 0 ? String(jours) : 'En vigueur';
+		legende.textContent = jours > 0 ? 'jours restants' : 'depuis le 20 janvier 2027';
+	}
+</script>
+
 <style>
 	.outils {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-		gap: 1.25rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+	@media (max-width: 50rem) {
+		.outils {
+			grid-template-columns: minmax(0, 1fr);
+		}
 	}
 	.outil__lien {
-		display: grid;
-		gap: 0.6rem;
+		display: flex;
+		flex-direction: column;
 		height: 100%;
-		padding: 1.5rem;
+		overflow: hidden;
 		background: var(--blanc);
 		border: 1px solid var(--gris-moyen);
 		border-radius: var(--rayon);
@@ -91,37 +237,47 @@ const outils = [
 		text-decoration: none;
 		transition:
 			border-color 0.2s,
-			transform 0.2s;
+			transform 0.2s,
+			box-shadow 0.2s;
 	}
 	.outil__lien:hover,
 	.outil__lien:focus-visible {
 		border-color: var(--bleu);
-		transform: translateY(-2px);
+		transform: translateY(-3px);
+		box-shadow: 0 10px 28px rgba(31, 48, 68, 0.12);
 	}
-	.outil__tete {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 0.75rem;
-		flex-wrap: wrap;
+	@media (prefers-reduced-motion: reduce) {
+		.outil__lien {
+			transition: none;
+		}
+		.outil__lien:hover,
+		.outil__lien:focus-visible {
+			transform: none;
+		}
+	}
+	.outil__visuel {
+		display: block;
+		background: var(--bleu);
+		aspect-ratio: 640 / 280;
+	}
+	.outil__visuel svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.outil__corps {
+		display: grid;
+		gap: 0.6rem;
+		padding: 1.5rem 1.75rem 1.75rem;
+		flex: 1;
+		align-content: start;
 	}
 	.outil__titre {
 		font-family: var(--titres);
 		font-weight: 600;
-		font-size: 1.3rem;
+		font-size: 1.45rem;
 		line-height: 1.15;
 		color: var(--bleu-nuit);
-	}
-	.outil__etat {
-		font-family: var(--titres);
-		font-size: 0.72rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--gris-leger);
-		border: 1px solid var(--gris-moyen);
-		border-radius: 2px;
-		padding: 0.1rem 0.4rem 0;
-		white-space: nowrap;
 	}
 	.outil__texte {
 		font-size: 1rem;
@@ -134,5 +290,73 @@ const outils = [
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--bleu);
+	}
+
+	/* Illustrations : blanc et orange sur le bleu de la charte. */
+	.outil__visuel :global(path) {
+		fill: none;
+	}
+	.outil__visuel :global(.v-plein) {
+		stroke: var(--blanc);
+		stroke-opacity: 0.92;
+	}
+	.outil__visuel :global(.v-pale) {
+		stroke: var(--blanc);
+		stroke-opacity: 0.5;
+	}
+	.outil__visuel :global(.v-orange) {
+		stroke: var(--orange);
+	}
+	.outil__visuel :global(.v-sol) {
+		stroke: var(--orange);
+		stroke-width: 4;
+	}
+	.outil__visuel :global(.v-devant) {
+		stroke: var(--blanc);
+		stroke-width: 5;
+		stroke-linecap: round;
+	}
+	.outil__visuel :global(.v-derriere) {
+		stroke: var(--blanc);
+		stroke-opacity: 0.35;
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+	.outil__visuel :global(.v-libelle) {
+		fill: var(--blanc);
+		font-family: var(--texte);
+		font-size: 17px;
+	}
+	.outil__visuel :global(.v-piste) {
+		stroke: var(--blanc);
+		stroke-opacity: 0.35;
+		stroke-width: 4;
+		stroke-linecap: round;
+	}
+	.outil__visuel :global(.v-curseur) {
+		stroke: var(--blanc);
+		stroke-width: 4;
+		stroke-linecap: round;
+	}
+	.outil__visuel :global(.v-bouton),
+	.outil__visuel :global(.v-fourchette) {
+		fill: var(--blanc);
+	}
+	.outil__visuel :global(.v-fourchette) {
+		fill-opacity: 0.9;
+	}
+	.outil__visuel :global(.v-borne) {
+		fill: var(--orange);
+	}
+	.v-nombre {
+		fill: var(--blanc);
+		font-family: var(--titres);
+		font-weight: 700;
+		font-size: 150px;
+	}
+	.v-legende {
+		fill: var(--blanc);
+		font-family: var(--texte);
+		font-size: 24px;
 	}
 </style>
