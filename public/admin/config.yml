@@ -748,14 +748,9 @@ collections:
             widget: string
             required: false
             hint: >-
-              À laisser vide tant que le dépôt du site est public : tout ce qui y est écrit
-              est lisible par n'importe qui. Vide, la ligne n'apparaît pas sur le site.
+              Affichée en grand sur la page Contact : le site n'a pas de formulaire, c'est à
+              cette adresse que l'on nous écrit. Vide, la ligne n'apparaît pas sur le site.
           - { name: linkedin, label: Page LinkedIn, widget: string, required: false }
-          - name: formulaire_actif
-            label: Formulaire de contact en service
-            widget: boolean
-            default: false
-            hint: À laisser décoché tant que l'hébergement définitif n'est pas en place.
           - name: statistiques_actives
             label: Mesure d'audience en service
             widget: boolean

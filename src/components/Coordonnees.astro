@@ -1,12 +1,10 @@
 ---
 // Coordonnées directes, en tête de la page Contact.
 //
-// Tant que le formulaire attend l'hébergement définitif, le téléphone est le moyen le plus
-// court de nous joindre : il vient donc avant le formulaire, en grand, et pas seulement dans
-// le pied de page. Le jour où le formulaire est en service, le bloc garde son sens.
+// Le site n'a pas de formulaire (décision du dirigeant, 2026-12-17) : on nous joint par
+// téléphone ou par courriel, les deux en grand, puis par courrier et sur LinkedIn.
 //
-// L'adresse électronique n'est affichée que si elle est renseignée dans les réglages : elle
-// reste vide tant que le dépôt du site est public.
+// L'adresse électronique n'est affichée que si elle est renseignée dans les réglages.
 import site from '../../content/reglages/site.json';
 const numero = site.telephone.replace(/\s/g, '');
 ---
@@ -17,6 +15,16 @@ const numero = site.telephone.replace(/\s/g, '');
 			<p class="coordonnees__libelle">Par téléphone</p>
 			<a class="coordonnees__numero" href={`tel:${numero}`}>{site.telephone}</a>
 		</div>
+		{
+			site.email && (
+				<div class="coordonnees__entree">
+					<p class="coordonnees__libelle">Par courriel</p>
+					<a class="coordonnees__numero coordonnees__courriel" href={`mailto:${site.email}`}>
+						{site.email}
+					</a>
+				</div>
+			)
+		}
 		<div class="coordonnees__entree">
 			<p class="coordonnees__libelle">Par courrier</p>
 			<address class="coordonnees__adresse">
@@ -25,14 +33,6 @@ const numero = site.telephone.replace(/\s/g, '');
 				{site.adresse_ville}
 			</address>
 		</div>
-		{
-			site.email && (
-				<div class="coordonnees__entree">
-					<p class="coordonnees__libelle">Par courriel</p>
-					<a href={`mailto:${site.email}`}>{site.email}</a>
-				</div>
-			)
-		}
 		{
 			site.linkedin && (
 				<div class="coordonnees__entree">
@@ -78,6 +78,12 @@ const numero = site.telephone.replace(/\s/g, '');
 	}
 	.coordonnees__numero:hover {
 		color: var(--bleu);
+	}
+	/* Une adresse électronique est plus longue qu'un numéro : un cran plus petite, et coupée
+	   plutôt que de déborder sur un écran étroit. */
+	.coordonnees__courriel {
+		font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+		overflow-wrap: anywhere;
 	}
 	.coordonnees__adresse {
 		font-style: normal;

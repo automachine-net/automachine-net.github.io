@@ -2,8 +2,8 @@
 // Politique de confidentialité.
 //
 // Elle décrit ce que le site fait réellement : aucun service tiers chargé dans le navigateur,
-// mesure d'audience Matomo configurée sans cookie, formulaire de contact envoyé par courrier
-// électronique sans stockage. Toute évolution technique doit être répercutée ici.
+// mesure d'audience Matomo configurée sans cookie, pas de formulaire (on nous écrit par
+// courriel). Toute évolution technique doit être répercutée ici.
 import Base from '../layouts/Base.astro';
 import legal from '../../content/reglages/legal.json';
 import site from '../../content/reglages/site.json';
@@ -31,11 +31,12 @@ const statistiques = (site as { statistiques_actives?: boolean }).statistiques_a
 				{site.adresse_ville}, {site.adresse_pays}. Responsable : {legal.directeur_publication}.
 			</p>
 
-			<h2>Formulaire de contact</h2>
+			<h2>Messages que vous nous envoyez</h2>
 			<ul>
 				<li>
-					<strong>Données collectées :</strong> le nom, la société, l’adresse électronique, le numéro
-					de téléphone et le message que vous saisissez.
+					<strong>Données collectées :</strong> le site ne collecte rien. Si vous nous écrivez, nous
+					recevons votre adresse électronique, votre message et les coordonnées que vous choisissez
+					d’y indiquer.
 				</li>
 				<li>
 					<strong>Finalité :</strong> répondre à votre demande. Rien d’autre. Aucune prospection, aucune
@@ -49,14 +50,8 @@ const statistiques = (site as { statistiques_actives?: boolean }).statistiques_a
 					les demandes.
 				</li>
 				<li>
-					<strong>Conservation :</strong> le site ne conserve rien. Le message est transmis par courrier
-					électronique et n’est enregistré dans aucune base de données. Il est ensuite conservé dans notre
-					messagerie le temps du traitement de votre demande, puis de la relation commerciale s’il y en
-					a une.
-				</li>
-				<li>
-					<strong>Lutte contre les envois automatisés :</strong> un champ invisible et un délai minimal
-					de saisie permettent d’écarter les robots. Aucun service extérieur de type captcha n’est utilisé.
+					<strong>Conservation :</strong> votre message est conservé dans notre messagerie le temps du
+					traitement de votre demande, puis de la relation commerciale s’il y en a une.
 				</li>
 			</ul>
 
@@ -95,8 +90,7 @@ const statistiques = (site as { statistiques_actives?: boolean }).statistiques_a
 			<p>
 				Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation et
 				d’opposition sur les données vous concernant. Pour l’exercer, écrivez-nous
-				{site.email ? <Fragment> à {site.email},</Fragment> : ''} par le{' '}
-				<a href="/contact">formulaire de contact</a> ou à l’adresse postale ci-dessus.
+				{site.email ? <Fragment> à {site.email} ou</Fragment> : ''} à l’adresse postale ci-dessus.
 			</p>
 			<p>
 				Si la réponse ne vous satisfait pas, vous pouvez saisir la Commission nationale de

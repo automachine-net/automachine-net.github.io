@@ -15,7 +15,7 @@ import Blocs from '../components/Blocs.astro';
 export const getStaticPaths = (async () => {
 	// Déclaré à l'intérieur de la fonction : Astro isole `getStaticPaths` à la construction,
 	// une constante déclarée au-dessus n'y serait pas visible.
-	// Pages ayant leur propre fichier dans src/pages/ : accueil (index), contact (formulaire),
+	// Pages ayant leur propre fichier dans src/pages/ : accueil (index), contact (coordonnées),
 	// machines (liste des réalisations).
 	const routesDediees = new Set(['accueil', 'contact', 'machines']);
 	const pages = await getCollection('pages');
