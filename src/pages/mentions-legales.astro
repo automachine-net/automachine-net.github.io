@@ -10,7 +10,6 @@ import EntetePage from '../components/EntetePage.astro';
 import legal from '../../content/reglages/legal.json';
 import site from '../../content/reglages/site.json';
 
-const aCompleter = (v: string) => v.trim().startsWith('[');
 // Espaces des nombres : fine insécable entre les groupes de chiffres, insécable devant €.
 const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ €/g, '\u00a0€');
 ---
@@ -20,47 +19,39 @@ const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ �
 	description={'Mentions légales du site automachine.net\u00a0: éditeur, directeur de la publication, hébergeur.'}
 >
 	<EntetePage titre="Mentions légales" />
-	<div class="bloc bloc--blanc legal">
-		<div class="bloc__interieur">
 
+	{/* L'identité de l'éditeur fait partie du bandeau gris du titre, comme les coordonnées de
+	    la page Contact : pas de titre seul dans une bande vide. Le code APE (« commerce de
+	    gros… »), non obligatoire et trompeur pour un constructeur de machines, n'est pas
+	    affiché ; le SIREN non plus, il figure dans l'immatriculation (2026-12-17). */}
+	<section class="bloc bloc--clair legal">
+		<div class="bloc__interieur">
 			<h2>Éditeur du site</h2>
 			<dl>
 				<div><dt>Raison sociale</dt><dd>{legal.raison_sociale}</dd></div>
-				<div><dt>Forme juridique</dt><dd>{legal.forme_juridique}</dd></div>
 				<div>
-					<dt>Capital social</dt>
-					<dd class={aCompleter(legal.capital_social) ? 'a-rediger' : ''}>
-						{nombres(legal.capital_social)}
-					</dd>
+					<dt>Forme juridique</dt>
+					<dd>{legal.forme_juridique} au capital de {nombres(legal.capital_social)}</dd>
 				</div>
 				{/* Le siège social (registre) est à Tours ; on travaille à Rochecorbon, adresse du
 				    pied de page (dirigeant, 2026-12-17). */}
-				<div><dt>Siège social</dt><dd>{nombres(legal.siege_adresse)}</dd></div>
+				<div>
+					<dt>Siège social</dt>
+					<dd>
+						{nombres(legal.siege_adresse)}
+						<span class="legal__siret">SIRET {nombres(legal.siret_siege)}</span>
+					</dd>
+				</div>
 				<div>
 					<dt>Bureau d’études et atelier</dt>
 					<dd>
 						{`${site.adresse_voie}, ${site.adresse_code_postal} ${site.adresse_ville}, ${site.adresse_pays}`}
+						<span class="legal__siret">SIRET {nombres(legal.siret_etablissement)}</span>
 					</dd>
 				</div>
-				<div><dt>SIREN</dt><dd>{nombres(legal.siren)}</dd></div>
-				<div><dt>SIRET du siège</dt><dd>{nombres(legal.siret_siege)}</dd></div>
-				<div>
-					<dt>SIRET de l’atelier</dt>
-					<dd>{nombres(legal.siret_etablissement)}</dd>
-				</div>
-				<div>
-					<dt>Immatriculation</dt>
-					<dd class={aCompleter(legal.rcs) ? 'a-rediger' : ''}>{nombres(legal.rcs)}</dd>
-				</div>
-				<div><dt>Numéro de TVA intracommunautaire</dt><dd>{legal.tva_intracommunautaire}</dd></div>
-				<div>
-					<dt>Code APE</dt>
-					<dd>{legal.code_ape} — {legal.libelle_ape}</dd>
-				</div>
-				<div>
-					<dt>Téléphone</dt>
-					<dd class={aCompleter(site.telephone) ? 'a-rediger' : ''}>{site.telephone}</dd>
-				</div>
+				<div><dt>Immatriculation</dt><dd>{nombres(legal.rcs)}</dd></div>
+				<div><dt>TVA intracommunautaire</dt><dd>{legal.tva_intracommunautaire}</dd></div>
+				<div><dt>Téléphone</dt><dd>{site.telephone}</dd></div>
 				{
 					site.email && (
 						<div>
@@ -70,7 +61,11 @@ const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ �
 					)
 				}
 			</dl>
+		</div>
+	</section>
 
+	<div class="bloc bloc--blanc legal">
+		<div class="bloc__interieur">
 			<h2>Directeur de la publication</h2>
 			<p>{legal.directeur_publication}</p>
 
@@ -84,18 +79,14 @@ const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ �
 			<h2>Propriété intellectuelle</h2>
 			<p>
 				L’ensemble des contenus de ce site, textes, photographies, images et éléments graphiques,
-				est la propriété de {legal.raison_sociale}, sauf mention contraire. Toute
-				reproduction ou représentation, totale ou partielle, sans autorisation écrite préalable est
-				interdite.
+				est la propriété d’{site.nom}, sauf mention contraire. Toute reproduction ou
+				représentation, totale ou partielle, sans autorisation écrite préalable est interdite.
 			</p>
-			<p>
-				Les marques et logos cités appartiennent à leurs titulaires respectifs.
-			</p>
+			<p>Les marques et logos cités appartiennent à leurs titulaires respectifs.</p>
 
 			<h2>Données personnelles</h2>
 			<p>
-				Leur traitement est décrit dans la
-				<a href="/confidentialite">politique de confidentialité</a>.
+				Leur traitement est décrit dans la <a href="/confidentialite">politique de confidentialité</a>.
 			</p>
 
 			<h2>Responsabilité</h2>
@@ -106,14 +97,14 @@ const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ �
 			</p>
 			<p>
 				Les fourchettes de prix données par l’estimateur sont indicatives&nbsp;: elles ne constituent
-				pas une offre et n’engagent pas {legal.raison_sociale}.
+				pas une offre et n’engagent pas {site.nom}.
 			</p>
 		</div>
 	</div>
 </Base>
 
 <style>
-	/* Texte en colonne lisible, calée sur le bord gauche du contenu, sous le bandeau de titre. */
+	/* Texte en colonne lisible, calée sur le bord gauche du contenu. */
 	.legal .bloc__interieur > :first-child {
 		margin-top: 0;
 	}
@@ -149,6 +140,11 @@ const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ �
 	.legal dd {
 		margin: 0;
 		color: var(--bleu-nuit);
+	}
+	.legal__siret {
+		display: block;
+		font-size: 0.9rem;
+		color: var(--gris-leger);
 	}
 	.legal p {
 		max-width: var(--mesure);
