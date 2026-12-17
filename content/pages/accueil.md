@@ -1,16 +1,13 @@
 ---
 libelle: Accueil
 titre: Automachine
-description: Concepteur et fabricant de machines spéciales à Tours, pour l'industrie, l'agriculture, la recherche, les bancs de test et le tertiaire.
+description: Concepteur et fabricant de machines spéciales près de Tours, pour l'industrie, l'agriculture, la recherche, les bancs de test et le tertiaire.
 noindex: false
 blocs:
   - type: hero
     surtitre: ''
     titre: Votre machine n'existe pas ? Nous la construisons.
-    chapeau: |-
-      Automachine conçoit et fabrique des machines spéciales : des équipements construits à l’unité, pour les opérations auxquelles aucune machine du commerce ne répond.
-
-      De l’idée à la mise en service, nous prenons en charge l’étude, la fabrication, l’automatisme et la mise en route chez vous.
+    chapeau: Automachine conçoit et fabrique des machines spéciales, à l’unité. De l’étude à la mise en service chez vous, nous prenons tout en charge.
     lien_libelle: Décrire un besoin
     lien_url: /contact
     lien_secondaire_libelle: Voir nos machines
@@ -36,15 +33,13 @@ blocs:
       - bornes-distribution-livres
       - bornes-enquete-satisfaction
   - type: texte-image
-    titre: L’ingénierie sur mesure, du concept à la machine
+    titre: Le bureau d’études et l’atelier ne font qu’un
     lien_libelle: Découvrir l’entreprise
     lien_url: /entreprise
     texte: |-
-      Depuis 2011, Automachine conçoit et réalise des machines spéciales pour l’industrie, la recherche, l’agriculture et le tertiaire.
+      Mécanique, automatisme, robotique, électrotechnique : depuis 2011, ces compétences sont réunies dans une seule équipe. Ceux qui conçoivent votre machine sont ceux qui la construisent.
 
-      Mécanique, automatisme, robotique, électrotechnique : toutes les compétences sont réunies dans une seule équipe, et ceux qui conçoivent la machine sont ceux qui la construisent. Votre besoin devient une machine fiable, sans perte d’information en route.
-
-      Cette exigence s’est traduite en 2023 par l’obtention des certifications **ISO 9001** et **ISO 14001**. Les méthodes de travail qu’elles ont installées sont restées les nôtres.
+      Certifications **ISO 9001** et **ISO 14001** obtenues en 2023.
     fond: sombre
     image: /images/contenu/DSCF6411.JPG
     image_alt: L’équipe d’Automachine dans l’atelier, autour d’un robot industriel monté sur palette.

@@ -3,7 +3,7 @@
     {
       "slug": "industrie",
       "nom": "Industrie",
-      "description": "Lignes de production, postes d’assemblage, manutention et conditionnement, là où aucune machine du commerce ne répond au besoin."
+      "description": "Lignes de production, postes d’assemblage, manutention et conditionnement."
     },
     {
       "slug": "agriculture",
@@ -13,7 +13,7 @@
     {
       "slug": "recherche",
       "nom": "Recherche",
-      "description": "Bancs et machines de laboratoire construits à l’unité, pour des protocoles que rien d’existant ne permet de mener."
+      "description": "Bancs et machines de laboratoire construits à l’unité."
     },
     {
       "slug": "bancs-de-test",
@@ -23,7 +23,7 @@
     {
       "slug": "tertiaire",
       "nom": "Tertiaire et grand public",
-      "description": "Bornes, distributeurs et dispositifs interactifs destinés à un public non formé, donc à toute épreuve."
+      "description": "Bornes, distributeurs et dispositifs interactifs destinés au grand public."
     }
   ]
 }

@@ -116,6 +116,8 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   **Décision du dirigeant : ne plus écrire qu'elles ne sont plus valables** (ni « non
   reconduites »). Reste interdit : écrire ou laisser entendre qu'elles sont en cours,
   afficher les logos AFAQ (marque réservée aux certificats valides).
+  **Même jour, plus loin** : rien nulle part ne doit suggérer qu'on ne les a plus (ni
+  « restées », ni « toujours »). On s'en tient au fait daté, au passé : « obtenues en 2023 ».
 - **Logos clients (2026-09-02)** : droit d'usage confirmé par le dirigeant pour Airbus, SNCF,
   EDF, CEA, Faiveley Transport, Filtratech et Yoteq. Section « Ils nous ont fait confiance ».
   **2026-12-17** : le dirigeant remplace Filtratech par l'ESRF (logo tiré de la lettre de
@@ -135,6 +137,11 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   la machine sont ceux qui la construisent (« monte » jugé familier). Ne jamais promettre une
   machine « juste du premier coup » : c'est faux, une machine spéciale se met au point ;
   on dit que l'essentiel de la mise au point se fait dans notre atelier.
+- **Épuration (2026-12-17, demandée par le dirigeant)** : chaque idée dite une fois. Ne plus
+  répéter « aucune machine du commerce / rien d'existant / le marché ne propose pas » (le
+  titre de l'accueil le dit), ni les phrases de remplissage (« une même méthode », « nous vous
+  dirons franchement… », « donc à toute épreuve »). Une fiche machine ne répète pas son
+  résumé, affiché juste au-dessus. Pas de surtitre « Outil » : le fil d'Ariane le dit.
 - **Image d'entreprise (2026-12-17)** : Automachine doit paraître d'envergure. Pas de
   présentation nominative de l'équipe, pas de hiérarchie, rien qui souligne la petite
   taille. La photo de groupe de l'accueil, sans noms, suffit.

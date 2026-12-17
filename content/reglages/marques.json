@@ -1,5 +1,5 @@
 {
-  "titre": "Le matériel et les logiciels avec lesquels nous travaillons",
+  "titre": "Le matériel et les logiciels que nous utilisons",
   "clients": [
     { "nom": "ABB", "logo": "/images/marques/abb.png" },
     { "nom": "Fanuc", "logo": "/images/marques/fanuc.png" },

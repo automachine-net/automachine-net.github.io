@@ -1,10 +1,9 @@
 ---
 libelle: Machines
 titre: Machines
-description: 'Réalisations d''Automachine, concepteur et fabricant de machines spéciales à Tours.'
+description: 'Réalisations d''Automachine, concepteur et fabricant de machines spéciales près de Tours.'
 blocs:
   - type: hero
-    surtitre: Nos réalisations
-    titre: Chaque machine répond à un problème que rien ne résolvait
-    chapeau: Robotique, bobinage, essais, chargement en zone ATEX, libre-service. Chaque machine a été conçue pour une opération précise, chez un client précis.
+    titre: Nos réalisations
+    chapeau: Robotique, bobinage, bancs d’essai, zone ATEX, bornes en libre-service.
 ---

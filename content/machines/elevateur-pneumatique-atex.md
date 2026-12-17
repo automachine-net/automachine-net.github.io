@@ -11,9 +11,8 @@ description: |
   des élévateurs pneumatiques, des tables pivotantes pour la dépose, et une trémie de
   chargement amovible, qui se place sur l’un ou l’autre des réacteurs.
 
-  L’ensemble est conçu pour la zone ATEX 2 et pour les exigences de la chimie. Les
-  élévateurs sont pneumatiques ; leurs accélérations et décélérations sont douces, pour que
-  la charge reste immobile pendant la montée.
+  L’ensemble est conçu pour la zone ATEX 2. Les accélérations et décélérations des
+  élévateurs sont douces, pour que la charge reste immobile pendant la montée.
 caracteristiques: []
 image: /images/machines/elevateur-atex.jpg
 image_alt: Chariot d’un élévateur pneumatique et son vérin, entre les montants en profilés aluminium de la colonne.

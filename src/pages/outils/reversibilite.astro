@@ -14,31 +14,20 @@ import BoucleHelice from '../../components/modules/BoucleHelice.astro';
 >
 	<EntetePage
 		fil={[{ libelle: 'Outils', href: '/outils' }, { libelle: 'Boucle ou hélice ?' }]}
-		surtitre="Outil"
+		
 		titre="Une transformation est réversible si on peut l’annuler"
-		chapeau="Réverser, c’est ramener à l’état antérieur. L’idée est simple à énoncer et difficile à appliquer à une machine. Cet outil sert à la manipuler plutôt qu’à la lire."
+		chapeau="Réverser, c’est ramener à l’état antérieur. L’idée est simple à énoncer, difficile à appliquer à une machine."
 	/>
 
 	<section class="bloc bloc--clair">
 		<div class="bloc__interieur fil-conducteur">
-			<h2>Le fil conducteur</h2>
-			<ol class="etapes">
-				<li>
-					<h3>Réverser</h3>
-					<p>Ramener à l’état antérieur.</p>
-				</li>
-				<li>
-					<h3>Réversible</h3>
-					<p>Une transformation est réversible si on peut l’annuler.</p>
-				</li>
-				<li>
-					<h3>Deux critères pour juger un choix de conception</h3>
-					<p>
-						Des émissions inférieures ou égales à ce que la biosphère peut réverser. Et une matière
-						préservée, apte au même usage après usage.
-					</p>
-				</li>
-			</ol>
+			<!-- « Réverser » et « réversible » sont déjà dans le titre et le chapeau : seuls les deux
+			     critères restent ici (épuration du 2026-12-17). -->
+			<h2>Deux critères pour juger un choix de conception</h2>
+			<p>
+				Des émissions inférieures ou égales à ce que la biosphère peut réverser. Et une matière
+				préservée, apte au même usage après usage.
+			</p>
 		</div>
 	</section>
 
@@ -52,36 +41,6 @@ import BoucleHelice from '../../components/modules/BoucleHelice.astro';
 <style>
 	.fil-conducteur {
 		max-width: 46rem;
-	}
-	.etapes {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		counter-reset: etape;
-		display: grid;
-		gap: 1.75rem;
-	}
-	.etapes li {
-		counter-increment: etape;
-		display: grid;
-		grid-template-columns: 2.5rem minmax(0, 1fr);
-		gap: 0 1rem;
-	}
-	.etapes li::before {
-		content: counter(etape);
-		grid-row: 1 / 3;
-		font-family: var(--titres);
-		font-weight: 700;
-		font-size: 1.8rem;
-		color: var(--bleu-clair);
-		line-height: 1;
-	}
-	.etapes h3 {
-		margin: 0 0 0.25rem;
-		font-size: 1.2rem;
-	}
-	.etapes p {
-		margin: 0;
 	}
 	.note {
 		font-size: 0.9rem;
