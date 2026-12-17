@@ -3,12 +3,19 @@
 import navigation from '../../content/reglages/navigation.json';
 import site from '../../content/reglages/site.json';
 import logos from '../../construction/logos.json';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 // Logo en PNG calculé à la construction (construction/logos.mjs) : plus lisse que le SVG
-// tel que Chrome le dessine. Le navigateur prend la largeur qui convient à l'écran.
-const srcsetLogo = logos.entete.largeurs
-	.map((l) => `/images/logo/rendus/entete-${l}.png ${l}w`)
-	.join(', ');
+// tel que Chrome le dessine. Le navigateur prend la largeur qui convient à l'écran. Le nom
+// porte l'empreinte du SVG source, calculée comme dans logos.mjs : un nouveau logo a une
+// nouvelle adresse, jamais l'ancien tiré de la mémoire du navigateur.
+const empreinte = createHash('sha256')
+	.update(readFileSync(logos.entete.source))
+	.digest('hex')
+	.slice(0, 8);
+const fichierLogo = (l: number) => `/images/logo/rendus/entete-${empreinte}-${l}.png`;
+const srcsetLogo = logos.entete.largeurs.map((l) => `${fichierLogo(l)} ${l}w`).join(', ');
 
 const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
 const estActif = (href: string) => chemin === href || (href !== '/' && chemin.startsWith(href));
@@ -17,7 +24,7 @@ const estActif = (href: string) => chemin === href || (href !== '/' && chemin.st
 <header class="entete">
 	<a href="/" class="marque" aria-label={`${site.nom}, accueil`}>
 		<img
-			src="/images/logo/rendus/entete-220.png"
+			src={fichierLogo(220)}
 			srcset={srcsetLogo}
 			sizes="(max-width: 480px) 170px, 220px"
 			alt={`${site.nom}, ${site.baseline.toLowerCase()}`}
