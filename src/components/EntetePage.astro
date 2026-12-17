@@ -18,13 +18,11 @@ interface Props {
 	chapeau?: string;
 	/** Moins d'espace sous l'en-tête, quand un visuel suit immédiatement. */
 	serre?: boolean;
-	/** Titre aligné sur le bord gauche du contenu pleine largeur (grilles), et non centré. */
-	large?: boolean;
 }
-const { fil = [], surtitre, titre, chapeau, serre = false, large = false } = Astro.props;
+const { fil = [], surtitre, titre, chapeau, serre = false } = Astro.props;
 ---
 
-<header class={`bloc bloc--blanc entete ${serre ? 'entete--serree' : ''} ${large ? 'entete--large' : ''}`}>
+<header class={`bloc bloc--blanc entete ${serre ? 'entete--serree' : ''}`}>
 	<div class="bloc__interieur entete__interieur">
 		{
 			fil.length > 0 && (
@@ -50,9 +48,6 @@ const { fil = [], surtitre, titre, chapeau, serre = false, large = false } = Ast
 	}
 	.entete__interieur {
 		max-width: 46rem;
-	}
-	.entete--large .entete__interieur {
-		max-width: var(--largeur);
 	}
 	.entete h1 {
 		margin-bottom: 0.3em;
