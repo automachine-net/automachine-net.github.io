@@ -25,7 +25,7 @@ RewriteRule ^ils-nous-ont-fait-confiance(-automachine-concepteur-fabricant-de-ma
 
 # Les machines.
 RewriteRule ^portfolio(-automachine-concepteur-et-fabricant-machines-speciales)?/?$ /machines [R=301,L]
-RewriteRule ^bobineuse-supraconducteur-automachine(-copy)?/?$ /machines/bobineuse-esrf [R=301,L]
+RewriteRule ^bobineuse-supraconducteur-automachine(-copy)?/?$ /machines/bobineuse-rubans-supraconducteurs [R=301,L]
 
 # Contact et pages légales.
 RewriteRule ^contact-automachine/?$ /contact [R=301,L]

@@ -27,7 +27,14 @@ blocs:
     fond: clair
     introduction: ''
     machines:
-      - bobineuse-esrf
+      - ligne-depacking
+      - bobineuse-rubans-supraconducteurs
+      - bobineuse-tension-regulee
+      - elevateur-pneumatique-atex
+      - cabine-peinture-robotisee
+      - banc-test-coupleurs
+      - bornes-distribution-livres
+      - bornes-enquete-satisfaction
   - type: texte-image
     titre: L’ingénierie sur mesure, du concept à la machine
     lien_libelle: Découvrir l’entreprise

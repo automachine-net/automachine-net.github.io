@@ -58,7 +58,7 @@ const choisies = bloc.machines?.length
 						<li class="carte">
 							{m.data.image ? (
 								<ImageContenu
-									class="carte__image"
+									class={`carte__image ${/\.png$/i.test(m.data.image) ? '' : 'carte__image--photo'}`}
 									src={m.data.image}
 									alt={m.data.image_alt ?? ''}
 									largeurs={[320, 480, 800]}
@@ -329,6 +329,11 @@ const choisies = bloc.machines?.length
 		object-fit: contain;
 		padding: 0.5rem;
 		border-radius: var(--rayon);
+	}
+	/* Une photo remplit la vignette ; seul un rendu détouré (PNG) garde sa marge. */
+	.carte__image--photo {
+		object-fit: cover;
+		padding: 0;
 	}
 	.carte__modele {
 		aspect-ratio: 480 / 340;

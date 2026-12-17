@@ -131,6 +131,17 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
 - **Passe commune page par page (2026-12-17)** : l'ancien site sert de source de contenu,
   jamais de modèle ; on reprend ce qui est utile, réécrit, et on retire ce qui n'apporte
   rien. Le dirigeant ne veut pas de l'engagement « machines à impact positif depuis 2022 ».
+- **Machines (2026-12-17, décisions du dirigeant)** : **secteur seulement** sur les fiches,
+  jamais le nom du client (la bobineuse ESRF devient « Bobineuse à tension régulée »,
+  adresse `/machines/bobineuse-tension-regulee`). Huit fiches : ligne de dépacking (en tête,
+  axe de développement voulu par le dirigeant, **restée vague** : « traitement des déchets »,
+  le rapport d'étude CEDRE est confidentiel), bobineuse de rubans supraconducteurs (FASUM),
+  bobineuse à tension régulée, équipement de chargement ATEX (projet LEBAS), cabine de
+  peinture robotisée, banc de test de coupleurs, bornes de livres, bornes d'enquête. Faits
+  tirés de l'ancien site et des dossiers clients uniquement. Photos recadrées pour ôter les
+  marquages clients quand c'est possible ; restent visibles les logos SNCF et Yoteq sur les
+  bornes (leurs propres produits). Un rendu PNG détouré s'affiche en entier, une photo JPG
+  remplit son cadre (liste des machines et carrousel).
 - **Illustrations de secteurs fournies : écartées.** Vectoriels d'aspect banque d'images,
   vingt à quarante couleurs hors palette, correspondant à l'anti-référence du brief.
   Remplacées par cinq pictogrammes au trait dessinés dans la palette

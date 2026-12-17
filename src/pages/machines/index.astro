@@ -12,6 +12,9 @@ const page = await getEntry('pages', 'machines');
 if (!page) throw new Error('content/pages/machines.md est introuvable.');
 
 const machines = (await getCollection('machines')).sort((a, b) => a.data.ordre - b.data.ordre);
+
+// Un rendu détouré (PNG transparent) s'affiche en entier ; une photo remplit son cadre.
+const estPhoto = (src?: string) => !!src && !/\.png$/i.test(src);
 ---
 
 <Base titre={page.data.titre} description={page.data.description}>
@@ -21,7 +24,7 @@ const machines = (await getCollection('machines')).sort((a, b) => a.data.ordre -
 		machines.map((m, i) => (
 			<section class={`machine ${i % 2 === 1 ? 'machine--inverse' : ''}`}>
 				<div class="machine__interieur">
-					<div class="machine__visuel">
+					<div class={`machine__visuel ${estPhoto(m.data.image) ? 'machine__visuel--photo' : ''}`}>
 						{m.data.image ? (
 							<ImageContenu
 								src={m.data.image}
@@ -124,6 +127,11 @@ const machines = (await getCollection('machines')).sort((a, b) => a.data.ordre -
 		object-fit: contain;
 		padding: 1rem;
 		box-sizing: border-box;
+	}
+	/* Les photos remplissent le cadre, sans marge intérieure. */
+	.machine__visuel--photo img {
+		object-fit: cover;
+		padding: 0;
 	}
 	.machine__visuel canvas {
 		cursor: grab;

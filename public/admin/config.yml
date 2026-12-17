@@ -397,7 +397,16 @@ collections:
       - name: secteur
         label: Secteur
         widget: select
-        options: [Industrie, Agriculture, Recherche, Bancs de test, Tertiaire et grand public]
+        options:
+          [
+            Industrie,
+            Agriculture,
+            Recherche,
+            Chimie,
+            Traitement des déchets,
+            Bancs de test,
+            Tertiaire et grand public,
+          ]
       - name: resume
         label: Résumé en une phrase
         widget: text
