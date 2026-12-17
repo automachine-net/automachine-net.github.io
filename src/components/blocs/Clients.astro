@@ -24,7 +24,7 @@ const titre = bloc.titre || reglages.titre;
 <section class={`bloc ${classeFond}`}>
 	<div class="bloc__interieur">
 		<h2 class="clients__titre">{titre}</h2>
-		<ul class="clients">
+		<ul class={bloc.liste === 'marques' ? 'clients clients--marques' : 'clients'}>
 			{
 				reglages.clients.map((c) => (
 					<li>
@@ -80,5 +80,16 @@ const titre = bloc.titre || reglages.titre;
 		width: 100%;
 		height: 3.75rem;
 		object-fit: contain;
+	}
+
+	/* Les logos des marques sont des bandeaux allongés (jusqu'à six fois plus larges que
+	   hauts), rognés au plus près. Des cases plus larges et moins hautes : chaque logo
+	   occupe la largeur de sa case au lieu de rétrécir dans un carré. */
+	.clients--marques {
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		gap: 2.5rem 2.5rem;
+	}
+	.clients--marques img {
+		height: 2.5rem;
 	}
 </style>

@@ -108,6 +108,13 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   afficher les logos AFAQ (marque réservée aux certificats valides).
 - **Logos clients (2026-09-02)** : droit d'usage confirmé par le dirigeant pour Airbus, SNCF,
   EDF, CEA, Faiveley Transport, Filtratech et Yoteq. Section « Ils nous ont fait confiance ».
+- **Logos des marques (2026-12-17, demandé par le dirigeant)** : Siemens, ABB, Schneider
+  Electric, Wago, Unitronics, Fanuc, Fusion 360, CATIA, SolidWorks, repris des ressources
+  graphiques d'Automachine (page « moyens utilisés » de l'ancien site). Liste dans
+  `content/reglages/marques.json`, affichée par le bloc de logos avec `liste: marques`.
+- **Passe commune page par page (2026-12-17)** : l'ancien site sert de source de contenu,
+  jamais de modèle ; on reprend ce qui est utile, réécrit, et on retire ce qui n'apporte
+  rien. Le dirigeant ne veut pas de l'engagement « machines à impact positif depuis 2022 ».
 - **Illustrations de secteurs fournies : écartées.** Vectoriels d'aspect banque d'images,
   vingt à quarante couleurs hors palette, correspondant à l'anti-référence du brief.
   Remplacées par cinq pictogrammes au trait dessinés dans la palette
