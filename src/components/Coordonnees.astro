@@ -9,6 +9,12 @@
 import site from '../../content/reglages/site.json';
 import { typo } from '../scripts/typographie';
 const numero = site.telephone.replace(/\s/g, '');
+// Une heure ne se coupe jamais en fin de ligne : « 13 h 30 » reste d'un seul tenant.
+const horaires = site.horaires
+	? typo(site.horaires)
+			.replace(/(\d)\s+h\b/g, '$1\u00a0h')
+			.replace(/\bh\s+(\d)/g, 'h\u00a0$1')
+	: '';
 ---
 
 <section class="bloc bloc--blanc">
@@ -16,7 +22,7 @@ const numero = site.telephone.replace(/\s/g, '');
 		<div class="coordonnees__entree">
 			<p class="coordonnees__libelle">Par téléphone</p>
 			<a class="coordonnees__numero" href={`tel:${numero}`}>{site.telephone}</a>
-			{site.horaires && <p class="coordonnees__precision">{typo(site.horaires)}</p>}
+			{horaires && <p class="coordonnees__precision">{horaires}</p>}
 		</div>
 		{
 			site.email && (
