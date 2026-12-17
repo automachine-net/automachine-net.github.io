@@ -461,8 +461,9 @@ const etapes = donnees.etapes.map((e, i) => {
 	</div>
 
 	<figcaption class="flux__source">
-		<strong>Source&#8239;:</strong>
-		{typo(donnees.source)}
+		{/* L'espace après les deux-points s'écrit en dur : sans lui, le retour à la ligne entre
+		   la balise et le texte disparaît à la construction et les deux mots se collent. */}
+		<strong>Source&#8239;:</strong>&nbsp;{typo(donnees.source)}
 	</figcaption>
 </figure>
 
