@@ -1,0 +1,14 @@
+{
+  "titre": "Le matériel et les logiciels avec lesquels nous travaillons",
+  "clients": [
+    { "nom": "Siemens", "logo": "/images/marques/siemens.png" },
+    { "nom": "ABB", "logo": "/images/marques/abb.png" },
+    { "nom": "Schneider Electric", "logo": "/images/marques/schneider-electric.png" },
+    { "nom": "Wago", "logo": "/images/marques/wago.png" },
+    { "nom": "Unitronics", "logo": "/images/marques/unitronics.png" },
+    { "nom": "Fanuc", "logo": "/images/marques/fanuc.png" },
+    { "nom": "Fusion 360", "logo": "/images/marques/fusion-360.png" },
+    { "nom": "CATIA", "logo": "/images/marques/catia.png" },
+    { "nom": "SolidWorks", "logo": "/images/marques/solidworks.png" }
+  ]
+}

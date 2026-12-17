@@ -1,19 +1,24 @@
 ---
-// Bloc « clients ». Les logos, à taille égale, sur une grille régulière.
+// Bloc « logos ». Les logos, à taille égale, sur une grille régulière. Deux listes, chacune
+// tenue dans son fichier de réglages : les clients (clients.json) et les marques de matériel
+// et de logiciels avec lesquelles nous travaillons (marques.json, ajoutée le 2026-12-17).
 import reglagesClients from '../../../content/reglages/clients.json';
+import reglagesMarques from '../../../content/reglages/marques.json';
 import { classeFond as classeFond_ } from '../../scripts/blocs';
 
 export interface BlocClients {
 	type: 'clients';
 	titre?: string;
+	liste?: 'clients' | 'marques';
 	fond?: 'blanc' | 'clair' | 'sombre';
 }
 
 const { bloc } = Astro.props as { bloc: BlocClients };
 const classeFond = classeFond_(bloc.fond);
+const reglages = bloc.liste === 'marques' ? reglagesMarques : reglagesClients;
 // « ?? » laissait passer la chaîne vide que le CMS enregistre quand le champ n'est pas
 // rempli, et le titre disparaissait. « || » retombe bien sur le titre par défaut.
-const titre = bloc.titre || reglagesClients.titre;
+const titre = bloc.titre || reglages.titre;
 ---
 
 <section class={`bloc ${classeFond}`}>
@@ -21,7 +26,7 @@ const titre = bloc.titre || reglagesClients.titre;
 		<h2 class="clients__titre">{titre}</h2>
 		<ul class="clients">
 			{
-				reglagesClients.clients.map((c) => (
+				reglages.clients.map((c) => (
 					<li>
 						<img
 							src={c.logo}

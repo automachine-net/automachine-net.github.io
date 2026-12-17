@@ -37,7 +37,7 @@ blocs:
 
       Mécanique, automatisme, robotique, électrotechnique : l’équipe réunit sous le même toit les compétences nécessaires pour transformer un besoin précis en machine fiable, adaptée à son environnement.
 
-      Cette exigence s’est traduite en 2017 par l’obtention des certifications **ISO 9001** et **ISO 14001**. Nous ne les avons pas reconduites, mais les méthodes de travail qu’elles ont installées sont restées les nôtres.
+      Cette exigence s’est traduite en 2023 par l’obtention des certifications **ISO 9001** et **ISO 14001**. Les méthodes de travail qu’elles ont installées sont restées les nôtres.
     fond: sombre
     image: /images/contenu/DSCF6411.JPG
     image_alt: L’équipe d’Automachine dans l’atelier, autour d’un robot industriel monté sur palette.

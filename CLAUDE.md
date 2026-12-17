@@ -100,6 +100,12 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   certifications sont encore valides. Le dirigeant a fait retirer la phrase explicite
   « nous ne revendiquons aucune certification en cours » : ne pas la réintroduire.
   Années d'obtention et d'arrêt à compléter par le dirigeant.
+  **Mise à jour du 2026-12-17** : certificats AFNOR n° 2023/103313.1 (9001) et 2023/103312.1
+  (14001), valables du 2023-01-30 au 2026-01-29 (copies dans les ressources graphiques
+  d'Automachine). Le site dit « obtenues en 2023 » et que les méthodes sont restées.
+  **Décision du dirigeant : ne plus écrire qu'elles ne sont plus valables** (ni « non
+  reconduites »). Reste interdit : écrire ou laisser entendre qu'elles sont en cours,
+  afficher les logos AFAQ (marque réservée aux certificats valides).
 - **Logos clients (2026-09-02)** : droit d'usage confirmé par le dirigeant pour Airbus, SNCF,
   EDF, CEA, Faiveley Transport, Filtratech et Yoteq. Section « Ils nous ont fait confiance ».
 - **Illustrations de secteurs fournies : écartées.** Vectoriels d'aspect banque d'images,

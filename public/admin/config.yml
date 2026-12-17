@@ -329,10 +329,19 @@ collections:
 
           # ------------------------------------------------ Clients
           - name: clients
-            label: Logos des clients
-            summary: '[{{fields.fond}}] Logos des clients'
+            label: Bandeau de logos
+            summary: '[{{fields.fond}}] Logos : {{fields.liste}}'
             fields:
               - { name: titre, label: Titre, widget: string, required: false }
+              - name: liste
+                label: Logos affichés
+                widget: select
+                required: false
+                default: clients
+                options:
+                  - { label: Clients, value: clients }
+                  - { label: Marques de matériel et de logiciels, value: marques }
+                hint: Les listes se modifient dans Réglages > Logos des clients ou Logos des marques.
               - *fond
 
   # ---------------------------------------------------------------- Machines
@@ -790,6 +799,21 @@ collections:
           - name: clients
             label: Clients
             label_singular: Client
+            widget: list
+            collapsed: true
+            summary: '{{fields.nom}}'
+            fields:
+              - { name: nom, label: Nom, widget: string }
+              - { name: logo, label: Logo, widget: image }
+
+      - name: marques
+        label: Logos des marques
+        file: content/reglages/marques.json
+        fields:
+          - { name: titre, label: Titre du bloc, widget: string }
+          - name: clients
+            label: Marques
+            label_singular: Marque
             widget: list
             collapsed: true
             summary: '{{fields.nom}}'
