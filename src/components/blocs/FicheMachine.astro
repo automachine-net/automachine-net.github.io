@@ -36,22 +36,35 @@ const choisies = bloc.machines?.length
 ---
 
 <section class={`bloc ${classeFond}`}>
-	<div class="bloc__interieur">
+	<div class="bloc__interieur" data-carrousel>
 		<div class="tete">
 			<div>
 				{bloc.titre && <h2>{typo(bloc.titre)}</h2>}
 				{bloc.introduction && <p class="introduction">{typo(bloc.introduction)}</p>}
 			</div>
-			{
-				bloc.lien_url && (
-					<a class="lien tete__lien" href={bloc.lien_url}>
-						{typo(bloc.lien_libelle ?? 'Toutes les machines')}
-					</a>
-				)
-			}
+			<div class="tete__actions">
+				{
+					bloc.lien_url && (
+						<a class="lien tete__lien" href={bloc.lien_url}>
+							{typo(bloc.lien_libelle ?? 'Toutes les machines')}
+						</a>
+					)
+				}
+				{/* Flèches à côté du titre, pas posées sur les images (dirigeant, 2026-12-17). */}
+				<span class="fleches">
+					<button class="fleche fleche--avant" type="button" data-avant hidden>
+						<span aria-hidden="true"></span>
+						<span class="sr-only">Machine précédente</span>
+					</button>
+					<button class="fleche fleche--apres" type="button" data-apres hidden>
+						<span aria-hidden="true"></span>
+						<span class="sr-only">Machine suivante</span>
+					</button>
+				</span>
+			</div>
 		</div>
 
-		<div class="carrousel" data-carrousel>
+		<div class="carrousel">
 			<ul class="cartes" data-piste>
 				{
 					choisies.map((m) => (
@@ -96,15 +109,6 @@ const choisies = bloc.machines?.length
 					))
 				}
 			</ul>
-
-			<button class="fleche fleche--avant" type="button" data-avant hidden>
-				<span aria-hidden="true"></span>
-				<span class="sr-only">Machine précédente</span>
-			</button>
-			<button class="fleche fleche--apres" type="button" data-apres hidden>
-				<span aria-hidden="true"></span>
-				<span class="sr-only">Machine suivante</span>
-			</button>
 		</div>
 
 		{
@@ -231,6 +235,11 @@ const choisies = bloc.machines?.length
 		font-size: 1.05rem;
 		margin: 0.75rem 0 0;
 	}
+	.tete__actions {
+		display: flex;
+		align-items: center;
+		gap: 1.5rem;
+	}
 	/* L'habillage vient de la classe « lien », commune à tout le site. */
 	.tete__lien {
 		white-space: nowrap;
@@ -320,7 +329,6 @@ const choisies = bloc.machines?.length
 		margin: 0;
 	}
 
-	/* Flèches : discrètes, hors du flux, cachées tant que JavaScript n'a pas pris la main. */
 	/* Le vrai modèle prend la place du volume d'attente, au même format. */
 	.carte__image {
 		display: block;
@@ -338,11 +346,15 @@ const choisies = bloc.machines?.length
 	.carte__modele {
 		aspect-ratio: 480 / 340;
 	}
+	/* Flèches : à droite du titre, cachées tant que JavaScript n'a pas pris la main, et sur
+	   téléphone, où l'on fait défiler du doigt. */
+	.fleches {
+		display: flex;
+		gap: 0.5rem;
+	}
 	.fleche {
-		position: absolute;
-		top: calc(50% - 3rem);
-		width: 2.75rem;
-		height: 2.75rem;
+		width: 2.5rem;
+		height: 2.5rem;
 		display: grid;
 		place-items: center;
 		background: var(--blanc);
@@ -350,11 +362,19 @@ const choisies = bloc.machines?.length
 		border-radius: 50%;
 		cursor: pointer;
 		color: var(--bleu-nuit);
-		box-shadow: 0 2px 10px rgba(31, 48, 68, 0.12);
 	}
-	.fleche:hover {
+	.fleche[hidden] {
+		display: none;
+	}
+	.fleche:hover,
+	.fleche:focus-visible {
 		border-color: var(--bleu);
 		color: var(--bleu);
+	}
+	.bloc--sombre .fleche {
+		background: transparent;
+		border-color: rgba(255, 255, 255, 0.35);
+		color: var(--blanc);
 	}
 	.fleche span[aria-hidden] {
 		width: 0.6rem;
@@ -362,22 +382,16 @@ const choisies = bloc.machines?.length
 		border-top: 2px solid currentColor;
 		border-right: 2px solid currentColor;
 	}
-	.fleche--avant {
-		left: calc(var(--marge) - 1.375rem);
-	}
 	.fleche--avant span[aria-hidden] {
 		transform: rotate(-135deg);
 		margin-left: 0.2rem;
-	}
-	.fleche--apres {
-		right: calc(var(--marge) - 1.375rem);
 	}
 	.fleche--apres span[aria-hidden] {
 		transform: rotate(45deg);
 		margin-right: 0.2rem;
 	}
 	@media (max-width: 760px) {
-		.fleche {
+		.fleches {
 			display: none;
 		}
 	}
