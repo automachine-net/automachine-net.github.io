@@ -10,12 +10,13 @@ import site from '../../content/reglages/site.json';
 import { typo } from '../scripts/typographie';
 const numero = site.telephone.replace(/\s/g, '');
 // Une heure ne se coupe jamais en fin de ligne (« 13 h 30 » reste d'un seul tenant), ni une
-// plage horaire (« 14 h – 17 h ») : la ligne se coupe plutôt sur « et ».
+// plage horaire (« 14 h – 17 h ») : la ligne se coupe plutôt sur « et ». Après un tiret, les
+// navigateurs coupent même devant une espace insécable : le gluon U+2060 l'interdit.
 const horaires = site.horaires
 	? typo(site.horaires)
 			.replace(/(\d)\s+h\b/g, '$1\u00a0h')
 			.replace(/\bh\s+(\d)/g, 'h\u00a0$1')
-			.replace(/h\s+–\s+(\d)/g, 'h\u00a0–\u00a0$1')
+			.replace(/h\s+–\s+(\d)/g, 'h\u00a0–\u2060\u00a0$1')
 	: '';
 ---
 
