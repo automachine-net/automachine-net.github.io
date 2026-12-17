@@ -1,5 +1,5 @@
 ---
-// Bloc « logos ». Les logos, à taille apparente égale et en gris, sur des rangées
+// Bloc « logos ». Les logos, à taille apparente égale, sur des rangées
 // régulières. Deux listes, chacune tenue dans son fichier de réglages : les clients
 // (clients.json) et les marques de matériel et de logiciels avec lesquelles nous travaillons
 // (marques.json, ajoutée le 2026-12-17).
@@ -145,21 +145,16 @@ const parRangee = Math.ceil(logos.length / rangees) || 1;
 			--case: 6rem;
 		}
 	}
-	/* Largeur et hauteur de chaque logo sont posées dans le code, à surface égale.
-	   En gris uniforme : vingt couleurs de marques côte à côte faisaient désordre ; en gris,
-	   c'est la rangée qu'on voit, puis chaque nom. */
+	/* Largeur et hauteur de chaque logo sont posées dans le code, à surface égale. Logos dans
+	   leurs couleurs d'origine : un essai en gris uniforme a été refusé par le dirigeant
+	   (2026-12-17), les logos se reconnaissent à leur couleur. */
 	.clients img {
 		max-width: 100%;
 		object-fit: contain;
-		filter: grayscale(1);
-		opacity: 0.85;
 	}
 	/* Sur fond clair, le mode « produit » efface les liserés clairs laissés autour des logos
 	   détourés. Jamais sur fond sombre, où il les éteindrait. */
 	.bloc:not(.bloc--sombre) .clients img {
 		mix-blend-mode: multiply;
-	}
-	.bloc--sombre .clients img {
-		opacity: 1;
 	}
 </style>
