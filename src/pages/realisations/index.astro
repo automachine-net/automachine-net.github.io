@@ -22,19 +22,46 @@ const machines = (await getCollection('machines')).sort((a, b) => a.data.ordre -
 
 // Un rendu détouré (PNG transparent) s'affiche en entier ; une photo remplit son cadre.
 const estPhoto = (src?: string) => !!src && !/\.png$/i.test(src);
-// La première machine est dans le bandeau gris du titre, comme les coordonnées de la page
-// Contact ; les suivantes alternent blanc et gris clair (plus de filet entre elles, jugé
-// laid). L'appel final prend le fond opposé à celui de la dernière machine.
-const fondAppel = machines.length % 2 === 1 ? 'bloc--blanc' : 'bloc--clair';
+// Sous le titre, dans le bandeau gris : un sommaire illustré de toutes les machines, pour
+// que le haut de page montre d'un coup l'étendue du travail (un titre seul paraissait
+// « triste et flottant », dirigeant, 2026-12-17). Les machines suivent en alternant blanc et
+// gris clair (plus de filet entre elles, jugé laid). L'appel final prend le fond opposé à
+// celui de la dernière machine.
+const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 ---
 
 <Base titre={page.data.titre} description={page.data.description}>
 	<Blocs blocs={page.data.blocs} />
 
+	<nav class="bloc bloc--clair sommaire" aria-label="Sommaire des réalisations">
+		<ul class="bloc__interieur sommaire__liste">
+			{
+				machines.map((m) => (
+					<li>
+						<a href={`#${m.id}`}>
+							<span class={`sommaire__image ${estPhoto(m.data.image) ? '' : 'sommaire__image--rendu'}`}>
+								{m.data.image && (
+									<ImageContenu
+										src={m.data.image}
+										alt=""
+										largeurs={[240, 480]}
+										tailles="(max-width: 40rem) 45vw, (max-width: 64rem) 22vw, 9rem"
+										chargement="eager"
+									/>
+								)}
+							</span>
+							<span class="sommaire__nom">{typo(m.data.nom)}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+
 	{
 		machines.map((m, i) => (
 			<section
-				class={`machine ${i % 2 === 0 ? 'machine--grise' : ''} ${i % 2 === 1 ? 'machine--inverse' : ''} ${i === 0 ? 'machine--premiere' : ''}`}
+				class={`machine ${i % 2 === 1 ? 'machine--grise machine--inverse' : ''}`}
 				id={m.id}
 			>
 				<div class="machine__interieur">
@@ -148,9 +175,61 @@ const fondAppel = machines.length % 2 === 1 ? 'bloc--blanc' : 'bloc--clair';
 		/* L'en-tête collé en haut ne masque pas la machine visée par un lien de l'accueil. */
 		scroll-margin-top: 6rem;
 	}
-	/* La première machine suit le titre de la page sans vide, dans le même bandeau gris. */
-	.machine--premiere {
-		padding-top: 0;
+	/* Sommaire : une vignette et un nom par machine, sur une ligne sur grand écran. */
+	.sommaire__liste {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(8, minmax(0, 1fr));
+		gap: 1.25rem 1rem;
+	}
+	@media (max-width: 64rem) {
+		.sommaire__liste {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 40rem) {
+		.sommaire__liste {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.sommaire a {
+		display: grid;
+		gap: 0.5rem;
+		text-decoration: none;
+		color: var(--bleu-nuit);
+	}
+	.sommaire__image {
+		display: block;
+		aspect-ratio: 4 / 3;
+		border-radius: var(--rayon);
+		overflow: hidden;
+		background: var(--blanc);
+		box-shadow: 0 4px 14px rgba(31, 48, 68, 0.08);
+	}
+	.sommaire__image :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	/* Rendu détouré : en entier, sur fond blanc. */
+	.sommaire__image--rendu :global(img) {
+		object-fit: contain;
+		padding: 0.4rem;
+		box-sizing: border-box;
+	}
+	.sommaire__nom {
+		font-family: var(--titres);
+		font-weight: 600;
+		font-size: 0.9rem;
+		line-height: 1.25;
+	}
+	.sommaire a:hover .sommaire__nom,
+	.sommaire a:focus-visible .sommaire__nom {
+		text-decoration: underline;
+		text-decoration-color: var(--orange);
+		text-underline-offset: 0.2em;
 	}
 	.machine__interieur {
 		max-width: var(--largeur);

@@ -163,8 +163,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   blanc sur l'accueil) ; pas de filets entre sections (Réalisations : fonds alternés) ;
   **jamais un titre seul dans une bande vide** (jugé « bizarre », « stagiaire ») : sur
   L'entreprise, le haut de page est une ouverture (titre, accroche, texte, photo à droite :
-  champ « image » du bloc d'en-tête) ; sur Nos réalisations, la première machine fait partie du
-  bandeau gris du titre (comme les coordonnées sur Contact), les suivantes alternent ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
+  champ « image » du bloc d'en-tête) ; sur Nos réalisations, le bandeau gris porte le titre et un
+  sommaire illustré des machines (vignette et nom, liens vers chaque machine), les machines
+  suivent en alternant blanc et gris (titre seul jugé « triste et flottant ») ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
   page (masse sombre) : appels de fin en fond clair. Pied de page sans logo. Logo de
   l'en-tête d'origine, « SPÉCIALES » en bleu (`avec-texte.svg`) : la version orange, essayée,
   a été jugée bizarre. Carrousel : flèches à
