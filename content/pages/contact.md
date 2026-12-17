@@ -29,7 +29,7 @@ blocs:
       - question: Travaillez-vous partout en France ?
         reponse: Oui. Nous sommes installés près de Tours et nous livrons et mettons en service sur l’ensemble du territoire.
       - question: Quel est le délai pour une machine spéciale ?
-        reponse: Il dépend du projet. Nous l’annonçons avec l’offre, étape par étape : étude, fabrication, mise en service.
+        reponse: 'Il dépend du projet. Nous l’annonçons avec l’offre, étape par étape : étude, fabrication, mise en service.'
       - question: Qui se charge du marquage CE ?
         reponse: Nous. Pour une machine neuve, c’est une obligation légale du fabricant. L’analyse des risques est menée dès la conception, et la machine est livrée avec sa déclaration de conformité, son marquage CE et sa notice d’instructions.
       - question: Intervenez-vous sur une machine existante ?
