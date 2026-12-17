@@ -123,7 +123,10 @@ const srcsetLogo = logos.pied.largeurs.map((l) => `/images/logo/rendus/pied-${l}
 		font-weight: 600;
 	}
 
+	/* Ce qui n'est pas cliquable (l'adresse) est en retrait ; ce qui l'est est blanc et
+	   souligné (demande du dirigeant, 2026-12-17 : « on ne sait pas ce qui est cliquable »). */
 	address {
+		color: rgba(255, 255, 255, 0.72);
 		font-style: normal;
 		font-size: 0.95rem;
 		line-height: 1.7;
@@ -148,11 +151,13 @@ const srcsetLogo = logos.pied.largeurs.map((l) => `/images/logo/rendus/pied-${l}
 	}
 	.pied a {
 		color: var(--blanc);
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-color: rgba(255, 255, 255, 0.4);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.3em;
 	}
 	.pied a:hover {
 		color: var(--orange);
-		text-decoration: underline;
 		text-decoration-color: var(--orange);
 	}
 	.pied .a-rediger {
