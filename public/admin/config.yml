@@ -914,6 +914,10 @@ collections:
           - { name: capital_social, label: Capital social, widget: string }
           - { name: siren, label: SIREN, widget: string }
           - { name: siret_siege, label: SIRET du siège, widget: string }
+          - { name: siege_adresse, label: Adresse du siège social, widget: string }
+          - name: siret_etablissement
+            label: SIRET de l'établissement (adresse du site)
+            widget: string
           - { name: tva_intracommunautaire, label: TVA intracommunautaire, widget: string }
           - { name: rcs, label: Immatriculation au RCS, widget: string }
           - { name: code_ape, label: Code APE, widget: string }

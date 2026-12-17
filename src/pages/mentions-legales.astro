@@ -6,6 +6,7 @@
 // les formules obligatoires vivent dans ce gabarit, pour qu'une modification de contenu ne
 // puisse pas casser la conformité de la page.
 import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
 import legal from '../../content/reglages/legal.json';
 import site from '../../content/reglages/site.json';
 
@@ -18,9 +19,9 @@ const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ �
 	titre="Mentions légales"
 	description={'Mentions légales du site automachine.net\u00a0: éditeur, directeur de la publication, hébergeur.'}
 >
-	<div class="bloc legal">
+	<EntetePage titre="Mentions légales" />
+	<div class="bloc bloc--blanc legal">
 		<div class="bloc__interieur">
-			<h1>Mentions légales</h1>
 
 			<h2>Éditeur du site</h2>
 			<dl>
@@ -32,14 +33,21 @@ const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ �
 						{nombres(legal.capital_social)}
 					</dd>
 				</div>
+				{/* Le siège social (registre) est à Tours ; on travaille à Rochecorbon, adresse du
+				    pied de page (dirigeant, 2026-12-17). */}
+				<div><dt>Siège social</dt><dd>{nombres(legal.siege_adresse)}</dd></div>
 				<div>
-					<dt>Siège social</dt>
+					<dt>Bureau d’études et atelier</dt>
 					<dd>
 						{`${site.adresse_voie}, ${site.adresse_code_postal} ${site.adresse_ville}, ${site.adresse_pays}`}
 					</dd>
 				</div>
 				<div><dt>SIREN</dt><dd>{nombres(legal.siren)}</dd></div>
 				<div><dt>SIRET du siège</dt><dd>{nombres(legal.siret_siege)}</dd></div>
+				<div>
+					<dt>SIRET de l’atelier</dt>
+					<dd>{nombres(legal.siret_etablissement)}</dd>
+				</div>
 				<div>
 					<dt>Immatriculation</dt>
 					<dd class={aCompleter(legal.rcs) ? 'a-rediger' : ''}>{nombres(legal.rcs)}</dd>
@@ -105,10 +113,9 @@ const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ �
 </Base>
 
 <style>
-	/* Texte en colonne lisible, mais calée sur le bord gauche du contenu, comme le haut de
-	   toutes les pages. */
-	.legal {
-		padding-top: clamp(2rem, 4vw, 3rem);
+	/* Texte en colonne lisible, calée sur le bord gauche du contenu, sous le bandeau de titre. */
+	.legal .bloc__interieur > :first-child {
+		margin-top: 0;
 	}
 	.legal .bloc__interieur > * {
 		max-width: 52rem;

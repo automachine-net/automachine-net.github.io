@@ -5,6 +5,7 @@
 // mesure d'audience Matomo configurée sans cookie, pas de formulaire (on nous écrit par
 // courriel). Toute évolution technique doit être répercutée ici.
 import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
 import legal from '../../content/reglages/legal.json';
 import site from '../../content/reglages/site.json';
 
@@ -17,18 +18,17 @@ const statistiques = (site as { statistiques_actives?: boolean }).statistiques_a
 	titre="Politique de confidentialité"
 	description="Ce que le site automachine.net collecte, pourquoi, pendant combien de temps, et comment exercer vos droits."
 >
-	<div class="bloc legal">
+	<EntetePage
+		titre="Politique de confidentialité"
+		chapeau="Ce site est volontairement sobre en données. Il ne charge aucun service extérieur, n’affiche aucune publicité et ne dépose aucun cookie."
+	/>
+	<div class="bloc bloc--blanc legal">
 		<div class="bloc__interieur">
-			<h1>Politique de confidentialité</h1>
-			<p class="chapeau">
-				Ce site est volontairement sobre en données. Il ne charge aucun service extérieur, n’affiche
-				aucune publicité et ne dépose aucun cookie.
-			</p>
 
 			<h2>Responsable du traitement</h2>
 			<p>
 				{
-					`${legal.raison_sociale}, ${site.adresse_voie}, ${site.adresse_code_postal} ${site.adresse_ville}, ${site.adresse_pays}.`
+					`${legal.raison_sociale}, siège social\u00a0: ${legal.siege_adresse}.`
 				}
 				Responsable&nbsp;: {legal.directeur_publication}.
 			</p>
@@ -118,16 +118,12 @@ const statistiques = (site as { statistiques_actives?: boolean }).statistiques_a
 </Base>
 
 <style>
-	/* Texte en colonne lisible, mais calée sur le bord gauche du contenu, comme le haut de
-	   toutes les pages. */
-	.legal {
-		padding-top: clamp(2rem, 4vw, 3rem);
+	/* Texte en colonne lisible, calée sur le bord gauche du contenu, sous le bandeau de titre. */
+	.legal .bloc__interieur > :first-child {
+		margin-top: 0;
 	}
 	.legal .bloc__interieur > * {
 		max-width: 52rem;
-	}
-	.legal .chapeau {
-		font-size: 1.15rem;
 	}
 	.legal h2 {
 		font-size: 1.35rem;

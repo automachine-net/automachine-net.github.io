@@ -58,6 +58,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
 - Langue : français uniquement. Rien à prévoir pour l'anglais.
 - Aucun service tiers côté client : polices auto-hébergées, pas de GTM/GA, pas de captcha
   externe, pas de CDN tiers. Matomo est le seul script de mesure, servi depuis notre domaine.
+- **Siège social (registre, confirmé par le dirigeant le 2026-12-17)** : 22 rue François Richer,
+  37000 Tours (SIRET …00062). On travaille à Rochecorbon (établissement, SIRET …00054),
+  adresse du pied de page et de la page Contact. Les mentions légales donnent les deux.
 - Migration domaine/DNS : hors périmètre. Ne rien toucher à `automachine.net`, EX2,
   Mailinblack, Microsoft 365. On prépare seulement le `.htaccess` de redirections 301 et
   `docs/BASCULE.md`.
@@ -155,7 +158,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   jugé laid), le chapeau est une **accroche**, jamais une précision technique ou de
   fonctionnement ; **haut de page sur le modèle de la page Outils** (titre calé sur le bord
   gauche du contenu, contenu juste en dessous, jamais centré dans une colonne étroite avec de
-  grands vides : « le bordel », « perdu au milieu de rien ») ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
+  grands vides : « le bordel », « perdu au milieu de rien »), **dans un bandeau gris clair**
+  qui marque le passage au contenu (bloc d'en-tête : champ `fond`, gris clair par défaut,
+  blanc sur l'accueil) ; pas de filets entre sections (Réalisations : fonds alternés) ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
   page (masse sombre) : appels de fin en fond clair. Pied de page sans logo. Logo de
   l'en-tête avec « SPÉCIALES » en orange (`avec-texte-orange.svg`). Carrousel : flèches à
   cheval sur le bord des cartes coupées. LinkedIn de la page Contact au nom du gérant, en
