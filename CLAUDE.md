@@ -119,8 +119,13 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   complément (logos à se procurer) : Festo, Stäubli, Norelem, KUKA, Keyence, Misumi.
 - **Ton des textes (2026-12-17)** : professionnel et vendeur, phrases courtes, peu de
   texte. Pas de longues listes à puces dans un bloc « texte » : utiliser le bloc « cartes »
-  (étapes numérotées, compétences, secteurs). Atout à mettre en avant : chez Automachine,
-  celui qui dessine la machine est celui qui la monte.
+  (étapes numérotées, compétences, secteurs). Atout à mettre en avant : ceux qui conçoivent
+  la machine sont ceux qui la construisent (« monte » jugé familier). Ne jamais promettre une
+  machine « juste du premier coup » : c'est faux, une machine spéciale se met au point ;
+  on dit que l'essentiel de la mise au point se fait dans notre atelier.
+- **Image d'entreprise (2026-12-17)** : Automachine doit paraître d'envergure. Pas de
+  présentation nominative de l'équipe, pas de hiérarchie, rien qui souligne la petite
+  taille. La photo de groupe de l'accueil, sans noms, suffit.
 - **Passe commune page par page (2026-12-17)** : l'ancien site sert de source de contenu,
   jamais de modèle ; on reprend ce qui est utile, réécrit, et on retire ce qui n'apporte
   rien. Le dirigeant ne veut pas de l'engagement « machines à impact positif depuis 2022 ».

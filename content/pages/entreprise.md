@@ -1,12 +1,12 @@
 ---
 libelle: Entreprise
 titre: Entreprise
-description: Automachine conçoit et fabrique des machines spéciales près de Tours depuis 2011. Celui qui dessine la machine est celui qui la monte.
+description: Automachine conçoit et fabrique des machines spéciales près de Tours depuis 2011. Ceux qui conçoivent la machine sont ceux qui la construisent.
 blocs:
   - type: hero
     surtitre: L’entreprise
-    titre: Celui qui dessine votre machine est celui qui la monte
-    chapeau: Pas de relais entre un bureau d’études et un atelier, pas d’information perdue en route. Chaque choix de conception est fait par quelqu’un qui devra le réaliser de ses mains. C’est notre meilleure garantie d’une machine juste du premier coup.
+    titre: Ceux qui conçoivent votre machine sont ceux qui la construisent
+    chapeau: Chez Automachine, le bureau d’études et l’atelier ne font qu’un. Aucune information ne se perd entre les plans et la fabrication, et chaque mise au point est faite par quelqu’un qui connaît la machine dans le détail.
 
   - type: texte-image
     fond: blanc
@@ -24,7 +24,7 @@ blocs:
   - type: cartes
     fond: clair
     titre: De l’idée à la machine en service
-    introduction: Une machine spéciale n’a pas de deuxième version. Elle doit être juste du premier coup.
+    introduction: Une machine spéciale est un exemplaire unique, qui se met au point. Notre méthode prévoit ces ajustements dès le départ, pour que l’essentiel se fasse dans notre atelier plutôt que dans le vôtre.
     numerotees: true
     cartes:
       - titre: Étudier
@@ -32,7 +32,7 @@ blocs:
       - titre: Concevoir
         texte: Mécanique, électricité, automatisme et sécurité avancent ensemble. Les risques sont analysés dès les premiers plans.
       - titre: Fabriquer et essayer
-        texte: La machine est montée et mise en route dans notre atelier avant de partir chez vous.
+        texte: La machine est assemblée, mise en route et mise au point dans notre atelier avant de partir chez vous.
       - titre: Mettre en service
         texte: Installation, réglages, formation de vos opérateurs. Déclaration de conformité, marquage CE et notice fournis.
 
@@ -65,7 +65,7 @@ blocs:
   - type: cartes
     fond: blanc
     titre: Les secteurs que nous servons
-    introduction: Un besoin précis, un exemplaire unique, aucune place pour l’à-peu-près.
+    introduction: Des contextes très différents, une même méthode.
     secteurs: true
 
   - type: clients
