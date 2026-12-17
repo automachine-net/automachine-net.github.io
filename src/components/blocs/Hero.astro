@@ -83,6 +83,11 @@ const phrases = bloc.titre.split(/(?<=[?!])\s+(?=[A-ZÀ-ÖØ-Þ])/u);
 	.phrase {
 		display: block;
 	}
+	/* Le chapeau suit le titre de près : il le prolonge. */
+	.hero h1,
+	.hero h2 {
+		margin-bottom: 0.3em;
+	}
 	.surtitre {
 		font-family: var(--titres);
 		font-weight: 500;

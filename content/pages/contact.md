@@ -5,7 +5,7 @@ description: Contacter Automachine, conception et fabrication de machines spéci
 blocs:
   - type: hero
     titre: Contact
-    chapeau: Décrivez-nous l’opération à réaliser, même sommairement, même sans plan. Nous vous dirons rapidement si c’est un sujet pour nous et ce qu’il faudrait pour aller plus loin.
+    chapeau: Décrivez-nous l’opération à réaliser, même sommairement. Nous vous dirons rapidement si c’est un sujet pour nous et ce qu’il faudrait pour aller plus loin.
 
   - type: cartes
     fond: blanc

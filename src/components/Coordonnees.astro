@@ -2,8 +2,12 @@
 // Coordonnées directes, en tête de la page Contact.
 //
 // Le site n'a pas de formulaire (décision du dirigeant, 2026-12-17) : on nous joint par
-// téléphone ou par courriel, les deux en grand, puis par courrier et sur LinkedIn (page du
-// gérant, à sa demande, 2026-12-17).
+// téléphone ou par courriel, les deux en grand et de la même taille, ou sur LinkedIn (page
+// du gérant). Pas de rubrique « par courrier » : personne ne nous écrit ainsi (dirigeant,
+// 2026-12-17). L'adresse postale reste dans le pied de page.
+//
+// Les trois rubriques suivent la grille des cartes placées en dessous (trois colonnes,
+// même écart), pour que tout s'aligne.
 //
 // L'adresse électronique n'est affichée que si elle est renseignée dans les réglages.
 import site from '../../content/reglages/site.json';
@@ -37,14 +41,6 @@ const horaires = site.horaires
 				</div>
 			)
 		}
-		<div class="coordonnees__entree">
-			<p class="coordonnees__libelle">Par courrier</p>
-			<address class="coordonnees__adresse">
-				{site.adresse_voie}<br />
-				{`${site.adresse_code_postal} ${site.adresse_ville}`}
-			</address>
-			{site.adresse_acces && <p class="coordonnees__precision">{typo(site.adresse_acces)}</p>}
-		</div>
 		{
 			site.linkedin && (
 				<div class="coordonnees__entree">
@@ -61,8 +57,8 @@ const horaires = site.horaires
 <style>
 	.coordonnees {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-		gap: 1.5rem 2.5rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem 2.5rem;
 		padding-top: 0.5rem;
 		padding-bottom: 1.5rem;
 		border-bottom: 1px solid var(--gris-moyen);
@@ -81,7 +77,7 @@ const horaires = site.horaires
 		display: inline-block;
 		font-family: var(--titres);
 		font-weight: 600;
-		font-size: clamp(1.5rem, 3vw, 2rem);
+		font-size: clamp(1.5rem, 2.3vw, 2rem);
 		line-height: 1.1;
 		color: var(--bleu-nuit);
 		text-decoration: none;
@@ -91,19 +87,31 @@ const horaires = site.horaires
 	.coordonnees__numero:hover {
 		color: var(--bleu);
 	}
-	/* Une adresse électronique est plus longue qu'un numéro : un cran plus petite, et coupée
-	   plutôt que de déborder sur un écran étroit. */
+	/* Même taille que le numéro. La taille suit la largeur de l'écran pour que l'adresse tienne
+	   dans sa colonne ; coupée en dernier recours plutôt que de déborder. */
 	.coordonnees__courriel {
-		font-size: clamp(1.15rem, 2.2vw, 1.5rem);
 		overflow-wrap: anywhere;
 	}
-	.coordonnees__adresse {
-		font-style: normal;
-		line-height: 1.5;
-	}
+	/* Les horaires tiennent sur une ligne. */
 	.coordonnees__precision {
 		margin: 0.6rem 0 0;
 		font-size: 0.9rem;
 		color: var(--gris-leger);
+		white-space: nowrap;
+	}
+	@media (max-width: 64rem) {
+		.coordonnees {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 42rem) {
+		.coordonnees {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 22rem) {
+		.coordonnees__precision {
+			white-space: normal;
+		}
 	}
 </style>

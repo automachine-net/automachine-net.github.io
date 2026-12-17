@@ -44,7 +44,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   Les lignes ci-dessous sur le formulaire ne s'appliquent plus.
   Réglages du dirigeant (2026-12-17) : adresse moreau@automachine.net, horaires « du lundi
   au vendredi, 9 h – 12 h et 14 h – 17 h », pas de repère d'accès, LinkedIn : page du
-  gérant. Titre de la page : « Contact » en grand.
+  gérant. Titre de la page : « Contact » en grand. Pas de rubrique « par courrier »
+  (« personne ne fait ça par courrier ») : l'adresse postale reste dans le pied de page.
+  Téléphone et courriel à la même taille ; horaires sur une seule ligne.
 - ~~Formulaire de contact~~ (abandonné) : script PHP, SMTP authentifié via un compte mail Infomaniak dédié
   (`site@` ou `noreply@`), jamais Microsoft 365. Destinataires dans un JSON éditable dans le CMS.
   Anti-spam : champ piège + limitation de fréquence, pas de captcha externe. Aucun stockage.

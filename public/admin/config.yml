@@ -791,11 +791,6 @@ collections:
           - { name: adresse_code_postal, label: Adresse — code postal, widget: string }
           - { name: adresse_ville, label: Adresse — ville, widget: string }
           - { name: adresse_pays, label: Adresse — pays, widget: string }
-          - name: adresse_acces
-            label: Adresse — repère d'accès
-            widget: string
-            required: false
-            hint: Une indication pour nous trouver, affichée sous l'adresse sur la page Contact.
           - { name: telephone, label: Téléphone, widget: string }
           - name: horaires
             label: Horaires
