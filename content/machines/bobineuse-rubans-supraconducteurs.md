@@ -2,7 +2,7 @@
 nom: Bobineuse de rubans supraconducteurs
 ordre: 2
 secteur: Recherche
-resume: Une machine de bobinage modulaire pour rubans supraconducteurs à haute température, livrée en 2023.
+resume: Une machine de bobinage modulaire pour rubans supraconducteurs à haute température.
 description: |
   Les rubans supraconducteurs à haute température servent à produire des champs magnétiques
   intenses et homogènes, comme ceux de l’imagerie médicale. Ils sont aussi au cœur des

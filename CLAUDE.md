@@ -89,9 +89,10 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
 
 ## Contenu et structure
 
-- Arborescence : `/`, `/entreprise`, `/machines` (5–6 réalisations, page unique déroulante,
-  grandes images pleine largeur, ni grille ni filtres), `/machines/[slug]` (fiche + visionneuse
-  3D ; nom du client seulement avec accord écrit, sinon secteur),
+- Arborescence : `/`, `/entreprise`, `/realisations` (page unique déroulante, grandes images,
+  ni grille ni filtres ; **2026-12-17 : plus de fiche par machine**, le détail de chaque
+  machine se déplie sous un bouton « Voir le détail », les cartes de l'accueil mènent à
+  `/realisations/#<machine>` ; menu « Réalisations » au lieu de « Machines »),
   `/outils/quiz-reglement-machines`, `/outils/simulateur-carbone`, `/outils/reversibilite`,
   `/contact`, `/mentions-legales`, `/confidentialite`.
 - **`/secteurs` supprimé (2026-09-02)** : pas assez de matière pour une page par secteur.
@@ -137,6 +138,15 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   la machine sont ceux qui la construisent (« monte » jugé familier). Ne jamais promettre une
   machine « juste du premier coup » : c'est faux, une machine spéciale se met au point ;
   on dit que l'essentiel de la mise au point se fait dans notre atelier.
+- **Pages (2026-12-17, dirigeant)** : le grand titre d'une page de premier niveau est son
+  nom (« Entreprise », « Réalisations », « Outils », « Contact »), le message va dans le
+  chapeau ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
+  page (masse sombre) : appels de fin en fond clair. Pied de page sans logo. Logo de
+  l'en-tête avec « SPÉCIALES » en orange (`avec-texte-orange.svg`). Carrousel : flèches à
+  cheval sur le bord des cartes coupées. LinkedIn de la page Contact au nom du gérant, en
+  grand (demande du dirigeant, seule exception à « rien de nominatif »). Fiches machines sans
+  dates. Descriptions d'outils sans mode d'emploi (« étape par étape », « à manipuler ») ; un
+  quiz s'annonce « Quiz : … ».
 - **Épuration (2026-12-17, demandée par le dirigeant)** : chaque idée dite une fois. Ne plus
   répéter « aucune machine du commerce / rien d'existant / le marché ne propose pas » (le
   titre de l'accueil le dit), ni les phrases de remplissage (« une même méthode », « nous vous

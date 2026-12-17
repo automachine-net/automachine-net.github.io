@@ -4,8 +4,8 @@ titre: Entreprise
 description: Automachine conçoit et fabrique des machines spéciales près de Tours depuis 2011. Ceux qui conçoivent la machine sont ceux qui la construisent.
 blocs:
   - type: hero
-    titre: Ceux qui conçoivent votre machine sont ceux qui la construisent
-    chapeau: Rien ne se perd entre les plans et la fabrication, et chaque mise au point est faite par quelqu’un qui connaît la machine dans le détail.
+    titre: Entreprise
+    chapeau: Ceux qui conçoivent votre machine sont ceux qui la construisent. Rien ne se perd entre les plans et la fabrication.
 
   - type: texte-image
     fond: blanc
@@ -23,7 +23,6 @@ blocs:
   - type: cartes
     fond: clair
     titre: De l’idée à la machine en service
-    introduction: Une machine spéciale se met au point. L’essentiel se fait dans notre atelier, pas dans le vôtre.
     numerotees: true
     cartes:
       - titre: Étudier
@@ -38,7 +37,6 @@ blocs:
   - type: cartes
     fond: blanc
     titre: Six métiers, une seule équipe
-    introduction: 'Elles servent aussi vos machines existantes, même construites par d’autres : rétrofit, modification, mise aux normes.'
     cartes:
       - titre: Mécanique
         texte: Conception 3D et calcul par éléments finis.
@@ -63,7 +61,7 @@ blocs:
 
   - type: cartes
     fond: blanc
-    titre: Nos secteurs
+    titre: Nos secteurs d’activité
     secteurs: true
 
   - type: clients
