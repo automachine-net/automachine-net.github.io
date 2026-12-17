@@ -10,11 +10,13 @@ import legal from '../../content/reglages/legal.json';
 import site from '../../content/reglages/site.json';
 
 const aCompleter = (v: string) => v.trim().startsWith('[');
+// Espaces des nombres : fine insécable entre les groupes de chiffres, insécable devant €.
+const nombres = (v: string) => v.replace(/(\d) (?=\d)/g, '$1\u202f').replace(/ €/g, '\u00a0€');
 ---
 
 <Base
 	titre="Mentions légales"
-	description="Mentions légales du site automachine.net : éditeur, directeur de la publication, hébergeur."
+	description={'Mentions légales du site automachine.net\u00a0: éditeur, directeur de la publication, hébergeur.'}
 >
 	<div class="bloc legal">
 		<div class="bloc__interieur">
@@ -27,7 +29,7 @@ const aCompleter = (v: string) => v.trim().startsWith('[');
 				<div>
 					<dt>Capital social</dt>
 					<dd class={aCompleter(legal.capital_social) ? 'a-rediger' : ''}>
-						{legal.capital_social}
+						{nombres(legal.capital_social)}
 					</dd>
 				</div>
 				<div>
@@ -36,11 +38,11 @@ const aCompleter = (v: string) => v.trim().startsWith('[');
 						{`${site.adresse_voie}, ${site.adresse_code_postal} ${site.adresse_ville}, ${site.adresse_pays}`}
 					</dd>
 				</div>
-				<div><dt>SIREN</dt><dd>{legal.siren}</dd></div>
-				<div><dt>SIRET du siège</dt><dd>{legal.siret_siege}</dd></div>
+				<div><dt>SIREN</dt><dd>{nombres(legal.siren)}</dd></div>
+				<div><dt>SIRET du siège</dt><dd>{nombres(legal.siret_siege)}</dd></div>
 				<div>
 					<dt>Immatriculation</dt>
-					<dd class={aCompleter(legal.rcs) ? 'a-rediger' : ''}>{legal.rcs}</dd>
+					<dd class={aCompleter(legal.rcs) ? 'a-rediger' : ''}>{nombres(legal.rcs)}</dd>
 				</div>
 				<div><dt>Numéro de TVA intracommunautaire</dt><dd>{legal.tva_intracommunautaire}</dd></div>
 				<div>
@@ -73,20 +75,19 @@ const aCompleter = (v: string) => v.trim().startsWith('[');
 
 			<h2>Propriété intellectuelle</h2>
 			<p>
-				L’ensemble des contenus de ce site, textes, images, rendus tridimensionnels et éléments
-				graphiques, est la propriété de {legal.raison_sociale}, sauf mention contraire. Toute
+				L’ensemble des contenus de ce site, textes, photographies, images et éléments graphiques,
+				est la propriété de {legal.raison_sociale}, sauf mention contraire. Toute
 				reproduction ou représentation, totale ou partielle, sans autorisation écrite préalable est
 				interdite.
 			</p>
 			<p>
-				Les logos des sociétés citées appartiennent à leurs titulaires respectifs et sont reproduits
-				avec leur accord.
+				Les marques et logos cités appartiennent à leurs titulaires respectifs.
 			</p>
 
 			<h2>Données personnelles</h2>
 			<p>
-				Le traitement des messages que vous nous envoyez et la mesure d’audience sont décrits dans
-				la <a href="/confidentialite">politique de confidentialité</a>.
+				Leur traitement est décrit dans la
+				<a href="/confidentialite">politique de confidentialité</a>.
 			</p>
 
 			<h2>Responsabilité</h2>
@@ -95,12 +96,21 @@ const aCompleter = (v: string) => v.trim().startsWith('[');
 				pas un conseil juridique, en particulier celles relatives à la réglementation applicable aux
 				machines.
 			</p>
+			<p>
+				Les fourchettes de prix données par l’estimateur sont indicatives&nbsp;: elles ne constituent
+				pas une offre et n’engagent pas {legal.raison_sociale}.
+			</p>
 		</div>
 	</div>
 </Base>
 
 <style>
-	.legal .bloc__interieur {
+	/* Texte en colonne lisible, mais calée sur le bord gauche du contenu, comme le haut de
+	   toutes les pages. */
+	.legal {
+		padding-top: clamp(2rem, 4vw, 3rem);
+	}
+	.legal .bloc__interieur > * {
 		max-width: 52rem;
 	}
 	.legal h2 {
