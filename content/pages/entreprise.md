@@ -4,7 +4,6 @@ titre: Entreprise
 description: Automachine conçoit et fabrique des machines spéciales près de Tours depuis 2011. Ceux qui conçoivent la machine sont ceux qui la construisent.
 blocs:
   - type: hero
-    surtitre: L’entreprise
     titre: Ceux qui conçoivent votre machine sont ceux qui la construisent
     chapeau: Rien ne se perd entre les plans et la fabrication, et chaque mise au point est faite par quelqu’un qui connaît la machine dans le détail.
 
@@ -16,7 +15,7 @@ blocs:
     image_alt: Installation d’une machine dans un hall d’essais. Le bâti est suspendu au palan pendant qu’un membre de l’équipe contrôle sa position au mètre ruban.
     texte: |
       Fondée en 2011 sous le nom de Sourcitem, devenue Automachine en 2017, l’entreprise est
-      installée à Rochecorbon, près de Tours.
+      installée à Rochecorbon.
 
       PME, grands groupes industriels, organismes de recherche : nos clients arrivent avec
       un besoin précis et repartent avec une machine unique, mise en service chez eux.
