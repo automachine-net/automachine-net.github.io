@@ -1,0 +1,83 @@
+---
+// Page Contact : renvoi vers l'estimateur de prix, juste sous les coordonnées, pour que le
+// visiteur situe son budget avant de prendre contact (demande du dirigeant, 2026-12-17).
+// Même illustration que la vignette de l'estimateur sur la page Outils.
+import DessinOutil from './DessinOutil.astro';
+---
+
+<section class="bloc bloc--blanc estimation">
+	<div class="bloc__interieur">
+		<a class="estimation__carte" href="/outils/estimateur-prix">
+			<span class="estimation__visuel" aria-hidden="true">
+				<DessinOutil outil="prix" />
+			</span>
+			<span class="estimation__texte">
+				<span class="estimation__titre">Quel budget pour votre machine ?</span>
+				<span>
+					Situez-le avant de nous appeler : quelques réponses sur votre projet, même
+					approximatives, et une fourchette de prix en retour.
+				</span>
+				<span class="bouton estimation__bouton">Simuler le prix de votre machine</span>
+			</span>
+		</a>
+	</div>
+</section>
+
+<style>
+	.estimation {
+		padding-top: clamp(1.5rem, 3vw, 2.25rem);
+		padding-bottom: 0;
+	}
+	.estimation__carte {
+		display: grid;
+		grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+		align-items: center;
+		overflow: hidden;
+		background: var(--gris-clair);
+		border: 1px solid var(--gris-moyen);
+		border-radius: var(--rayon);
+		color: inherit;
+		text-decoration: none;
+		transition: border-color 0.2s;
+	}
+	.estimation__carte:hover,
+	.estimation__carte:focus-visible {
+		border-color: var(--bleu);
+	}
+	.estimation__visuel {
+		display: block;
+		height: 100%;
+		min-height: 9.5rem;
+		background: var(--bleu);
+	}
+	.estimation__texte {
+		display: grid;
+		gap: 0.6rem;
+		justify-items: start;
+		padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem);
+		max-width: 40rem;
+	}
+	.estimation__titre {
+		font-family: var(--titres);
+		font-weight: 600;
+		font-size: clamp(1.3rem, 2vw, 1.6rem);
+		line-height: 1.15;
+		color: var(--bleu-nuit);
+	}
+	.estimation__bouton {
+		margin-top: 0.4rem;
+	}
+	.estimation__carte:hover .estimation__bouton,
+	.estimation__carte:focus-visible .estimation__bouton {
+		background: var(--bleu);
+	}
+	@media (max-width: 44rem) {
+		.estimation__carte {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.estimation__visuel {
+			aspect-ratio: 640 / 280;
+			min-height: 0;
+		}
+	}
+</style>
