@@ -2,10 +2,12 @@
 // Coordonnées directes, en tête de la page Contact.
 //
 // Le site n'a pas de formulaire (décision du dirigeant, 2026-12-17) : on nous joint par
-// téléphone ou par courriel, les deux en grand, puis par courrier et sur LinkedIn.
+// téléphone ou par courriel, les deux en grand, puis par courrier et sur LinkedIn (page de
+// l'entreprise, pas celle du dirigeant : rien de nominatif sur le site).
 //
 // L'adresse électronique n'est affichée que si elle est renseignée dans les réglages.
 import site from '../../content/reglages/site.json';
+import { typo } from '../scripts/typographie';
 const numero = site.telephone.replace(/\s/g, '');
 ---
 
@@ -14,6 +16,7 @@ const numero = site.telephone.replace(/\s/g, '');
 		<div class="coordonnees__entree">
 			<p class="coordonnees__libelle">Par téléphone</p>
 			<a class="coordonnees__numero" href={`tel:${numero}`}>{site.telephone}</a>
+			{site.horaires && <p class="coordonnees__precision">{typo(site.horaires)}</p>}
 		</div>
 		{
 			site.email && (
@@ -31,13 +34,14 @@ const numero = site.telephone.replace(/\s/g, '');
 				{site.adresse_voie}<br />
 				{`${site.adresse_code_postal} ${site.adresse_ville}`}
 			</address>
+			{site.adresse_acces && <p class="coordonnees__precision">{typo(site.adresse_acces)}</p>}
 		</div>
 		{
 			site.linkedin && (
 				<div class="coordonnees__entree">
 					<p class="coordonnees__libelle">Sur LinkedIn</p>
 					<a href={site.linkedin} rel="noopener">
-						Page du dirigeant
+						Page de l’entreprise
 					</a>
 				</div>
 			)
@@ -87,5 +91,10 @@ const numero = site.telephone.replace(/\s/g, '');
 	.coordonnees__adresse {
 		font-style: normal;
 		line-height: 1.5;
+	}
+	.coordonnees__precision {
+		margin: 0.6rem 0 0;
+		font-size: 0.9rem;
+		color: var(--gris-leger);
 	}
 </style>
