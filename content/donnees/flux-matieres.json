@@ -41,8 +41,8 @@
     },
     {
       "cle": "exportations",
-      "titre": "Ce qui repart aussitôt",
-      "commentaire": "Produits finis et énergie réexportés sans avoir été transformés ici.",
+      "titre": "Ce qui part à l'étranger",
+      "commentaire": "Matières, produits et énergie vendus hors de France.",
       "actifs": ["exportations"],
       "chiffre": "exportations"
     },

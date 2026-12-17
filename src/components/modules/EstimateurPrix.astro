@@ -316,6 +316,23 @@ const uid = `prix${compteurs.__exemplaires_prix}`;
 			)
 		}
 	</section>
+
+	{
+		/* Bandeau collé en bas de l'écran pendant qu'on remplit le questionnaire : le montant
+		   se suit en direct sans descendre jusqu'au résultat (décision du dirigeant,
+		   2026-12-17). Masqué pour les lecteurs d'écran, qui ont déjà le résultat annoncé. */
+		!apercu && (
+			<div class="flottant" data-flottant hidden aria-hidden="true">
+				<div class="flottant__interieur">
+					<span class="flottant__libelle">Ordre de prix</span>
+					<span class="flottant__valeur" data-flottant-valeur />
+					<button type="button" class="flottant__voir" tabindex="-1" data-flottant-voir>
+						Voir le détail
+					</button>
+				</div>
+			</div>
+		)
+	}
 </div>
 
 <script>
@@ -421,14 +438,47 @@ const uid = `prix${compteurs.__exemplaires_prix}`;
 		const legende = element(resultat, '[data-legende]');
 		const detailParts = element(resultat, '[data-detail-parts]');
 
+		// ---------------------------------------------------------- Bandeau collé
+		// Visible quand le questionnaire est à l'écran et que le résultat ne l'est pas.
+		const flottant = racine.querySelector<HTMLElement>('[data-flottant]');
+		const flottantValeur = flottant?.querySelector<HTMLElement>('[data-flottant-valeur]');
+		let formVisible = false;
+		let resultatVisible = false;
+		let vide = true;
+		const majFlottant = () => {
+			if (flottant) flottant.hidden = vide || !formVisible || resultatVisible;
+		};
+		if (flottant && 'IntersectionObserver' in window) {
+			const observateur = new IntersectionObserver((entrees) => {
+				for (const en of entrees) {
+					if (en.target === form) formVisible = en.isIntersecting;
+					else resultatVisible = en.isIntersecting;
+				}
+				majFlottant();
+			});
+			observateur.observe(form);
+			observateur.observe(resultat);
+			flottant.querySelector('[data-flottant-voir]')?.addEventListener('click', () => {
+				const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+				resultat.scrollIntoView({ behavior: doux ? 'smooth' : 'auto', block: 'start' });
+			});
+		}
+
 		function recalculer() {
 			const e = lireEntrees();
 			ajusterALaNature(e.nature);
 			const r = estimer(M, e, Number(indicePrix.indice) || 1, Number(indicePrix.marge_pct) || 0);
 
+			vide = r.vide;
 			if (r.vide) {
 				resultat.hidden = true;
+				majFlottant();
 				return;
+			}
+			if (flottantValeur) {
+				flottantValeur.textContent = typo(
+					`${formaterEuros(r.bas)} à ${formaterEuros(r.haut)} HT`
+				);
 			}
 
 			element(resultat, '[data-bas]').textContent = formaterEuros(r.bas);
@@ -491,6 +541,7 @@ const uid = `prix${compteurs.__exemplaires_prix}`;
 			);
 
 			resultat.hidden = false;
+			majFlottant();
 		}
 
 		form.addEventListener('input', recalculer);
@@ -865,6 +916,71 @@ const uid = `prix${compteurs.__exemplaires_prix}`;
 	/* ── Résultat ─────────────────────────────────────────────────────────────── */
 	.resultat {
 		margin-top: 2.5rem;
+		/* Sous l'en-tête collé, quand on y descend par le bouton du bandeau. */
+		scroll-margin-top: 7rem;
+	}
+
+	/* Bandeau collé en bas de l'écran. */
+	.flottant {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 15;
+		background: var(--bleu-nuit);
+		color: var(--blanc);
+		box-shadow: 0 -4px 16px rgb(0 0 0 / 0.15);
+	}
+	.flottant[hidden] {
+		display: none;
+	}
+	.flottant__interieur {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem 1.25rem;
+		flex-wrap: wrap;
+		max-width: var(--largeur, 72rem);
+		margin: 0 auto;
+		padding: 0.8rem var(--marge);
+	}
+	.flottant__libelle {
+		font-family: var(--titres);
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--bleu-clair);
+	}
+	.flottant__valeur {
+		font-family: var(--titres);
+		font-weight: 700;
+		font-size: 1.35rem;
+		line-height: 1.2;
+	}
+	.flottant__voir {
+		margin-left: auto;
+		background: none;
+		border: 1px solid var(--blanc);
+		border-radius: var(--rayon);
+		color: var(--blanc);
+		font: inherit;
+		font-family: var(--titres);
+		font-weight: 600;
+		font-size: 0.85rem;
+		padding: 0.45rem 0.9rem 0.35rem;
+		cursor: pointer;
+	}
+	.flottant__voir:hover {
+		background: var(--blanc);
+		color: var(--bleu-nuit);
+	}
+	@media (max-width: 36rem) {
+		.flottant__valeur {
+			font-size: 1.1rem;
+		}
+		.flottant__libelle {
+			display: none;
+		}
 	}
 	.resultat h2 {
 		font-size: 1.1rem;

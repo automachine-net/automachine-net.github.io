@@ -140,7 +140,7 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   peinture robotisée, banc de test de coupleurs, bornes de livres, bornes d'enquête. Faits
   tirés de l'ancien site et des dossiers clients uniquement. Photos recadrées pour ôter les
   marquages clients quand c'est possible ; restent visibles les logos SNCF et Yoteq sur les
-  bornes (leurs propres produits). Un rendu PNG détouré s'affiche en entier, une photo JPG
+  bornes (leurs propres produits), **gardés par décision du dirigeant**. Un rendu PNG détouré s'affiche en entier, une photo JPG
   remplit son cadre (liste des machines et carrousel).
 - **Illustrations de secteurs fournies : écartées.** Vectoriels d'aspect banque d'images,
   vingt à quarante couleurs hors palette, correspondant à l'anti-référence du brief.
@@ -225,6 +225,9 @@ s'ajoute à la liste du bloc en même temps qu'il est créé.
      publiées reprises telles quelles, écart de bouclage d'environ 20 Mt signalé, non
      corrigé). Dessin original, seules les valeurs sont reprises. Textes d'étapes à relire.
      Le cumul « perdu » calculé donne 36 % (5,5 + 30,7) ; le dirigeant dit 35 % à l'oral.
+     **2026-12-17** : deux textes corrigés avec son accord : l'entrée porte sur « l'économie
+     française » (pas « une industrie ») ; l'étape exportations devient « Ce qui part à
+     l'étranger » (les 202 Mt comptent toutes les exportations, pas seulement des réexportations).
    - **Boucle ou hélice** (`/outils/reversibilite`, livré 2026-09-03) : cycle de dix tours
      en perspective, piloté par quatre curseurs, un par critère de réversibilité (coût,
      qualité, délai, pertes par cycle). Critères tenus, les tours se superposent en une
@@ -254,6 +257,9 @@ s'ajoute à la liste du bloc en même temps qu'il est créé.
      modèle (robots, axes motorisés, contrôle, encombrement), les autres réponses prises à
      leur valeur par défaut. Le calcul est le même : à réponses égales, l'aperçu et le
      questionnaire entier donnent le même montant. Un bouton renvoie vers l'outil complet.
+   - **Bandeau de prix collé (2026-12-17, accord du dirigeant)** : sur la page complète,
+     la fourchette reste visible en bas de l'écran pendant qu'on remplit le questionnaire,
+     et disparaît quand le résultat détaillé arrive à l'écran.
    - **Livré (2026-09-04)** : `/outils/estimateur-prix`, modèle dans `content/donnees/prix.json`,
      calcul dans `src/scripts/prix.ts`. Le JSON ne contient aucun client ni prix réel.
      **Valeurs validées par le dirigeant le 2026-09-04 : la page est publiée et référencée.**
