@@ -1,9 +1,11 @@
 ---
-// Bloc « logos ». Les logos, à taille égale, sur une grille régulière. Deux listes, chacune
-// tenue dans son fichier de réglages : les clients (clients.json) et les marques de matériel
-// et de logiciels avec lesquelles nous travaillons (marques.json, ajoutée le 2026-12-17).
+// Bloc « logos ». Les logos, à taille apparente égale et en gris, sur des rangées
+// régulières. Deux listes, chacune tenue dans son fichier de réglages : les clients
+// (clients.json) et les marques de matériel et de logiciels avec lesquelles nous travaillons
+// (marques.json, ajoutée le 2026-12-17).
 import reglagesClients from '../../../content/reglages/clients.json';
 import reglagesMarques from '../../../content/reglages/marques.json';
+import fs from 'node:fs';
 import { classeFond as classeFond_ } from '../../scripts/blocs';
 
 export interface BlocClients {
@@ -24,31 +26,66 @@ const logos = [...reglages.clients].sort((a, b) =>
 // « ?? » laissait passer la chaîne vide que le CMS enregistre quand le champ n'est pas
 // rempli, et le titre disparaissait. « || » retombe bien sur le titre par défaut.
 const titre = bloc.titre || reglages.titre;
-// Marques : rangées équilibrées, six logos au plus par rangée (11 → 6 + 5, 7 → 4 + 3).
-const rangees = Math.ceil(logos.length / 6) || 1;
+// Même taille apparente pour tous les logos : à surface égale, un logo carré et un logo six
+// fois plus large que haut paraissent aussi gros l'un que l'autre. Les proportions sont lues
+// dans les fichiers à la construction (en-tête du PNG, viewBox du SVG).
+const proportions = (chemin: string): number => {
+	try {
+		const fichier = `public${chemin}`;
+		if (/\.svg$/i.test(fichier)) {
+			const t = fs.readFileSync(fichier, 'utf8');
+			const vb = t.match(/viewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
+			if (vb) return parseFloat(vb[1]) / parseFloat(vb[2]);
+		} else if (/\.png$/i.test(fichier)) {
+			const o = fs.readFileSync(fichier);
+			return o.readUInt32BE(16) / o.readUInt32BE(20);
+		}
+	} catch {
+		// Fichier introuvable ou illisible : proportions par défaut ci-dessous.
+	}
+	return 2;
+};
+const marques = bloc.liste === 'marques';
+// Surface visée (en rem²) et plafonds : les clients un peu plus grands que les marques.
+const surface = marques ? 5.5 : 8;
+const hauteurMax = marques ? 2.3 : 3.2;
+const largeurMax = marques ? 6.5 : 7;
+const dimensions = (chemin: string) => {
+	const r = proportions(chemin);
+	let l = Math.sqrt(surface * r);
+	let h = Math.sqrt(surface / r);
+	if (h > hauteurMax) [l, h] = [(l * hauteurMax) / h, hauteurMax];
+	if (l > largeurMax) [l, h] = [largeurMax, (h * largeurMax) / l];
+	return { l: l.toFixed(2), h: h.toFixed(2), r };
+};
+// Rangées équilibrées : sept logos au plus par rangée pour les clients, six pour les marques
+// (11 → 6 + 5).
+const maxParRangee = marques ? 6 : 7;
+const rangees = Math.ceil(logos.length / maxParRangee) || 1;
 const parRangee = Math.ceil(logos.length / rangees) || 1;
 ---
 
 <section class={`bloc ${classeFond}`}>
 	<div class="bloc__interieur">
 		<h2 class="clients__titre">{titre}</h2>
-		<ul
-			class={bloc.liste === 'marques' ? 'clients clients--marques' : 'clients'}
-			style={bloc.liste === 'marques' ? `--par-rangee: ${parRangee}` : undefined}
-		>
+		<ul class={marques ? 'clients clients--marques' : 'clients'} style={`--par-rangee: ${parRangee}`}>
 			{
-				logos.map((c) => (
-					<li>
-						<img
-							src={c.logo}
-							alt={c.nom}
-							width="200"
-							height="200"
-							loading="lazy"
-							decoding="async"
-						/>
-					</li>
-				))
+				logos.map((c) => {
+					const d = dimensions(c.logo);
+					return (
+						<li>
+							<img
+								src={c.logo}
+								alt={c.nom}
+								width={Math.round(100 * d.r)}
+								height="100"
+								style={`width: ${d.l}rem; height: ${d.h}rem`}
+								loading="lazy"
+								decoding="async"
+							/>
+						</li>
+					);
+				})
 			}
 		</ul>
 	</div>
@@ -68,57 +105,61 @@ const parRangee = Math.ceil(logos.length / rangees) || 1;
 		color: var(--bleu-clair);
 	}
 
-	/* Colonnes de largeur égale, qui se répartissent d'elles-mêmes quel que soit le nombre de
-	   logos. Pas de cadres : c'est l'alignement qui structure la rangée. */
+	/* Cases de largeur égale, rangées centrées et équilibrées : la largeur maximale de la
+	   liste est calculée pour « --par-rangee » cases. Pas de cadres : c'est l'alignement
+	   qui structure le bandeau. */
 	.clients {
+		--case: 8rem;
+		--ecart: 2rem;
 		list-style: none;
-		margin: 0;
+		margin: 0 auto;
 		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
-		align-items: center;
-		gap: 2.5rem 1.5rem;
-	}
-	.clients li {
-		display: grid;
-		place-items: center;
-	}
-	/* La hauteur du logo est donnée en valeur absolue, jamais en pourcentage : dans une case
-	   centrée, une hauteur en pourcentage ne se résout pas et le navigateur retombe sur la
-	   taille d'origine de l'image, qui déborde. « contain » conserve les proportions.
-	   Cette hauteur fixe réserve aussi la place avant le chargement : rien ne saute. */
-	.clients img {
-		width: 100%;
-		height: 3.75rem;
-		object-fit: contain;
-	}
-	/* Les logos clients sont rognés au plus près dans leurs fichiers (2026-12-17) : chacun
-	   remplit sa case au lieu de flotter dans un carré de marges blanches.
-	   Plusieurs logos clients sont fournis sur fond blanc opaque : sur un fond gris clair,
-	   ils formaient des carrés blancs. Le mode « produit » rend le blanc invisible sur un
-	   fond clair sans modifier les logos. Jamais sur fond sombre, où il les éteindrait. */
-	.bloc:not(.bloc--sombre) .clients img {
-		mix-blend-mode: multiply;
-	}
-
-	/* Les logos des marques sont des bandeaux allongés (jusqu'à six fois plus larges que
-	   hauts), rognés au plus près. Des cases plus larges et moins hautes : chaque logo
-	   occupe la largeur de sa case au lieu de rétrécir dans un carré. Rangées centrées, dont
-	   la largeur est calculée pour « --par-rangee » cases : onze logos se répartissent en six
-	   et cinq plutôt qu'en sept et quatre. */
-	.clients--marques {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 2.5rem;
-		max-width: calc(var(--par-rangee, 4) * 9rem + (var(--par-rangee, 4) - 1) * 2.5rem + 1px);
-		margin-inline: auto;
+		align-items: center;
+		gap: 2.25rem var(--ecart);
+		max-width: calc(
+			var(--par-rangee, 6) * var(--case) + (var(--par-rangee, 6) - 1) * var(--ecart) + 1px
+		);
 	}
-	/* Un peu plus petits que les logos clients, qui doivent rester les plus visibles. */
+	.clients--marques {
+		--case: 7.5rem;
+	}
+	.clients li {
+		flex: 0 0 var(--case);
+		height: 3.5rem;
+		display: grid;
+		place-items: center;
+	}
 	.clients--marques li {
-		flex: 0 1 9rem;
+		height: 2.5rem;
 	}
-	.clients--marques img {
-		height: 2rem;
+	/* Sur téléphone, des cases plus étroites : trois logos par rangée plutôt que deux. */
+	@media (max-width: 36rem) {
+		.clients {
+			--case: 6rem;
+			--ecart: 1.25rem;
+		}
+		.clients--marques {
+			--case: 6rem;
+		}
+	}
+	/* Largeur et hauteur de chaque logo sont posées dans le code, à surface égale.
+	   En gris uniforme : vingt couleurs de marques côte à côte faisaient désordre ; en gris,
+	   c'est la rangée qu'on voit, puis chaque nom. */
+	.clients img {
+		max-width: 100%;
+		object-fit: contain;
+		filter: grayscale(1);
+		opacity: 0.8;
+	}
+	/* Sur fond clair, le mode « produit » efface les liserés clairs laissés autour des logos
+	   détourés. Jamais sur fond sombre, où il les éteindrait. */
+	.bloc:not(.bloc--sombre) .clients img {
+		mix-blend-mode: multiply;
+	}
+	.bloc--sombre .clients img {
+		opacity: 1;
 	}
 </style>
