@@ -8,13 +8,8 @@ description: |
   intenses et homogènes, comme ceux de l’imagerie médicale. Ils sont aussi au cœur des
   recherches sur la fusion nucléaire.
 
-  Pour un laboratoire de recherche, nous avons mené le projet de bout en bout : étude de
-  faisabilité et cahier des charges, conception, fabrication, essais, livraison et mise en
-  service sur site. La machine travaille dans une enceinte protégée.
-
-  Le dossier remis au client comprenait notamment le plan d’assurance qualité, les schémas
-  électriques, le modèle 3D et les plans, les manuels d’utilisation et la déclaration de
-  conformité CE.
+  Pour un laboratoire de recherche, nous avons mené ce projet depuis l’étude de faisabilité
+  jusqu’à la mise en service sur site.
 caracteristiques: []
 image: /images/machines/bobineuse-rubans.jpg
 image_alt: Bobineuse de rubans supraconducteurs dans notre atelier. Enceinte grillagée avec barrières immatérielles jaunes, modules de bobinage, armoire électrique et écran de pilotage.

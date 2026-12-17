@@ -135,12 +135,17 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
 - **Ton des textes (2026-12-17)** : professionnel et vendeur, phrases courtes, peu de
   texte. Pas de longues listes à puces dans un bloc « texte » : utiliser le bloc « cartes »
   (étapes numérotées, compétences, secteurs). Atout à mettre en avant : ceux qui conçoivent
-  la machine sont ceux qui la construisent (« monte » jugé familier). Ne jamais promettre une
+  la machine sont ceux qui la construisent (« monte » jugé familier). L'avantage réel est la
+  continuité de la conception à la mise au point (« entre les plans et la fabrication »
+  refusé). **Textes des machines : rien de générique** (dossier remis au client, carters,
+  pupitre, enceinte protégée, accélérations douces, définition de l'ATEX…) : seulement ce
+  qui est propre à la machine. Ne jamais promettre une
   machine « juste du premier coup » : c'est faux, une machine spéciale se met au point ;
   on dit que l'essentiel de la mise au point se fait dans notre atelier.
 - **Pages (2026-12-17, dirigeant)** : le grand titre d'une page de premier niveau est son
-  nom (« Entreprise », « Réalisations », « Outils », « Contact »), le message va dans le
-  chapeau ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
+  nom (« L'entreprise », « Nos réalisations », « Outils », « Contact » ; « Entreprise » seul
+  jugé laid), le chapeau est une **accroche**, jamais une précision technique ou de
+  fonctionnement ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
   page (masse sombre) : appels de fin en fond clair. Pied de page sans logo. Logo de
   l'en-tête avec « SPÉCIALES » en orange (`avec-texte-orange.svg`). Carrousel : flèches à
   cheval sur le bord des cartes coupées. LinkedIn de la page Contact au nom du gérant, en

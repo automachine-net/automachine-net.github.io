@@ -4,13 +4,11 @@ ordre: 3
 secteur: Recherche
 resume: Une bobineuse de fil supraconducteur dont la tension reste constante du premier au dernier tour.
 description: |
-  Un fil supraconducteur ne tolère ni à-coup ni surtension : la tension doit rester constante
-  du premier au dernier tour, quelle que soit la vitesse, sans quoi la bobine est perdue.
+  Pour un fil supraconducteur, le moindre à-coup de tension peut perdre la bobine.
 
-  Cette machine a été construite pour un centre de recherche. Sur une platine verticale, un dérouleur et un enrouleur se font face ; entre les deux, la tension
-  du fil est mesurée en continu et régulée. Le pupitre permet à l’opérateur de saisir ses
-  consignes et de suivre le cycle. Les carters transparents laissent voir le fil sur toute sa
-  course, sans jamais y donner accès pendant la marche.
+  Cette machine a été construite pour un centre de recherche. Sur une platine verticale, un
+  dérouleur et un enrouleur se font face ; entre les deux, la tension du fil est mesurée en
+  continu et régulée.
 fichier_3d: ''
 modele_3d: bobineuse
 caracteristiques: []
