@@ -8,10 +8,10 @@
 //
 // Les illustrations sont dessinées ici, à la construction, et non importées : le compte à
 // rebours du quiz (mis à jour chez le visiteur), le flux de matières tracé à l'échelle
-// depuis content/donnees/flux-matieres.json (recyclage en orange, qui revient à l'entrée),
+// depuis content/donnees/flux-matieres.json (recyclage en orange),
 // l'hélice de la réversibilité, et les curseurs de l'estimateur qui donnent une fourchette.
-// La première version, quatre cartes de texte seules, a été jugée triste par le dirigeant
-// (2026-12-17).
+// La première version, quatre cartes de texte seules, a été jugée triste par le dirigeant ;
+// la deuxième, deux vignettes de front, trop grosses (2026-12-17).
 import Base from '../../layouts/Base.astro';
 import fluxMatieres from '../../../content/donnees/flux-matieres.json';
 import { typo } from '../../scripts/typographie';
@@ -24,21 +24,22 @@ const joursRestants = Math.ceil(
 	(new Date(ECHEANCE + 'T00:00:00').getTime() - Date.now()) / 86_400_000
 );
 
-// Flux de matières : deux entrées (extraction, importations) et la matière recyclée forment
-// le tronc ; il se divise en sorties ; le recyclage, en bas, repart vers l'entrée.
+// Flux de matières : deux entrées (extraction, importations) forment le tronc, qui se
+// divise en sorties ; la dernière, le recyclage, en orange. Pas de boucle de retour : le
+// dirigeant l'a trouvée laide (2026-12-17).
 function dessinFlux(): string {
 	const valeur = (cle: string) => fluxMatieres.flux.find((f) => f.cle === cle)?.valeur ?? 0;
 	const recyclage = valeur('recyclage');
-	const W = 124;
-	const haut = 46;
+	const W = 150;
+	const haut = 65;
 	const x0 = 16;
-	const xa = 190;
-	const xs = 270;
+	const xa = 200;
+	const xs = 280;
 	const xe = 624;
-	const s = W / (valeur('extraction') + valeur('importations') + recyclage);
+	const s = W / (valeur('extraction') + valeur('importations'));
 	const entrees: [number, number][] = [
-		[valeur('extraction'), 18],
-		[valeur('importations'), 150],
+		[valeur('extraction'), 22],
+		[valeur('importations'), 206],
 	];
 	let p = '';
 	let y = haut;
@@ -49,30 +50,26 @@ function dessinFlux(): string {
 		p += `<path class="v-plein" d="M${x0} ${arrondi(yd)} C${xa - 90} ${arrondi(yd)}, ${xa - 80} ${arrondi(yc)}, ${xa} ${arrondi(yc)} H${xs + 1}" stroke-width="${arrondi(w)}"/>`;
 		y += w;
 	}
-	const wRe = recyclage * s;
-	const yRe = y + wRe / 2;
-	const sorties = [
-		valeur('exportations'),
-		valeur('emissions_hors_incineration'),
-		valeur('dissipatifs'),
-		valeur('accumulation'),
-		valeur('traitement') - recyclage,
+	const sorties: [number, string][] = [
+		[valeur('exportations'), 'v-pale'],
+		[valeur('emissions_hors_incineration'), 'v-pale'],
+		[valeur('dissipatifs'), 'v-pale'],
+		[valeur('accumulation'), 'v-pale'],
+		[valeur('traitement') - recyclage, 'v-pale'],
+		[recyclage, 'v-orange'],
 	];
-	const so = W / (sorties.reduce((a, b) => a + b, 0) + recyclage);
-	const ecart = 12;
+	const so = W / sorties.reduce((a, [v]) => a + v, 0);
+	const ecart = 10;
 	let yDepart = haut;
-	let yArrivee = 14;
-	for (const v of sorties) {
+	let yArrivee = haut + W / 2 - (W + ecart * (sorties.length - 1)) / 2;
+	for (const [v, classe] of sorties) {
 		const w = v * so;
 		const y1 = yDepart + w / 2;
 		const y2 = yArrivee + w / 2;
-		p += `<path class="v-pale" d="M${xs} ${arrondi(y1)} C${xs + 150} ${arrondi(y1)}, ${xe - 170} ${arrondi(y2)}, ${xe} ${arrondi(y2)}" stroke-width="${arrondi(w)}"/>`;
+		p += `<path class="${classe}" d="M${xs} ${arrondi(y1)} C${xs + 140} ${arrondi(y1)}, ${xe - 160} ${arrondi(y2)}, ${xe} ${arrondi(y2)}" stroke-width="${arrondi(w)}"/>`;
 		yDepart += w;
 		yArrivee += w + ecart;
 	}
-	const y1 = yDepart + (recyclage * so) / 2;
-	const yb = 258;
-	p += `<path class="v-orange" d="M${xs} ${arrondi(y1)} C${xs + 120} ${arrondi(y1)}, 470 ${yb}, 400 ${yb} H130 C60 ${yb}, 60 ${arrondi(yRe)}, ${xa - 40} ${arrondi(yRe)} H${xs + 1}" stroke-width="${arrondi(wRe)}"/>`;
 	return p;
 }
 
@@ -103,20 +100,20 @@ function dessinPrix(): string {
 		['Contrôle', 0.8],
 		['Encombrement', 0.5],
 	];
-	const x1 = 200;
-	const x2 = 420;
+	const x1 = 250;
+	const x2 = 460;
 	let p = '';
 	lignes.forEach(([nom, v], i) => {
-		const y = 46 + i * 42;
+		const y = 40 + i * 44;
 		const x = arrondi(x1 + (x2 - x1) * v);
-		p += `<text class="v-libelle" x="${x1 - 18}" y="${y + 6}" text-anchor="end">${nom}</text>`;
+		p += `<text class="v-libelle" x="${x1 - 18}" y="${y + 9}" text-anchor="end">${nom}</text>`;
 		p += `<line class="v-piste" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`;
 		p += `<line class="v-curseur" x1="${x1}" y1="${y}" x2="${x}" y2="${y}"/>`;
 		p += `<circle class="v-bouton" cx="${x}" cy="${y}" r="9"/>`;
 	});
-	const y = 238;
+	const y = 236;
 	const a = 250;
-	const b = 520;
+	const b = 500;
 	p += `<line class="v-piste" x1="80" y1="${y}" x2="600" y2="${y}"/>`;
 	p += `<rect class="v-fourchette" x="${a}" y="${y - 12}" width="${b - a}" height="24"/>`;
 	p += `<rect class="v-borne" x="${a - 3}" y="${y - 20}" width="6" height="40"/>`;
@@ -223,10 +220,16 @@ const outils = [
 		margin: 0;
 		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.5rem;
+		/* Quatre de front sur grand écran, deux sur tablette, une sur téléphone. */
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.25rem;
 	}
-	@media (max-width: 50rem) {
+	@media (max-width: 64rem) {
+		.outils {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 36rem) {
 		.outils {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -274,19 +277,19 @@ const outils = [
 	.outil__corps {
 		display: grid;
 		gap: 0.6rem;
-		padding: 1.5rem 1.75rem 1.75rem;
+		padding: 1.15rem 1.25rem 1.3rem;
 		flex: 1;
 		align-content: start;
 	}
 	.outil__titre {
 		font-family: var(--titres);
 		font-weight: 600;
-		font-size: 1.45rem;
+		font-size: 1.2rem;
 		line-height: 1.15;
 		color: var(--bleu-nuit);
 	}
 	.outil__texte {
-		font-size: 1rem;
+		font-size: 0.95rem;
 	}
 	.outil__ouvrir {
 		margin-top: 0.25rem;
@@ -331,7 +334,7 @@ const outils = [
 	.outil__visuel :global(.v-libelle) {
 		fill: var(--blanc);
 		font-family: var(--texte);
-		font-size: 17px;
+		font-size: 26px;
 	}
 	.outil__visuel :global(.v-piste) {
 		stroke: var(--blanc);
@@ -363,6 +366,6 @@ const outils = [
 	.v-legende {
 		fill: var(--blanc);
 		font-family: var(--texte);
-		font-size: 24px;
+		font-size: 32px;
 	}
 </style>
