@@ -24,9 +24,10 @@ import DessinOutil from './DessinOutil.astro';
 </section>
 
 <style>
+	/* L'espace au-dessus vient du bloc des coordonnées ; celui du dessous, de ce bloc (le
+	   bloc blanc suivant n'a pas de marge haute). */
 	.estimation {
-		padding-top: clamp(1.5rem, 3vw, 2.25rem);
-		padding-bottom: 0;
+		padding-top: 0;
 	}
 	.estimation__carte {
 		display: grid;
