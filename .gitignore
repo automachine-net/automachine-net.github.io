@@ -29,6 +29,8 @@ public/admin/sveltia-cms.js
 # produits par « npm run icones » à partir du logo
 public/favicon.ico
 public/apple-touch-icon.png
+# produits par « npm run logos »
+public/images/logo/rendus/
 
 # Ressources brutes fournies par Automachine (photos, logos, documents) : jamais dans le dépôt public
 ressources/

@@ -1,9 +1,12 @@
 ---
 import navigation from '../../content/reglages/navigation.json';
 import site from '../../content/reglages/site.json';
+import logos from '../../construction/logos.json';
 
 const annee = new Date().getFullYear();
 const aCompleter = (v: string) => v.trim().startsWith('[');
+// Logo en PNG calculé à la construction, comme dans l'en-tête (voir construction/logos.mjs).
+const srcsetLogo = logos.pied.largeurs.map((l) => `/images/logo/rendus/pied-${l}.png ${l}w`).join(', ');
 ---
 
 <footer class="pied">
@@ -13,7 +16,14 @@ const aCompleter = (v: string) => v.trim().startsWith('[');
 		    plus haute que lui, ce qui creusait un grand vide en dessous. */
 		}
 		<a class="pied__marque" href="/" aria-label={`${site.nom}, accueil`}>
-			<img src="/images/logo/fond-noir.svg" alt="" width="157" height="59" />
+			<img
+				src="/images/logo/rendus/pied-190.png"
+				srcset={srcsetLogo}
+				sizes="190px"
+				alt=""
+				width="190"
+				height="71"
+			/>
 		</a>
 
 		<div class="pied__colonnes">

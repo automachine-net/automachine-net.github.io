@@ -2,6 +2,13 @@
 // Bandeau supérieur, collé en haut. Le menu se replie derrière un bouton sur petit écran.
 import navigation from '../../content/reglages/navigation.json';
 import site from '../../content/reglages/site.json';
+import logos from '../../construction/logos.json';
+
+// Logo en PNG calculé à la construction (construction/logos.mjs) : plus lisse que le SVG
+// tel que Chrome le dessine. Le navigateur prend la largeur qui convient à l'écran.
+const srcsetLogo = logos.entete.largeurs
+	.map((l) => `/images/logo/rendus/entete-${l}.png ${l}w`)
+	.join(', ');
 
 const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
 const estActif = (href: string) => chemin === href || (href !== '/' && chemin.startsWith(href));
@@ -10,10 +17,12 @@ const estActif = (href: string) => chemin === href || (href !== '/' && chemin.st
 <header class="entete">
 	<a href="/" class="marque" aria-label={`${site.nom}, accueil`}>
 		<img
-			src="/images/logo/avec-texte.svg"
+			src="/images/logo/rendus/entete-220.png"
+			srcset={srcsetLogo}
+			sizes="(max-width: 480px) 170px, 220px"
 			alt={`${site.nom}, ${site.baseline.toLowerCase()}`}
-			width="157"
-			height="59"
+			width="220"
+			height="82"
 		/>
 	</a>
 
@@ -83,8 +92,9 @@ const estActif = (href: string) => chemin === href || (href !== '/' && chemin.st
 		flex: 0 0 auto;
 		line-height: 0;
 	}
-	/* Logo vectoriel : assez grand pour que la ligne « Machines spéciales » reste nette
-	   sur un écran ordinaire (à 168 pixels, ses lettres ne faisaient que 5 pixels). */
+	/* Assez grand pour que la ligne « Machines spéciales » reste nette sur un écran ordinaire
+	   (à 168 pixels, ses lettres ne faisaient que 5 pixels). Les largeurs 220 et 170 doivent
+	   figurer dans construction/logos.json. */
 	.marque img {
 		display: block;
 		width: 220px;

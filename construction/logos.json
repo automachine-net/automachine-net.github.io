@@ -1,0 +1,4 @@
+{
+  "entete": { "source": "public/images/logo/avec-texte.svg", "largeurs": [170, 220, 340, 440, 660] },
+  "pied": { "source": "public/images/logo/fond-noir.svg", "largeurs": [190, 380, 570] }
+}

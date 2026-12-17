@@ -62,8 +62,13 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
 
 ## Identité visuelle
 
-- Logo : SVG fournis (avec/sans texte, clair/sombre), utilisés tels quels. Variante aplatie
-  sans dégradé pour les petits favicons.
+- Logo : SVG fournis (avec/sans texte, clair/sombre). Variante aplatie sans dégradé pour les
+  petits favicons. **2026-12-17, logo jugé crénelé par le dirigeant** : Chrome ne lisse les
+  formes d'un SVG que sur quatre niveaux (mesuré), un cercle de 60 pixels en sort en
+  escalier. L'en-tête et le pied de page affichent donc des PNG calculés à chaque
+  construction depuis les SVG (`construction/logos.mjs`, largeurs dans
+  `construction/logos.json`, fichiers non versionnés). Favicon et icône iPhone produits de
+  même (`construction/icones.mjs`).
 - Palette :
   - `#53769A` bleu profond — fonds et surfaces principales (peut être assombri).
   - `#7AABD6` bleu clair — aplats, graphiques, décor. Jamais en texte sur blanc (2,44:1).
