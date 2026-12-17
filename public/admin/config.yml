@@ -810,7 +810,7 @@ collections:
               Affichée en grand sur la page Contact : le site n'a pas de formulaire, c'est à
               cette adresse que l'on nous écrit. Vide, la ligne n'apparaît pas sur le site.
           - name: linkedin
-            label: Page LinkedIn de l'entreprise
+            label: Page LinkedIn du gérant
             widget: string
             required: false
           - name: statistiques_actives

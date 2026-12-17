@@ -42,9 +42,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   (`src/components/Coordonnees.astro`, adresse dans `content/reglages/site.json`, publique
   par choix du dirigeant). Plus de PHP, plus de compte d'envoi, plus de SPF à modifier.
   Les lignes ci-dessous sur le formulaire ne s'appliquent plus.
-  Adresse affichée : contact@automachine.net, celle de l'ancien site (2026-12-17), avec les
-  horaires et le repère « derrière la station-service » repris de l'ancien site. LinkedIn :
-  page de l'entreprise, plus celle du dirigeant (rien de nominatif sur le site).
+  Réglages du dirigeant (2026-12-17) : adresse moreau@automachine.net, horaires « du lundi
+  au vendredi, 9 h – 12 h et 14 h – 17 h », pas de repère d'accès, LinkedIn : page du
+  gérant. Titre de la page : « Contact » en grand.
 - ~~Formulaire de contact~~ (abandonné) : script PHP, SMTP authentifié via un compte mail Infomaniak dédié
   (`site@` ou `noreply@`), jamais Microsoft 365. Destinataires dans un JSON éditable dans le CMS.
   Anti-spam : champ piège + limitation de fréquence, pas de captcha externe. Aucun stockage.
