@@ -71,12 +71,18 @@ const phrases = bloc.titre.split(/(?<=[?!])\s+(?=[A-ZÀ-ÖØ-Þ])/u);
 </section>
 
 <style>
+	/* Comme la page Outils (dirigeant, 2026-12-17) : le titre part du bord gauche du contenu,
+	   comme tout ce qui suit, et le contenu vient juste en dessous. Centré dans une colonne
+	   étroite, avec de grands vides, il paraissait perdu au milieu de rien. */
 	.hero {
-		padding-top: clamp(2.5rem, 7vw, 5rem);
-		padding-bottom: clamp(2rem, 5vw, 3rem);
+		padding-top: clamp(2rem, 4vw, 3rem);
+		padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
 	}
-	.hero__interieur {
+	.hero__interieur > :global(*) {
 		max-width: 46rem;
+	}
+	.hero__interieur > .secteurs {
+		max-width: none;
 	}
 	/* Chaque phrase du titre occupe sa propre ligne. Elle se replie normalement si elle est
 	   trop longue pour la largeur disponible. */

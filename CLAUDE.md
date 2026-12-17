@@ -153,7 +153,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
 - **Pages (2026-12-17, dirigeant)** : le grand titre d'une page de premier niveau est son
   nom (« L'entreprise », « Nos réalisations », « Outils », « Contact » ; « Entreprise » seul
   jugé laid), le chapeau est une **accroche**, jamais une précision technique ou de
-  fonctionnement ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
+  fonctionnement ; **haut de page sur le modèle de la page Outils** (titre calé sur le bord
+  gauche du contenu, contenu juste en dessous, jamais centré dans une colonne étroite avec de
+  grands vides : « le bordel », « perdu au milieu de rien ») ; pas de fil d'Ariane sur ces pages. Jamais d'appel sombre juste avant le pied de
   page (masse sombre) : appels de fin en fond clair. Pied de page sans logo. Logo de
   l'en-tête avec « SPÉCIALES » en orange (`avec-texte-orange.svg`). Carrousel : flèches à
   cheval sur le bord des cartes coupées. LinkedIn de la page Contact au nom du gérant, en

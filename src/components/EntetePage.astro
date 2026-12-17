@@ -43,10 +43,16 @@ const { fil = [], surtitre, titre, chapeau, serre = false } = Astro.props;
 </header>
 
 <style>
+	/* Même structure que le haut de la page Outils et le bloc d'en-tête des pages : titre
+	   aligné sur le bord gauche du contenu, contenu juste en dessous. */
+	.entete {
+		padding-top: clamp(2rem, 4vw, 3rem);
+		padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+	}
 	.entete--serree {
 		padding-bottom: 1rem;
 	}
-	.entete__interieur {
+	.entete__interieur > * {
 		max-width: 46rem;
 	}
 	.entete h1 {
