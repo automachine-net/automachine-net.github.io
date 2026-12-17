@@ -137,10 +137,10 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 	}
 
 	{/* Fond clair et non sombre : collé au pied de page, un appel sombre faisait une grosse
-	    masse sombre (dirigeant, 2026-12-17). */}
+	    masse sombre (dirigeant, 2026-12-17). Le bouton seul : la question « Votre machine
+	    n'est pas dans cette liste ? » n'avait aucun sens ici (dirigeant, même jour). */}
 	<section class={`bloc ${fondAppel}`}>
 		<div class="bloc__interieur appel">
-			<h2>Votre machine n’est pas dans cette liste ?</h2>
 			<p><a class="bouton" href="/contact">Nous contacter</a></p>
 		</div>
 	</section>
@@ -379,7 +379,9 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 		border-radius: var(--rayon);
 	}
 	.appel {
-		max-width: 42rem;
 		text-align: center;
+	}
+	.appel p {
+		margin: 0;
 	}
 </style>
