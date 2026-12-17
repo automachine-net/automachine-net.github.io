@@ -109,7 +109,11 @@ const horaires = site.horaires
 			grid-template-columns: 1fr;
 		}
 	}
+	/* Très petit téléphone (320 pixels) : un cran plus petit, pour que l'adresse tienne. */
 	@media (max-width: 22rem) {
+		.coordonnees__numero {
+			font-size: 1.35rem;
+		}
 		.coordonnees__precision {
 			white-space: normal;
 		}
