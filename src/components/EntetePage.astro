@@ -22,7 +22,7 @@ interface Props {
 const { fil = [], surtitre, titre, chapeau, serre = false } = Astro.props;
 ---
 
-<header class={`bloc bloc--blanc entete ${serre ? 'entete--serree' : ''}`}>
+<header class={`bloc bloc--clair entete ${serre ? 'entete--serree' : ''}`}>
 	<div class="bloc__interieur entete__interieur">
 		{
 			fil.length > 0 && (
@@ -43,11 +43,11 @@ const { fil = [], surtitre, titre, chapeau, serre = false } = Astro.props;
 </header>
 
 <style>
-	/* Même structure que le haut de la page Outils et le bloc d'en-tête des pages : titre
-	   aligné sur le bord gauche du contenu, contenu juste en dessous. */
+	/* Même bandeau de titre que le bloc d'en-tête des pages (Hero.astro) : fond gris clair,
+	   titre calé sur le bord gauche du contenu. */
 	.entete {
 		padding-top: clamp(2rem, 4vw, 3rem);
-		padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+		padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 	}
 	.entete--serree {
 		padding-bottom: 1rem;

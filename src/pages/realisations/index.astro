@@ -22,6 +22,9 @@ const machines = (await getCollection('machines')).sort((a, b) => a.data.ordre -
 
 // Un rendu détouré (PNG transparent) s'affiche en entier ; une photo remplit son cadre.
 const estPhoto = (src?: string) => !!src && !/\.png$/i.test(src);
+// Les machines alternent fond blanc et gris clair (plus de filet entre elles, jugé laid) ;
+// l'appel final prend le fond opposé à celui de la dernière machine.
+const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 ---
 
 <Base titre={page.data.titre} description={page.data.description}>
@@ -104,7 +107,7 @@ const estPhoto = (src?: string) => !!src && !/\.png$/i.test(src);
 
 	{/* Fond clair et non sombre : collé au pied de page, un appel sombre faisait une grosse
 	    masse sombre (dirigeant, 2026-12-17). */}
-	<section class="bloc bloc--clair">
+	<section class={`bloc ${fondAppel}`}>
 		<div class="bloc__interieur appel">
 			<h2>Votre machine n’est pas dans cette liste ?</h2>
 			<p><a class="bouton" href="/contact">Nous contacter</a></p>
@@ -137,8 +140,7 @@ const estPhoto = (src?: string) => !!src && !/\.png$/i.test(src);
 
 <style>
 	.machine {
-		padding: clamp(2rem, 5vw, 3.5rem) var(--marge);
-		border-top: 1px solid var(--gris-moyen);
+		padding: clamp(2.5rem, 5vw, 4rem) var(--marge);
 		/* L'en-tête collé en haut ne masque pas la machine visée par un lien de l'accueil. */
 		scroll-margin-top: 6rem;
 	}
@@ -155,6 +157,9 @@ const estPhoto = (src?: string) => !!src && !/\.png$/i.test(src);
 		.machine__interieur {
 			grid-template-columns: 1fr;
 		}
+	}
+	.machine--inverse {
+		background: var(--gris-clair);
 	}
 	.machine--inverse .machine__visuel {
 		order: 2;

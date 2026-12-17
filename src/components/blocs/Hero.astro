@@ -4,6 +4,7 @@ import IconeSecteur from '../IconeSecteur.astro';
 import { typo } from '../../scripts/typographie';
 import { marked } from '../../scripts/markdown';
 import reglagesSecteurs from '../../../content/reglages/secteurs.json';
+import { classeFond, type Fond } from '../../scripts/blocs';
 
 export interface BlocHero {
 	type: 'hero';
@@ -19,6 +20,8 @@ export interface BlocHero {
 	afficher_secteurs?: boolean;
 	/** Le titre est un h1 sur la page d'accueil et les pages de premier niveau. */
 	titre_principal?: boolean;
+	/** Gris clair par défaut : un bandeau de titre, distinct du contenu (blanc sur l'accueil). */
+	fond?: Fond;
 }
 
 const { bloc } = Astro.props as { bloc: BlocHero };
@@ -32,7 +35,7 @@ const Titre = bloc.titre_principal === false ? 'h2' : 'h1';
 const phrases = bloc.titre.split(/(?<=[?!])\s+(?=[A-ZÀ-ÖØ-Þ])/u);
 ---
 
-<section class="bloc bloc--blanc hero">
+<section class={`bloc ${classeFond(bloc.fond ?? 'clair')} hero`}>
 	<div class="bloc__interieur hero__interieur">
 		{bloc.surtitre && <p class="surtitre">{typo(bloc.surtitre)}</p>}
 		<Titre>{phrases.map((phrase) => <span class="phrase">{typo(phrase)}</span>)}</Titre>
@@ -71,12 +74,14 @@ const phrases = bloc.titre.split(/(?<=[?!])\s+(?=[A-ZÀ-ÖØ-Þ])/u);
 </section>
 
 <style>
-	/* Comme la page Outils (dirigeant, 2026-12-17) : le titre part du bord gauche du contenu,
-	   comme tout ce qui suit, et le contenu vient juste en dessous. Centré dans une colonne
-	   étroite, avec de grands vides, il paraissait perdu au milieu de rien. */
+	/* Bandeau de titre (dirigeant, 2026-12-17) : fond gris clair, titre calé sur le bord gauche
+	   du contenu. Le changement de fond marque le passage au contenu ; sans lui, le titre
+	   paraissait perdu au milieu de rien et la section suivante s'enchaînait sans transition.
+	   Un bloc suivant de même fond (gris clair) se fond dans le bandeau, comme sur la page
+	   Outils. */
 	.hero {
 		padding-top: clamp(2rem, 4vw, 3rem);
-		padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+		padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 	}
 	.hero__interieur > :global(*) {
 		max-width: 46rem;

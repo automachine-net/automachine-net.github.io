@@ -1,5 +1,6 @@
 ---
-// Coordonnées directes, en tête de la page Contact.
+// Coordonnées directes, en tête de la page Contact. Fond gris clair : elles font partie du
+// bandeau de titre de la page (2026-12-17).
 //
 // Le site n'a pas de formulaire (décision du dirigeant, 2026-12-17) : on nous joint par
 // téléphone, par courriel ou sur LinkedIn (page du gérant, affichée à son nom à sa demande),
@@ -24,7 +25,7 @@ const horaires = site.horaires
 	: '';
 ---
 
-<section class="bloc bloc--blanc">
+<section class="bloc bloc--clair">
 	<div class="bloc__interieur coordonnees">
 		<div class="coordonnees__entree">
 			<p class="coordonnees__libelle">Par téléphone</p>
@@ -60,9 +61,6 @@ const horaires = site.horaires
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 2rem 2.5rem;
 		padding-top: 0.5rem;
-		padding-bottom: 1.5rem;
-		border-bottom: 1px solid var(--gris-moyen);
-		margin-bottom: 1.5rem;
 	}
 	.coordonnees__libelle {
 		margin: 0 0 0.25rem;

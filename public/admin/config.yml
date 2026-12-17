@@ -102,6 +102,18 @@ collections:
                 default: true
                 required: false
                 hint: À laisser coché sauf s'il y a déjà un autre en-tête plus haut dans la page.
+              - name: fond
+                label: Fond
+                widget: select
+                default: clair
+                required: false
+                options:
+                  - { label: Blanc, value: blanc }
+                  - { label: Gris clair, value: clair }
+                  - { label: Bleu nuit, value: sombre }
+                hint: >-
+                  Gris clair par défaut : le haut de la page forme un bandeau, distinct du contenu
+                  qui suit. Blanc sur l'accueil.
 
           # ------------------------------------------------ Texte
           - name: texte

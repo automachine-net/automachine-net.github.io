@@ -14,6 +14,7 @@ blocs:
     lien_secondaire_url: /realisations
     afficher_secteurs: true
     titre_principal: true
+    fond: blanc
   - type: fiche-machine
     titre: Des machines que nous avons construites
     lien_libelle: Toutes nos réalisations
