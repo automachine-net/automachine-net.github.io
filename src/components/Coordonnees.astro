@@ -2,8 +2,8 @@
 // Coordonnées directes, en tête de la page Contact.
 //
 // Le site n'a pas de formulaire (décision du dirigeant, 2026-12-17) : on nous joint par
-// téléphone ou par courriel, les deux en grand et de la même taille, ou sur LinkedIn (page
-// du gérant). Pas de rubrique « par courrier » : personne ne nous écrit ainsi (dirigeant,
+// téléphone, par courriel ou sur LinkedIn (page du gérant, affichée à son nom à sa demande),
+// les trois en grand et de la même taille. Pas de rubrique « par courrier » : personne ne nous écrit ainsi (dirigeant,
 // 2026-12-17). L'adresse postale reste dans le pied de page.
 //
 // Les trois rubriques suivent la grille des cartes placées en dessous (trois colonnes,
@@ -45,8 +45,8 @@ const horaires = site.horaires
 			site.linkedin && (
 				<div class="coordonnees__entree">
 					<p class="coordonnees__libelle">Sur LinkedIn</p>
-					<a href={site.linkedin} rel="noopener">
-						Page du gérant
+					<a class="coordonnees__numero" href={site.linkedin} rel="noopener">
+						{site.linkedin_libelle || 'Page du gérant'}
 					</a>
 				</div>
 			)

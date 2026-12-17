@@ -1,5 +1,5 @@
-// Logos de l'en-tête et du pied de page en PNG, calculés avant chaque construction à partir
-// des SVG fournis (public/images/logo).
+// Logo de l'en-tête en PNG, calculé avant chaque construction à partir du SVG
+// (public/images/logo). Le pied de page n'a plus de logo depuis le 2026-12-17.
 //
 // Pourquoi pas le SVG directement : Chrome, quand il dessine par la carte graphique, ne lisse
 // les formes d'un SVG que sur quatre niveaux (mesuré le 2026-12-17 : un bord de cercle ne
@@ -9,7 +9,7 @@
 //
 // Chaque logo est produit aux largeurs affichées (voir logos.json), en simple et en double
 // densité ; le navigateur choisit celle qui correspond à l'écran (attribut srcset de
-// Entete.astro et PiedDePage.astro, qui lisent le même logos.json).
+// Entete.astro, qui lit le même logos.json).
 //
 // Les fichiers produits ne sont pas versionnés (voir .gitignore). Un échec arrête la
 // construction : mieux vaut garder la version en ligne qu'en publier une sans logo.

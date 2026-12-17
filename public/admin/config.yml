@@ -804,6 +804,11 @@ collections:
             hint: >-
               Affichée en grand sur la page Contact : le site n'a pas de formulaire, c'est à
               cette adresse que l'on nous écrit. Vide, la ligne n'apparaît pas sur le site.
+          - name: linkedin_libelle
+            label: LinkedIn — texte du lien
+            widget: string
+            required: false
+            hint: Affiché en grand sur la page Contact (par exemple le nom du gérant).
           - name: linkedin
             label: Page LinkedIn du gérant
             widget: string
