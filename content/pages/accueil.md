@@ -10,14 +10,14 @@ blocs:
     chapeau: Automachine conçoit et fabrique des machines spéciales, à l’unité. De l’étude à la mise en service chez vous, nous prenons tout en charge.
     lien_libelle: Décrire un besoin
     lien_url: /contact
-    lien_secondaire_libelle: Voir nos machines
-    lien_secondaire_url: /machines
+    lien_secondaire_libelle: Voir nos réalisations
+    lien_secondaire_url: /realisations
     afficher_secteurs: true
     titre_principal: true
   - type: fiche-machine
     titre: Des machines que nous avons construites
-    lien_libelle: Toutes les machines
-    lien_url: /machines
+    lien_libelle: Toutes nos réalisations
+    lien_url: /realisations
     bouton_texte: ''
     bouton_libelle: Simuler le prix de votre machine
     bouton_url: /outils/estimateur-prix

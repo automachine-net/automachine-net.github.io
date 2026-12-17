@@ -2,7 +2,7 @@
   "principale": [
     { "label": "Accueil", "href": "/" },
     { "label": "Entreprise", "href": "/entreprise" },
-    { "label": "Machines", "href": "/machines" },
+    { "label": "Réalisations", "href": "/realisations" },
     { "label": "Outils", "href": "/outils" },
     { "label": "Contact", "href": "/contact" }
   ],

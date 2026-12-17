@@ -65,8 +65,8 @@ visiteur au mauvais endroit, une adresse oubliée l'envoie sur une erreur.
 | `/nos-domaines-de-competences` et sa variante longue               | `/entreprise`              |
 | `/les-secteurs-d-interventions`, `/nos-secteurs-d-interventions`   | `/entreprise`              |
 | `/ils-nous-ont-fait-confiance` et sa variante longue               | `/entreprise`              |
-| `/portfolio` et sa variante longue                                 | `/machines`                |
-| `/bobineuse-supraconducteur-automachine` et sa copie               | `/machines/bobineuse-rubans-supraconducteurs` |
+| `/portfolio` et sa variante longue                                 | `/realisations`            |
+| `/bobineuse-supraconducteur-automachine` et sa copie               | `/realisations/#bobineuse-rubans-supraconducteurs` |
 | `/contact-automachine`                                             | `/contact`                 |
 | `/mentions-legales`                                                | `/mentions-legales`        |
 | `/politique-de-confidentialite`                                    | `/confidentialite`         |

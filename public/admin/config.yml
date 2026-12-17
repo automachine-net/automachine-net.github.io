@@ -379,7 +379,7 @@ collections:
   - name: machines
     label: Machines
     label_singular: Machine
-    description: Une fiche par machine réalisée.
+    description: Une machine par fiche, affichée sur la page Réalisations (dans l'ordre d'affichage).
     folder: content/machines
     extension: md
     format: yaml-frontmatter

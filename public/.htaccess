@@ -24,8 +24,9 @@ RewriteRule ^(les|nos)-secteurs-d-interventions/?$ /entreprise [R=301,L]
 RewriteRule ^ils-nous-ont-fait-confiance(-automachine-concepteur-fabricant-de-machine-speciale)?/?$ /entreprise [R=301,L]
 
 # Les machines.
-RewriteRule ^portfolio(-automachine-concepteur-et-fabricant-machines-speciales)?/?$ /machines [R=301,L]
-RewriteRule ^bobineuse-supraconducteur-automachine(-copy)?/?$ /machines/bobineuse-rubans-supraconducteurs [R=301,L]
+RewriteRule ^portfolio(-automachine-concepteur-et-fabricant-machines-speciales)?/?$ /realisations [R=301,L]
+# NE : le « # » de l'ancre est transmis tel quel, sans être codé.
+RewriteRule ^bobineuse-supraconducteur-automachine(-copy)?/?$ /realisations/#bobineuse-rubans-supraconducteurs [R=301,NE,L]
 
 # Contact et pages légales.
 RewriteRule ^contact-automachine/?$ /contact [R=301,L]

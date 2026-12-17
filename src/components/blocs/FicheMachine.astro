@@ -42,26 +42,13 @@ const choisies = bloc.machines?.length
 				{bloc.titre && <h2>{typo(bloc.titre)}</h2>}
 				{bloc.introduction && <p class="introduction">{typo(bloc.introduction)}</p>}
 			</div>
-			<div class="tete__actions">
-				{
-					bloc.lien_url && (
-						<a class="lien tete__lien" href={bloc.lien_url}>
-							{typo(bloc.lien_libelle ?? 'Toutes les machines')}
-						</a>
-					)
-				}
-				{/* Flèches à côté du titre, pas posées sur les images (dirigeant, 2026-12-17). */}
-				<span class="fleches">
-					<button class="fleche fleche--avant" type="button" data-avant hidden>
-						<span aria-hidden="true"></span>
-						<span class="sr-only">Machine précédente</span>
-					</button>
-					<button class="fleche fleche--apres" type="button" data-apres hidden>
-						<span aria-hidden="true"></span>
-						<span class="sr-only">Machine suivante</span>
-					</button>
-				</span>
-			</div>
+			{
+				bloc.lien_url && (
+					<a class="lien tete__lien" href={bloc.lien_url}>
+						{typo(bloc.lien_libelle ?? 'Toutes nos réalisations')}
+					</a>
+				)
+			}
 		</div>
 
 		<div class="carrousel">
@@ -101,7 +88,7 @@ const choisies = bloc.machines?.length
 							<div class="carte__corps">
 								<p class="carte__secteur">{m.data.secteur}</p>
 								<h3>
-									<a href={`/machines/${m.id}`}>{typo(m.data.nom)}</a>
+									<a href={`/realisations/#${m.id}`}>{typo(m.data.nom)}</a>
 								</h3>
 								<p class="carte__resume">{typo(m.data.resume)}</p>
 							</div>
@@ -109,6 +96,17 @@ const choisies = bloc.machines?.length
 					))
 				}
 			</ul>
+
+			{/* Flèches à cheval sur le bord du carrousel : moitié sur le vide, moitié sur la carte
+			    coupée (dirigeant, 2026-12-17 ; ni sur les images, ni déportées près du titre). */}
+			<button class="fleche fleche--avant" type="button" data-avant hidden>
+				<span aria-hidden="true"></span>
+				<span class="sr-only">Machine précédente</span>
+			</button>
+			<button class="fleche fleche--apres" type="button" data-apres hidden>
+				<span aria-hidden="true"></span>
+				<span class="sr-only">Machine suivante</span>
+			</button>
 		</div>
 
 		{
@@ -235,11 +233,6 @@ const choisies = bloc.machines?.length
 		font-size: 1.05rem;
 		margin: 0.75rem 0 0;
 	}
-	.tete__actions {
-		display: flex;
-		align-items: center;
-		gap: 1.5rem;
-	}
 	/* L'habillage vient de la classe « lien », commune à tout le site. */
 	.tete__lien {
 		white-space: nowrap;
@@ -254,15 +247,15 @@ const choisies = bloc.machines?.length
 		margin: 0 0 0.75rem;
 	}
 
+	/* Le carrousel s'arrête aux bords du contenu de la page : les cartes y sont coupées net,
+	   et les flèches se posent à cheval sur ce bord. */
 	.carrousel {
 		position: relative;
-		/* Le carrousel déborde jusqu'aux bords de l'écran : la bande a l'air de continuer. */
-		margin: 0 calc(-1 * var(--marge));
 	}
 	.cartes {
 		list-style: none;
 		margin: 0;
-		padding: 0.25rem var(--marge) 1.25rem;
+		padding: 0.25rem 0 1.25rem;
 		display: flex;
 		gap: 1rem;
 		overflow-x: auto;
@@ -346,15 +339,15 @@ const choisies = bloc.machines?.length
 	.carte__modele {
 		aspect-ratio: 480 / 340;
 	}
-	/* Flèches : à droite du titre, cachées tant que JavaScript n'a pas pris la main, et sur
-	   téléphone, où l'on fait défiler du doigt. */
-	.fleches {
-		display: flex;
-		gap: 0.5rem;
-	}
+	/* Flèches : centrées sur la hauteur des images, cachées tant que JavaScript n'a pas pris
+	   la main, et sur téléphone, où l'on fait défiler du doigt. */
 	.fleche {
-		width: 2.5rem;
-		height: 2.5rem;
+		position: absolute;
+		z-index: 2;
+		/* Milieu de l'image d'une carte de 21rem (image au format 480 × 340). */
+		top: calc(0.25rem + 21rem * 340 / 480 / 2 - 1.375rem);
+		width: 2.75rem;
+		height: 2.75rem;
 		display: grid;
 		place-items: center;
 		background: var(--blanc);
@@ -362,6 +355,7 @@ const choisies = bloc.machines?.length
 		border-radius: 50%;
 		cursor: pointer;
 		color: var(--bleu-nuit);
+		box-shadow: 0 2px 10px rgba(31, 48, 68, 0.15);
 	}
 	.fleche[hidden] {
 		display: none;
@@ -371,27 +365,29 @@ const choisies = bloc.machines?.length
 		border-color: var(--bleu);
 		color: var(--bleu);
 	}
-	.bloc--sombre .fleche {
-		background: transparent;
-		border-color: rgba(255, 255, 255, 0.35);
-		color: var(--blanc);
-	}
+
 	.fleche span[aria-hidden] {
 		width: 0.6rem;
 		height: 0.6rem;
 		border-top: 2px solid currentColor;
 		border-right: 2px solid currentColor;
 	}
+	.fleche--avant {
+		left: -1.375rem;
+	}
 	.fleche--avant span[aria-hidden] {
 		transform: rotate(-135deg);
 		margin-left: 0.2rem;
+	}
+	.fleche--apres {
+		right: -1.375rem;
 	}
 	.fleche--apres span[aria-hidden] {
 		transform: rotate(45deg);
 		margin-right: 0.2rem;
 	}
 	@media (max-width: 760px) {
-		.fleches {
+		.fleche {
 			display: none;
 		}
 	}

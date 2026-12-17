@@ -1,0 +1,285 @@
+---
+// Page « Réalisations » : une page unique déroulante, une section pleine largeur par machine.
+// Ni grille, ni filtres, conformément aux décisions du projet.
+//
+// Plus de fiche séparée par machine (décision du dirigeant, 2026-12-17) : elle n'ajoutait
+// qu'une image plus grande et un paragraphe. Le détail (description, photos d'atelier) est
+// replié sous un bouton, pour ne pas charger la page. Chaque section porte l'identifiant de
+// la machine : les cartes de l'accueil mènent à /realisations/#<machine>, qui ouvre le détail.
+// Seuls les blocs « galerie » d'une machine sont affichés dans ce détail.
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ImageContenu from '../../components/ImageContenu.astro';
+import Blocs from '../../components/Blocs.astro';
+import { marked } from '../../scripts/markdown';
+import ModeleGltf from '../../components/ModeleGltf.astro';
+import { typo } from '../../scripts/typographie';
+
+const page = await getEntry('pages', 'machines');
+if (!page) throw new Error('content/pages/machines.md est introuvable.');
+
+const machines = (await getCollection('machines')).sort((a, b) => a.data.ordre - b.data.ordre);
+
+// Un rendu détouré (PNG transparent) s'affiche en entier ; une photo remplit son cadre.
+const estPhoto = (src?: string) => !!src && !/\.png$/i.test(src);
+---
+
+<Base titre={page.data.titre} description={page.data.description}>
+	<Blocs blocs={page.data.blocs} />
+
+	{
+		machines.map((m, i) => (
+			<section class={`machine ${i % 2 === 1 ? 'machine--inverse' : ''}`} id={m.id}>
+				<div class="machine__interieur">
+					<div class={`machine__visuel ${estPhoto(m.data.image) ? 'machine__visuel--photo' : ''}`}>
+						{m.data.image ? (
+							<ImageContenu
+								src={m.data.image}
+								alt={m.data.image_alt ?? ''}
+								largeurs={[480, 800, 1200]}
+								tailles="(max-width: 860px) 100vw, 39rem"
+							/>
+						) : m.data.video_affiche ? (
+							<img src={m.data.video_affiche} alt="" loading="lazy" decoding="async" />
+						) : m.data.fichier_3d ? (
+							<div class="machine__modele">
+								<ModeleGltf src={m.data.fichier_3d} nom={m.data.nom} />
+							</div>
+						) : (
+							<canvas
+								width="900"
+								height="620"
+								data-slug={m.data.modele_3d || m.id}
+								tabindex="0"
+								aria-label={`Volume en trois dimensions : ${m.data.nom}. Flèches du clavier pour le tourner.`}
+							/>
+						)}
+					</div>
+
+					<div class="machine__texte">
+						<p class="machine__secteur">{m.data.secteur}</p>
+						<h2>{typo(m.data.nom)}</h2>
+						<p class="machine__resume">{typo(m.data.resume)}</p>
+						<details class="detail">
+							<summary>
+								<span class="detail__ouvrir">Voir le détail</span>
+								<span class="detail__fermer">Masquer le détail</span>
+							</summary>
+							<div class="prose detail__texte" set:html={marked(m.data.description)} />
+							{m.data.caracteristiques.length > 0 && (
+								<dl class="detail__technique">
+									{m.data.caracteristiques.map((c) => (
+										<div>
+											<dt>{typo(c.libelle)}</dt>
+											<dd>{typo(c.valeur)}</dd>
+										</div>
+									))}
+								</dl>
+							)}
+							{m.data.blocs
+								.flatMap((b) => (b.type === 'galerie' ? [b] : []))
+								.map((g) => (
+									<div class="detail__galerie">
+										{g.titre && <p class="detail__galerie-titre">{typo(g.titre)}</p>}
+										<div class="detail__photos">
+											{g.images
+												.flatMap((im) => (im.image ? [{ ...im, image: im.image }] : []))
+												.map((im) => (
+													<ImageContenu
+														src={im.image}
+														alt={im.alt ?? ''}
+														largeurs={[240, 480]}
+														tailles="(max-width: 860px) 45vw, 12rem"
+													/>
+												))}
+										</div>
+									</div>
+								))}
+						</details>
+					</div>
+				</div>
+			</section>
+		))
+	}
+
+	{/* Fond clair et non sombre : collé au pied de page, un appel sombre faisait une grosse
+	    masse sombre (dirigeant, 2026-12-17). */}
+	<section class="bloc bloc--clair">
+		<div class="bloc__interieur appel">
+			<h2>Votre machine n’est pas dans cette liste ?</h2>
+			<p><a class="bouton" href="/contact">Nous contacter</a></p>
+		</div>
+	</section>
+</Base>
+
+<script>
+	import { modeles, monterScene } from '../../scripts/filaire';
+	import { chargerVisionneuse } from '../../scripts/visionneuse';
+
+	chargerVisionneuse();
+
+	document.querySelectorAll<HTMLCanvasElement>('.machine__visuel canvas').forEach((c) => {
+		const m = modeles.find((x) => x.slug === c.dataset.slug);
+		if (m) monterScene(c, m, { echelle: 0.24 });
+	});
+
+	// Arrivée depuis une carte de l'accueil (/realisations/#<machine>) : le détail de cette
+	// machine s'ouvre.
+	const ouvrirDetailVise = () => {
+		const id = decodeURIComponent(location.hash.slice(1));
+		if (!id) return;
+		const detail = document.getElementById(id)?.querySelector('details');
+		if (detail) detail.open = true;
+	};
+	ouvrirDetailVise();
+	window.addEventListener('hashchange', ouvrirDetailVise);
+</script>
+
+<style>
+	.machine {
+		padding: clamp(2rem, 5vw, 3.5rem) var(--marge);
+		border-top: 1px solid var(--gris-moyen);
+		/* L'en-tête collé en haut ne masque pas la machine visée par un lien de l'accueil. */
+		scroll-margin-top: 6rem;
+	}
+	.machine__interieur {
+		max-width: var(--largeur);
+		margin: 0 auto;
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		gap: clamp(1.5rem, 4vw, 3rem);
+		/* En haut et non au centre : ouvrir le détail ne fait pas bouger l'image. */
+		align-items: start;
+	}
+	@media (max-width: 860px) {
+		.machine__interieur {
+			grid-template-columns: 1fr;
+		}
+	}
+	.machine--inverse .machine__visuel {
+		order: 2;
+	}
+	@media (max-width: 860px) {
+		.machine--inverse .machine__visuel {
+			order: 0;
+		}
+	}
+	.machine__modele {
+		aspect-ratio: 900 / 620;
+	}
+	.machine__visuel canvas,
+	.machine__visuel img {
+		width: 100%;
+		aspect-ratio: 900 / 620;
+		background: var(--gris-clair);
+		border: 1px solid var(--gris-moyen);
+		border-radius: var(--rayon);
+		/* Les rendus sont détourés : les inscrire en entier plutôt que les rogner. */
+		object-fit: contain;
+		padding: 1rem;
+		box-sizing: border-box;
+	}
+	/* Les photos remplissent le cadre, sans marge intérieure. */
+	.machine__visuel--photo img {
+		object-fit: cover;
+		padding: 0;
+	}
+	.machine__visuel canvas {
+		cursor: grab;
+		touch-action: none;
+	}
+	.machine__visuel canvas.actif {
+		cursor: grabbing;
+	}
+	.machine__secteur {
+		font-family: var(--titres);
+		color: var(--bleu);
+		font-weight: 700;
+		font-size: 0.85rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		margin: 0;
+	}
+	.machine h2 {
+		margin: 0.2rem 0 0.5rem;
+	}
+	.machine__resume {
+		font-size: 1.05rem;
+	}
+
+	/* Bouton « Voir le détail » : petit, discret, et rien d'autre qu'un repli natif. */
+	.detail summary {
+		display: inline-block;
+		list-style: none;
+		cursor: pointer;
+		font-family: var(--titres);
+		font-weight: 600;
+		font-size: 0.85rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--bleu-nuit);
+		border: 1px solid var(--bleu-nuit);
+		border-radius: var(--rayon);
+		padding: 0.55rem 0.9rem 0.45rem;
+	}
+	.detail summary::-webkit-details-marker {
+		display: none;
+	}
+	.detail summary:hover,
+	.detail summary:focus-visible {
+		background: var(--bleu-nuit);
+		color: var(--blanc);
+	}
+	.detail__fermer,
+	.detail[open] .detail__ouvrir {
+		display: none;
+	}
+	.detail[open] .detail__fermer {
+		display: inline;
+	}
+	.detail__texte {
+		margin-top: 1.25rem;
+	}
+	.detail__technique {
+		margin: 1rem 0 0;
+		display: grid;
+		gap: 0.35rem;
+	}
+	.detail__technique div {
+		display: flex;
+		gap: 0.75rem;
+	}
+	.detail__technique dt {
+		font-weight: 600;
+	}
+	.detail__technique dd {
+		margin: 0;
+	}
+	.detail__galerie {
+		margin-top: 1.25rem;
+	}
+	.detail__galerie-titre {
+		font-family: var(--titres);
+		font-weight: 600;
+		font-size: 0.8rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--bleu);
+		margin: 0 0 0.5rem;
+	}
+	.detail__photos {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.5rem;
+	}
+	.detail__photos :global(img) {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--rayon);
+	}
+	.appel {
+		max-width: 42rem;
+		text-align: center;
+	}
+</style>
