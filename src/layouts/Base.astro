@@ -10,7 +10,11 @@ import { typo } from '../scripts/typographie';
 
 interface Props {
 	titre: string;
+	/** Titre complet de l'onglet et des résultats de recherche ; remplace « titre — nom ». */
+	titreRecherche?: string;
 	description?: string;
+	/** Données structurées (schema.org) à glisser dans l'en-tête, invisibles à l'écran. */
+	donneesStructurees?: Record<string, unknown>;
 	/** Empêche l'indexation (pages en chantier, modules non publics). */
 	noindex?: boolean;
 	/** Image de partage, chemin absolu depuis la racine du site. */
@@ -19,7 +23,9 @@ interface Props {
 
 const {
 	titre,
+	titreRecherche,
 	description = site.description,
+	donneesStructurees,
 	noindex = false,
 	// Sans image propre, la page partage la vignette générique du site (voir
 	// construction/images-de-partage.mjs). Toutes nos vignettes font 1200 × 630.
@@ -30,8 +36,11 @@ const imageAbsolue = image ? new URL(image, url).href : undefined;
 const vignetteMaison = image?.startsWith('/images/partage/');
 const titrePropre = typo(titre);
 const descriptionPropre = typo(description);
-const titreComplet =
-	titre === site.nom ? `${site.nom} — ${site.baseline}` : `${titrePropre} — ${site.nom}`;
+const titreComplet = titreRecherche
+	? typo(titreRecherche)
+	: titre === site.nom
+		? `${site.nom} — ${site.baseline}`
+		: `${titrePropre} — ${site.nom}`;
 ---
 
 <!doctype html>
@@ -74,6 +83,15 @@ const titreComplet =
 			crossorigin
 		/>
 		<MesureAudience />
+		{
+			donneesStructurees && (
+				<script
+					is:inline
+					type="application/ld+json"
+					set:html={JSON.stringify(donneesStructurees).replace(/</g, '\\u003c')}
+				/>
+			)
+		}
 	</head>
 	<body>
 		<a class="evitement" href="#contenu">Aller au contenu</a>

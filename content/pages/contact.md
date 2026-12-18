@@ -1,6 +1,7 @@
 ---
 libelle: Contact
 titre: Contact
+titre_recherche: Contact — Automachine, machines spéciales près de Tours
 description: Contacter Automachine, conception et fabrication de machines spéciales près de Tours.
 blocs:
   - type: hero
@@ -27,7 +28,9 @@ blocs:
     fond: clair
     questions:
       - question: Travaillez-vous partout en France ?
-        reponse: Oui. Nous sommes installés près de Tours et nous livrons et mettons en service sur l’ensemble du territoire.
+        reponse: Oui. Nous sommes installés à Rochecorbon, près de Tours (Indre-et-Loire), et nous livrons et mettons en service sur l’ensemble du territoire.
+      - question: Quels types de machines réalisez-vous ?
+        reponse: 'Des machines spéciales, conçues et fabriquées à l’unité : bancs de test, cellules robotisées, bobineuses, bornes en libre-service, équipements pour zone ATEX.'
       - question: Quel est le délai pour une machine spéciale ?
         reponse: 'Il dépend du projet. Nous l’annonçons avec l’offre, étape par étape : étude, fabrication, mise en service.'
       - question: Qui se charge du marquage CE ?

@@ -27,6 +27,11 @@ export const getStaticPaths = (async () => {
 const { page } = Astro.props;
 ---
 
-<Base titre={page.data.titre} description={page.data.description} noindex={page.data.noindex}>
+<Base
+	titre={page.data.titre}
+	titreRecherche={page.data.titre_recherche}
+	description={page.data.description}
+	noindex={page.data.noindex}
+>
 	<Blocs blocs={page.data.blocs} />
 </Base>

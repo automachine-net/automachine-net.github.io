@@ -1,6 +1,7 @@
 ---
 libelle: Entreprise
 titre: Entreprise
+titre_recherche: Fabricant de machines spéciales en Touraine — Automachine
 description: Automachine conçoit et fabrique des machines spéciales près de Tours depuis 2011. Ceux qui conçoivent la machine sont ceux qui la construisent.
 blocs:
   - type: hero

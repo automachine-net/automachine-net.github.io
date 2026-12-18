@@ -3,10 +3,18 @@ import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Blocs from '../components/Blocs.astro';
 
+import { entreprise } from '../scripts/donnees-structurees';
+
 const page = await getEntry('pages', 'accueil');
 if (!page) throw new Error('content/pages/accueil.md est introuvable.');
 ---
 
-<Base titre={page.data.titre} description={page.data.description} noindex={page.data.noindex}>
+<Base
+	titre={page.data.titre}
+	titreRecherche={page.data.titre_recherche}
+	description={page.data.description}
+	noindex={page.data.noindex}
+	donneesStructurees={entreprise(Astro.site)}
+>
 	<Blocs blocs={page.data.blocs} />
 </Base>

@@ -46,6 +46,14 @@ collections:
         label: Titre de la page
         widget: string
         hint: Apparaît dans l'onglet du navigateur et dans les résultats de recherche.
+      - name: titre_recherche
+        label: Titre complet pour les moteurs de recherche
+        widget: string
+        required: false
+        hint: >-
+          Facultatif. S'il est rempli, il remplace entièrement le titre de l'onglet et celui
+          que Google affiche en bleu : y mettre le métier et le lieu, en 60 caractères environ.
+          Rien ne change dans la page elle-même.
       - name: description
         label: Description pour les moteurs de recherche
         widget: text

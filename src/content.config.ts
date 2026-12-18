@@ -184,6 +184,7 @@ const pages = defineCollection({
 			titre: z.string(),
 			description: z.string(),
 			/** Retire la page des moteurs de recherche (module non public, page en chantier). */
+			titre_recherche: z.string().optional(),
 			noindex: z.boolean().optional(),
 			blocs: z.array(bloc).default([]),
 		})

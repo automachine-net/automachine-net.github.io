@@ -30,7 +30,11 @@ const estPhoto = (src?: string) => !!src && !/\.png$/i.test(src);
 const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 ---
 
-<Base titre={page.data.titre} description={page.data.description}>
+<Base
+	titre={page.data.titre}
+	titreRecherche={page.data.titre_recherche}
+	description={page.data.description}
+>
 	<Blocs blocs={page.data.blocs} />
 
 	<nav class="bloc bloc--clair sommaire" aria-label="Sommaire des réalisations">

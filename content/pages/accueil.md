@@ -1,6 +1,7 @@
 ---
 libelle: Accueil
 titre: Automachine
+titre_recherche: Automachine — Machines spéciales à Tours (Indre-et-Loire)
 description: Concepteur et fabricant de machines spéciales près de Tours, pour l'industrie, l'agriculture, la recherche, les bancs de test et le tertiaire.
 noindex: false
 blocs:
