@@ -22,5 +22,5 @@ blocs:
       - image: /images/machines/bobineuse-tension-regulee-platine.jpg
         alt: La platine vue de biais, dans son bâti en profilés aluminium.
       - image: /images/machines/bobineuse-tension-regulee-mesure.jpg
-        alt: Détail de la mesure de tension : ressort de rappel, galet jaune et capteur.
+        alt: Détail de la mesure de tension, avec son ressort de rappel, son galet jaune et son capteur.
 ---
