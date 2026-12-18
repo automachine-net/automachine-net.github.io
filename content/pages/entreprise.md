@@ -61,7 +61,8 @@ blocs:
 
   - type: cartes
     fond: blanc
-    titre: Nos secteurs d’activité
+    titre: Aucun secteur n’est hors de portée
+    introduction: Nos machines tournent déjà dans ces domaines. La liste reste ouverte, chaque projet part de votre besoin, jamais d’un catalogue.
     secteurs: true
 
   - type: clients
