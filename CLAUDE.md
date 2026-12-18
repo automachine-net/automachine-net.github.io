@@ -54,7 +54,14 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   (noté dans `docs/DEPLOIEMENT.md`).
 - Statistiques : Matomo auto-hébergé sur le même hébergement, configuration sans cookie
   (exemption de consentement CNIL, pas de bandeau). Rapport mensuel par mail aux adresses du
-  même JSON de destinataires.
+  même JSON de destinataires. **2026-12-18, demandé par le dirigeant** (visites, durée, pages
+  vues, rapport mensuel ; « pas obligatoire si grosse logistique ») : branchement préparé.
+  Traceur `src/components/MesureAudience.astro`, règle unique `src/scripts/audience.ts`
+  (case « Mesure d'audience en service » + adresse + numéro du site dans `site.json` ;
+  jamais sur l'adresse provisoire). Opposition des visiteurs (exigée par la CNIL) par une
+  case sur la page Confidentialité, retenue par le cookie `mtm_consent_removed`, que le
+  traceur pose même cookies coupés (vérifié dans son code source). Installation et réglages
+  côté Matomo, à faire par le dirigeant après la mise en ligne : `docs/STATISTIQUES.md`.
 - Langue : français uniquement. Rien à prévoir pour l'anglais.
 - Aucun service tiers côté client : polices auto-hébergées, pas de GTM/GA, pas de captcha
   externe, pas de CDN tiers. Matomo est le seul script de mesure, servi depuis notre domaine.

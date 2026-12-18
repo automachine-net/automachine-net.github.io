@@ -43,8 +43,9 @@ Infomaniak : rien à changer dans le code.
 - [ ] Déclarer le site dans la console des moteurs de recherche et soumettre le plan du site.
 - [ ] Vérifier une vignette de partage en collant un lien dans une messagerie.
 - [ ] Mettre à jour les liens vers le site sur LinkedIn et dans les signatures de courriel.
-- [ ] Le jour où Matomo est installé : passer `statistiques_actives` à vrai dans les
-      réglages, la page Confidentialité se met à jour toute seule.
+- [ ] Mesure d'audience : installer et régler Matomo, puis remplir ses réglages dans le CMS
+      (marche à suivre dans `docs/STATISTIQUES.md`). La page Confidentialité se met à jour
+      toute seule.
 
 ## 4. Table des redirections proposée
 
