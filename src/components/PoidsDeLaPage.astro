@@ -154,6 +154,7 @@ const largeur = (ko: number) => `${Math.min(100, (ko / REFERENCE_KO) * 100).toFi
 	}
 	.poids__libelle {
 		color: rgba(255, 255, 255, 0.72);
+		white-space: nowrap;
 	}
 	.poids__piste {
 		display: block;
@@ -192,7 +193,7 @@ const largeur = (ko: number) => `${Math.min(100, (ko / REFERENCE_KO) * 100).toFi
 	}
 	@media (max-width: 30rem) {
 		.poids__ligne {
-			grid-template-columns: 7.5rem minmax(0, 1fr) 4rem;
+			grid-template-columns: 8.75rem minmax(0, 1fr) 4rem;
 			gap: 0.6rem;
 			font-size: 0.88rem;
 		}
