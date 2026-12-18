@@ -70,6 +70,11 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   réalisations, quiz, questions fréquentes. Événements Matomo par `src/scripts/suivi.ts`,
   tableau dans `docs/STATISTIQUES.md`, décrits sur la page Confidentialité. Jamais de
   montant, de réponse saisie ni de donnée personnelle.
+  **GoatCounter écarté (2026-12-18, dirigeant : « On garde Matomo »)** : script bien plus
+  léger (3 Ko compressé contre 22 Ko pour `matomo.js`, mesuré le même jour), mais la
+  version en ligne est un service tiers payant pour un usage commercial, et la version
+  auto-hébergée est un programme permanent que l'hébergement mutualisé n'est pas prévu
+  pour faire tourner. Ne pas reproposer.
 - Langue : français uniquement. Rien à prévoir pour l'anglais.
 - Aucun service tiers côté client : polices auto-hébergées, pas de GTM/GA, pas de captcha
   externe, pas de CDN tiers. Matomo est le seul script de mesure, servi depuis notre domaine.
