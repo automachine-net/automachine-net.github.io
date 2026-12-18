@@ -9,6 +9,19 @@ Périmètre rappelé : on ne touche ni aux serveurs de courrier, ni à Mailinbla
 Microsoft 365. La migration du domaine et de l'ancien site chez Infomaniak est faite par le
 dirigeant.
 
+## Bascule faite le 18 décembre 2026
+
+- Hébergement Infomaniak « Hébergement Web 1 », site `automachine.net`, dossier
+  `sites/automachine.net`. Le domaine reste enregistré chez EX2 : seule l'adresse
+  (enregistrement A) de `automachine.net` y a été changée, vers `185.176.225.73` ;
+  `www` suit par alias. Retour arrière : remettre `91.134.5.225` dans la zone chez EX2.
+- Certificat Let's Encrypt installé dans le Manager pour `automachine.net` et
+  `www.automachine.net`.
+- HTTPS forcé par `public/.htaccess` (première règle après `RewriteEngine On`).
+- Anciennes adresses de la table ci-dessous vérifiées une par une sur le domaine : chacune
+  arrive sur la bonne page. La table reste à valider par le dirigeant.
+- Restent les points de la partie 3.
+
 ## 1. Avant la bascule
 
 - [ ] Hébergement Infomaniak souscrit, utilisateur FTP / SSH créé, réglages renseignés dans

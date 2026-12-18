@@ -13,6 +13,14 @@ ErrorDocument 404 /404.html
 
 RewriteEngine On
 
+# HTTPS obligatoire (bascule du 2026-12-18, docs/BASCULE.md étape 3). Les deux conditions
+# doivent être vraies : ni connexion chiffrée vue par Apache, ni connexion chiffrée annoncée
+# par un relais placé devant lui. Ainsi la règle ne peut pas boucler, quelle que soit la
+# façon dont l'hébergeur termine le chiffrement (FAQ Infomaniak n° 1961).
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
 # Fichiers produits par la construction (dossier _astro : images, styles, scripts) : leur
 # nom contient une empreinte de leur contenu, un fichier modifié change de nom. Polices :
 # renommées si on les change (voir src/styles/polices.css). Gardés un an, sans revalidation.
