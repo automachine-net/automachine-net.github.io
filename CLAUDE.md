@@ -90,6 +90,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   - `#F79F22` orange — accent unique et rare. Jamais en texte sur blanc (2,11:1).
   - `#56514F` gris — texte courant (7,82:1 sur blanc).
   - Blanc. Le violet `#3C005A` de l'ancienne charte est abandonné.
+  - **Vert (2026-12-18, dirigeant : « une touche de vert ponctuelle »)** : réservé aux
+    renvois vers rev.rsible.org, posé par une règle unique sur tout lien vers ce site
+    (`src/styles/base.css`) : `#2E7D4F` sur fond clair, `#A8D86E` sur fond sombre, flèche ↗.
   - WCAG AA obligatoire (4,5:1 texte courant, 3:1 grands titres), vérifié par calcul.
 - Typographies : League Spartan (titres), IBM Plex Sans (texte). woff2 auto-hébergés,
   sous-ensembles latin étendu.
@@ -194,6 +197,12 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   titre de l'accueil le dit), ni les phrases de remplissage (« une même méthode », « nous vous
   dirons franchement… », « donc à toute épreuve »). Une fiche machine ne répète pas son
   résumé, affiché juste au-dessus. Pas de surtitre « Outil » : le fil d'Ariane le dit.
+- **Réversibilité (2026-12-18, dirigeant)** : le site ne dit pas noir sur blanc
+  qu'Automachine « fait » de la réversibilité ; une phrase glissée dans un paragraphe, avec
+  un lien vers https://rev.rsible.org/ : accueil (bloc de l'équipe, sous les certifications),
+  L'entreprise (« Qualité et environnement »), Contact (sous les coordonnées), Outils (sous
+  les vignettes) et sous les modules Flux de matières et Boucle ou hélice. **Rien sur la
+  page Réalisations** (« ça n'a pas sa place »).
 - **Site léger (2026-12-18, dirigeant)** : « faire un site basse consommation et l'écrire
   sur le site », « plus visible ». Polices variables déclarées une fois (elles étaient
   téléchargées trois fois) ; cache long et compression dans `public/.htaccess`. Jauge en
