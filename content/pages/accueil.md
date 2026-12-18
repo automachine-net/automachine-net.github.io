@@ -16,7 +16,7 @@ blocs:
     titre_principal: true
     fond: blanc
   - type: fiche-machine
-    titre: Des machines que nous avons construites
+    titre: Ce que nous avons construit
     lien_libelle: Toutes nos réalisations
     lien_url: /realisations
     bouton_texte: ''

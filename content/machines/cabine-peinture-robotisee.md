@@ -2,7 +2,7 @@
 nom: Cabine de peinture robotisée
 ordre: 3
 secteur: Industrie
-resume: Une cabine où un robot industriel applique les revêtements sur des pièces.
+resume: Cabine où un robot industriel applique les revêtements sur les pièces.
 description: |
   Les outillages, conçus pour l’occasion, tiennent et présentent les pièces au robot. Le
   client nous a renouvelé sa confiance à trois reprises sur ce projet.
@@ -14,8 +14,8 @@ blocs:
     titre: En détail
     colonnes: 2
     images:
-      - image: /images/machines/cabine-peinture-bras.jpg
-        alt: Bras du robot de peinture et son faisceau de câbles et de tuyaux.
+      - image: /images/machines/cabine-peinture-platine.webp
+        alt: Platine de traversée de la paroi de la cabine, avec ses presse-étoupes, ses câbles, ses tuyaux et le marquage Ex.
       - image: /images/machines/cabine-peinture-armoire.jpg
         alt: Armoire électrique de la cabine, rangées de modules et leurs voyants.
 ---

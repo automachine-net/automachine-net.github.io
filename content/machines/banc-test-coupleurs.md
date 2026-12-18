@@ -2,7 +2,7 @@
 nom: Banc de test de coupleurs ferroviaires
 ordre: 7
 secteur: Bancs de test
-resume: Un banc hydraulique qui vérifie le verrouillage des coupleurs de trains.
+resume: Banc hydraulique qui vérifie le verrouillage des coupleurs de trains.
 description: |
   Les coupleurs relient les voitures d’un train entre elles. Ce banc hydraulique, livré à un
   équipementier ferroviaire, contrôle leur verrouillage. Il intègre un système de décharge
