@@ -1007,12 +1007,14 @@ const uid = `prix${compteurs.__exemplaires_prix}`;
 		font-weight: 500;
 		color: var(--gris-leger);
 	}
-	/* Discret, sous la barre : une ligne grise, pas un encadré. */
+	/* Discret, sous la barre : une ligne grise, pas un encadré. Toute la largeur de la barre :
+	   limité à la mesure d'un texte courant, en petits caractères, il revenait à la ligne à
+	   mi-largeur (jugé bizarre par le dirigeant, 2026-12-18). */
 	.avertissement {
 		margin: 1rem 0 0;
 		font-size: 0.8rem;
 		color: var(--gris-leger);
-		max-width: var(--mesure);
+		max-width: none;
 	}
 
 	.barre-bloc {
