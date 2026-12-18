@@ -14,6 +14,11 @@ import { mesureAudience } from '../scripts/audience';
 // le chargement du traceur (src/scripts/audience.ts) : tant que Matomo n'est pas en service,
 // la page dit qu'il n'y a aucune mesure, ce qui est la vérité.
 const mesure = mesureAudience(Astro.site);
+
+// Où exercer ses droits : par courriel, ou par courrier à l'adresse où l'on travaille
+// (Rochecorbon), celle du pied de page. Écrit d'un seul tenant : un retour à la ligne entre
+// un texte et une expression fait perdre l'espace qui les sépare.
+const ouEcrire = `${site.email ? `à ${site.email} ou ` : ''}par courrier à ${site.nom}, ${site.adresse_voie}, ${site.adresse_code_postal} ${site.adresse_ville}`;
 ---
 
 <Base
@@ -22,37 +27,31 @@ const mesure = mesureAudience(Astro.site);
 >
 	<EntetePage
 		titre="Politique de confidentialité"
-		chapeau="Ce site est volontairement sobre en données. Il ne charge aucun service extérieur, n’affiche aucune publicité et ne dépose aucun cookie."
+		chapeau="Ce site est volontairement sobre en données : il ne charge aucun service extérieur, n’affiche aucune publicité et ne dépose aucun cookie de suivi."
 	/>
 	<div class="bloc bloc--blanc legal">
 		<div class="bloc__interieur">
 
 			<h2>Responsable du traitement</h2>
-			<p>
-				{
-					`${legal.raison_sociale}, siège social\u00a0: ${legal.siege_adresse}.`
-				}
-				Responsable&nbsp;: {legal.directeur_publication}.
-			</p>
+			<p>{`${site.nom}, ${legal.siege_adresse}, représentée par ${legal.directeur_publication}.`}</p>
 
 			<h2>Messages que vous nous envoyez</h2>
 			<ul>
 				<li>
-					<strong>Données collectées&nbsp;:</strong> le site ne collecte rien. Si vous nous écrivez, nous
+					<strong>Données collectées&nbsp;:</strong> le site lui-même ne collecte rien. Si vous nous écrivez, nous
 					recevons votre adresse électronique, votre message et les coordonnées que vous choisissez
 					d’y indiquer.
 				</li>
 				<li>
-					<strong>Finalité&nbsp;:</strong> répondre à votre demande. Rien d’autre. Aucune prospection, aucune
-					cession à un tiers.
+					<strong>Finalité&nbsp;:</strong> répondre à votre demande, sans prospection ni cession à un
+					tiers.
 				</li>
 				<li>
-					<strong>Base légale&nbsp;:</strong> votre démarche volontaire vers nous, qui relève de mesures précontractuelles.
+					<strong>Base légale&nbsp;:</strong> les mesures précontractuelles prises à votre demande.
 				</li>
 				<li>
-					<strong>Destinataires&nbsp;:</strong> les personnes d’{legal.raison_sociale} chargées de traiter
-					les demandes, ainsi que nos prestataires de messagerie, qui hébergent notre courrier
-					électronique.
+					<strong>Destinataires&nbsp;:</strong> les personnes d’{site.nom} chargées de traiter les
+					demandes, et nos prestataires de messagerie, qui hébergent notre courrier électronique.
 				</li>
 				<li>
 					<strong>Conservation&nbsp;:</strong> votre message est conservé dans notre messagerie le temps du
@@ -122,18 +121,21 @@ const mesure = mesureAudience(Astro.site);
 			<h2>Vos droits</h2>
 			<p>
 				Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, de
-				portabilité et d’opposition sur les données vous concernant. Pour l’exercer, écrivez-nous
-				{site.email ? <Fragment> à {site.email} ou</Fragment> : ''} à l’adresse postale ci-dessus.
+				portabilité et d’opposition sur les données vous concernant. Pour l’exercer, écrivez-nous {ouEcrire}.
 			</p>
 			<p>
 				Si la réponse ne vous satisfait pas, vous pouvez saisir la Commission nationale de
-				l’informatique et des libertés (CNIL), 3 place de Fontenoy, 75007 Paris, ou sur
-				<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>.
+				l’informatique et des libertés (CNIL), 3 place de Fontenoy, 75007 Paris, ou sur <a
+					href="https://www.cnil.fr"
+					rel="noopener">cnil.fr</a
+				>.
 			</p>
 
 			<h2>Hébergement</h2>
 			<p>
-				Le site est hébergé par {legal.hebergeur_nom}, {legal.hebergeur_adresse}.
+				Le site est hébergé par {legal.hebergeur_nom}, {legal.hebergeur_adresse}. Les données de
+				ses serveurs restent en Suisse, pays reconnu par la Commission européenne comme assurant
+				une protection adéquate des données personnelles.
 			</p>
 
 			<h2>Modification</h2>
