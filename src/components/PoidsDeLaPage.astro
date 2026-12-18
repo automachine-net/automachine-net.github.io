@@ -180,6 +180,11 @@ const largeur = (ko: number) => `${Math.min(100, (ko / REFERENCE_KO) * 100).toFi
 		outline: 2px solid var(--vert);
 		outline-offset: 6px;
 	}
+	/* Repère de droite toujours calé à droite, au bout de la piste, même renvoyé à la ligne
+	   sur téléphone. */
+	.poids__reperes > :last-child {
+		margin-left: auto;
+	}
 	.poids__source {
 		position: absolute;
 		right: 0;
