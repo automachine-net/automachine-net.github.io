@@ -201,7 +201,7 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 						{ height: `${depart}px`, opacity: fin ? depart / fin : 0 },
 						{ height: `${fin}px`, opacity: 1 },
 					],
-					{ duration: 380, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },
+					{ duration: 460, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
 				);
 			} else {
 				detail.setAttribute('data-fermeture', '');
@@ -210,7 +210,7 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 						{ height: `${depart}px`, opacity: 1 },
 						{ height: '0px', opacity: 0 },
 					],
-					{ duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' },
+					{ duration: 360, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
 				);
 			}
 			const enCours = animation;
