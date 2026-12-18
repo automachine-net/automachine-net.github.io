@@ -7,7 +7,7 @@ description: |
   Ces bornes ont été réalisées pour un opérateur de transport. Destinées à un public non
   formé, elles devaient être simples d’usage et soignées d’aspect.
 caracteristiques: []
-image: /images/machines/bornes-enquete.jpg
-image_alt: Une vingtaine de bornes d’enquête alignées en atelier.
+image: /images/machines/bornes-enquete-alignees.webp
+image_alt: Une vingtaine de bornes d’enquête, bleues et rouges, alignées sur palettes.
 blocs: []
 ---

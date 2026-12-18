@@ -12,5 +12,13 @@ description: |
 caracteristiques: []
 image: /images/machines/ligne-depacking.jpg
 image_alt: Rendu 3D de la ligne de dépacking. Cellule robotisée fermée par des grilles de protection, convoyeurs d’entrée et de sortie, silhouette humaine pour l’échelle.
-blocs: []
+blocs:
+  - type: galerie
+    titre: En détail
+    colonnes: 2
+    images:
+      - image: /images/machines/ligne-depacking-robot.jpg
+        alt: Préhenseur du robot au-dessus du convoyeur, pendant la mise au point dans notre atelier.
+      - image: /images/machines/ligne-depacking-module.jpg
+        alt: Module en aluminium usiné et son vérin pneumatique, sur l’établi.
 ---

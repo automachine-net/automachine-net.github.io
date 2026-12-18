@@ -12,7 +12,15 @@ description: |
 fichier_3d: ''
 modele_3d: bobineuse
 caracteristiques: []
-image: /images/machines/bobineuse-tension-regulee.png
-image_alt: Bobineuse de fil supraconducteur. Bâti en profilés aluminium, carters transparents, platine de bobinage et pupitre de commande.
-blocs: []
+image: /images/machines/bobineuse-tension-regulee-face.jpg
+image_alt: Platine verticale en inox de la bobineuse, avec le dérouleur, l’enrouleur à flasque jaune et, entre les deux, la mesure de tension.
+blocs:
+  - type: galerie
+    titre: En détail
+    colonnes: 2
+    images:
+      - image: /images/machines/bobineuse-tension-regulee-platine.jpg
+        alt: La platine vue de biais, dans son bâti en profilés aluminium.
+      - image: /images/machines/bobineuse-tension-regulee-mesure.jpg
+        alt: Détail de la mesure de tension : ressort de rappel, galet jaune et capteur.
 ---
