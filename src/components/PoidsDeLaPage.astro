@@ -1,0 +1,205 @@
+---
+// Jauge « site léger », en tête du pied de page, sur toutes les pages (dirigeant, 2026-12-18 :
+// « faire un site basse consommation et l'écrire sur le site », puis « plus visible »).
+//
+// Le poids de la page est mesuré en direct par le navigateur du visiteur : octets reçus pour
+// la page et pour tout ce qu'elle a chargé (styles, scripts, polices, images), tels qu'ils
+// passent sur le réseau, compressés. La mesure suit les images qui arrivent au fil du
+// défilement. Rien n'est envoyé nulle part.
+//
+// Sans JavaScript, ou si le navigateur ne donne pas les tailles, la jauge affiche ce qui a
+// été mesuré sur toutes les pages du site le 2026-12-18 : de 80 à 400 Ko à l'affichage.
+//
+// Référence : page d'accueil médiane sur téléphone, 2 362 Ko (HTTP Archive, Web Almanac
+// 2025, chapitre « Page Weight », données de juillet 2025). À mettre à jour à chaque édition
+// du Web Almanac.
+//
+// Pas de qualificatif environnemental (directive (UE) 2024/825) : un poids mesuré et sa
+// référence sourcée, rien d'autre.
+const REFERENCE_KO = 2362;
+const PLAFOND_KO = 400;
+const largeur = (ko: number) => `${Math.min(100, (ko / REFERENCE_KO) * 100).toFixed(1)}%`;
+---
+
+<section class="poids" aria-labelledby="poids-titre" data-reference={REFERENCE_KO}>
+	<div class="poids__texte">
+		<h2 id="poids-titre" class="poids__titre">Site léger</h2>
+		<p class="poids__phrase" data-poids-phrase>
+			Une page de ce site pèse en général moins de 400&nbsp;Ko, six fois moins qu’une page
+			web ordinaire.
+		</p>
+	</div>
+	<div class="poids__jauge">
+		<p class="poids__ligne">
+			<span class="poids__libelle">Cette page</span>
+			<span class="poids__piste" aria-hidden="true">
+				<span
+					class="poids__barre poids__barre--site"
+					style={`width: ${largeur(PLAFOND_KO)}`}
+					data-poids-barre></span>
+			</span>
+			<span class="poids__valeur" data-poids-valeur>&lt;&nbsp;400&nbsp;Ko</span>
+		</p>
+		<p class="poids__ligne">
+			<span class="poids__libelle">Page web ordinaire</span>
+			<span class="poids__piste" aria-hidden="true">
+				<span class="poids__barre" style="width: 100%"></span>
+			</span>
+			<span class="poids__valeur">2,3&nbsp;Mo</span>
+		</p>
+		<p class="poids__source">
+			Page web ordinaire&nbsp;: médiane des pages d’accueil sur téléphone, HTTP Archive,
+			2025.
+		</p>
+	</div>
+</section>
+
+<script>
+	// Mesure en direct (API Resource Timing). encodedBodySize : taille reçue, avant
+	// décompression ; elle reste connue quand le fichier sort du cache du navigateur, ce qui
+	// donne le poids de la page et non ce que la visite a coûté.
+	const racine = document.querySelector<HTMLElement>('.poids');
+	const phrase = racine?.querySelector<HTMLElement>('[data-poids-phrase]');
+	const barre = racine?.querySelector<HTMLElement>('[data-poids-barre]');
+	const valeur = racine?.querySelector<HTMLElement>('[data-poids-valeur]');
+	const reference = Number(racine?.dataset.reference);
+
+	const formater = (ko: number) =>
+		ko < 1000
+			? `${Math.round(ko)}\u00a0Ko`
+			: `${(ko / 1024).toLocaleString('fr-FR', { maximumFractionDigits: 1 })}\u00a0Mo`;
+
+	const mesurer = (): number | null => {
+		const page = performance.getEntriesByType('navigation')[0] as
+			| PerformanceNavigationTiming
+			| undefined;
+		if (!page?.encodedBodySize) return null;
+		let octets = page.encodedBodySize;
+		for (const r of performance.getEntriesByType('resource') as PerformanceResourceTiming[]) {
+			octets += r.encodedBodySize;
+		}
+		return octets / 1024;
+	};
+
+	let prevu = false;
+	const afficher = () => {
+		prevu = false;
+		const ko = mesurer();
+		if (ko === null || !phrase || !barre || !valeur || !reference) return;
+		const fois = Math.round(reference / ko);
+		phrase.textContent =
+			fois >= 2
+				? `Cette page pèse ${formater(ko)}, ${fois} fois moins qu’une page web ordinaire.`
+				: `Cette page pèse ${formater(ko)}.`;
+		valeur.textContent = formater(ko);
+		barre.style.width = `${Math.min(100, (ko / reference) * 100).toFixed(1)}%`;
+	};
+	const planifier = () => {
+		if (prevu) return;
+		prevu = true;
+		requestAnimationFrame(afficher);
+	};
+
+	if (racine && 'PerformanceObserver' in window) {
+		planifier();
+		try {
+			new PerformanceObserver(planifier).observe({ type: 'resource', buffered: true });
+		} catch {
+			// Navigateur sans observation des ressources : la première mesure reste affichée.
+		}
+	}
+</script>
+
+<style>
+	/* Bande en tête du pied de page : texte à gauche, jauge à droite ; l'un sous l'autre sur
+	   téléphone. Barre de la page en orange, l'accent du site ; la référence en blanc
+	   estompé. */
+	.poids {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+		gap: 1.5rem clamp(2rem, 5vw, 4rem);
+		align-items: center;
+		padding-bottom: clamp(2rem, 4vw, 2.75rem);
+		margin-bottom: clamp(2rem, 4vw, 2.75rem);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+	}
+	.poids__titre {
+		font-size: 0.78rem;
+		text-transform: uppercase;
+		letter-spacing: 0.09em;
+		color: var(--bleu-clair);
+		margin: 0 0 0.6rem;
+		font-weight: 600;
+	}
+	.poids__phrase {
+		margin: 0;
+		font-family: var(--titres);
+		font-weight: 600;
+		font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+		line-height: 1.25;
+		color: var(--blanc);
+		max-width: 26em;
+	}
+	.poids__jauge {
+		display: grid;
+		gap: 0.7rem;
+	}
+	.poids__ligne {
+		display: grid;
+		grid-template-columns: 9.5rem minmax(0, 1fr) 4.5rem;
+		align-items: center;
+		gap: 1rem;
+		margin: 0;
+		font-size: 0.95rem;
+	}
+	.poids__libelle {
+		color: rgba(255, 255, 255, 0.72);
+	}
+	.poids__piste {
+		display: block;
+		height: 0.7rem;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.08);
+		overflow: hidden;
+	}
+	.poids__barre {
+		display: block;
+		height: 100%;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.32);
+	}
+	.poids__barre--site {
+		background: var(--orange);
+		min-width: 0.7rem;
+		transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	.poids__valeur {
+		font-family: var(--titres);
+		font-weight: 600;
+		color: var(--blanc);
+		text-align: right;
+		white-space: nowrap;
+	}
+	.poids__source {
+		margin: 0.2rem 0 0;
+		font-size: 0.8rem;
+		color: var(--bleu-clair);
+	}
+	@media (max-width: 52rem) {
+		.poids {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 30rem) {
+		.poids__ligne {
+			grid-template-columns: 7.5rem minmax(0, 1fr) 4rem;
+			gap: 0.6rem;
+			font-size: 0.88rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.poids__barre--site {
+			transition: none;
+		}
+	}
+</style>

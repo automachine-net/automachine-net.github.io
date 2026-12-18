@@ -3,6 +3,7 @@
 // 2026-12-17).
 import navigation from '../../content/reglages/navigation.json';
 import site from '../../content/reglages/site.json';
+import PoidsDeLaPage from './PoidsDeLaPage.astro';
 
 const annee = new Date().getFullYear();
 const aCompleter = (v: string) => v.trim().startsWith('[');
@@ -10,6 +11,7 @@ const aCompleter = (v: string) => v.trim().startsWith('[');
 
 <footer class="pied">
 	<div class="pied__interieur">
+		<PoidsDeLaPage />
 		<div class="pied__colonnes">
 			<div>
 				<h2>Nous trouver</h2>
