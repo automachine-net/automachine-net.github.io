@@ -10,6 +10,12 @@
 // occupe à l'écran. `tailles` : l'attribut sizes, qui dit au navigateur cette place. Une
 // largeur supérieure à celle du fichier est ignorée : on n'agrandit jamais une image.
 //
+// `cadre` : le rapport largeur / hauteur du cadre, quand la photo le remplit en étant rognée
+// (object-fit: cover). Une photo plus allongée que son cadre s'affiche plus large que lui ;
+// le navigateur, qui choisit son fichier d'après `tailles`, l'ignore et en prend un trop
+// petit : la photo paraît floue (banc de test, dirigeant, 2026-12-18). Les tailles sont
+// alors agrandies d'autant.
+//
 // Les attributs non prévus ici (dont celui que pose Astro pour les styles du composant
 // parent) sont transmis à l'élément img : les règles du parent continuent de s'appliquer.
 import { Picture } from 'astro:assets';
@@ -21,6 +27,7 @@ interface Props {
 	largeurs?: number[];
 	tailles?: string;
 	chargement?: 'lazy' | 'eager';
+	cadre?: number;
 	class?: string;
 }
 const {
@@ -29,6 +36,7 @@ const {
 	largeurs = [480, 800, 1200, 1600],
 	tailles = '(max-width: 800px) 100vw, 50vw',
 	chargement = 'lazy',
+	cadre,
 	class: classe,
 	...reste
 } = Astro.props;
@@ -47,6 +55,24 @@ const largeursUtiles = image
 			]),
 		].sort((a, b) => a - b)
 	: [];
+// Part de la photo réellement affichée en largeur, quand le cadre la rogne : 1 si elle
+// tient dans le cadre, plus si elle déborde sur les côtés.
+const etirement = image && cadre ? Math.max(1, image.width / image.height / cadre) : 1;
+const taillesUtiles =
+	etirement === 1
+		? tailles
+		: tailles
+				.split(',')
+				.map((partie) =>
+					partie
+						.trim()
+						.replace(
+							/(\d+(?:\.\d+)?)(vw|rem|px)$/,
+							(_, n: string, unite: string) =>
+								`${Math.round(Number(n) * etirement * 10) / 10}${unite}`
+						)
+				)
+				.join(', ');
 // Le fichier de repli, pour les navigateurs sans AVIF ni WebP, est produit au plus grand
 // palier retenu, jamais à la taille d'origine. Les dimensions déclarées suivent.
 const largeurRepli = largeursUtiles.at(-1) ?? 0;
@@ -61,7 +87,7 @@ const hauteurRepli = image ? Math.round((image.height * largeurRepli) / image.wi
 			width={largeurRepli}
 			height={hauteurRepli}
 			widths={largeursUtiles}
-			sizes={tailles}
+			sizes={taillesUtiles}
 			formats={['avif', 'webp']}
 			loading={chargement}
 			decoding="async"

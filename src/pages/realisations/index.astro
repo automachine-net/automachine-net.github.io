@@ -70,8 +70,9 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 							<ImageContenu
 								src={m.data.image}
 								alt={m.data.image_alt ?? ''}
-								largeurs={[480, 800, 1200]}
-								tailles="(max-width: 860px) 100vw, 39rem"
+								largeurs={[480, 800, 1200, 1600, 2000]}
+								tailles="(max-width: 860px) 100vw, 44rem"
+								cadre={estPhoto(m.data.image) ? 900 / 620 : undefined}
 							/>
 						) : m.data.video_affiche ? (
 							<img src={m.data.video_affiche} alt="" loading="lazy" decoding="async" />
@@ -123,8 +124,9 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 													<ImageContenu
 														src={im.image}
 														alt={im.alt ?? ''}
-														largeurs={[320, 640]}
+														largeurs={[320, 640, 960]}
 														tailles="(max-width: 860px) 45vw, 22rem"
+														cadre={4 / 3}
 													/>
 												))}
 										</div>
