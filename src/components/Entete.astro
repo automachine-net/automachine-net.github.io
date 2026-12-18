@@ -196,8 +196,12 @@ const estActif = (href: string) => chemin === href || (href !== '/' && chemin.st
 		.entete--repliable .bascule {
 			display: grid;
 		}
+		/* Le menu se déroule de haut en bas au lieu d'apparaître d'un coup (dirigeant,
+		   2026-12-18 : « très brusque »). Fermé, il reste en place mais masqué (visibility) :
+		   ses liens ne prennent pas le focus. À la fermeture, il ne disparaît qu'une fois
+		   l'animation finie. */
 		.entete--repliable nav {
-			display: none;
+			display: block;
 			position: absolute;
 			top: 100%;
 			left: 0;
@@ -205,9 +209,49 @@ const estActif = (href: string) => chemin === href || (href !== '/' && chemin.st
 			background: var(--blanc);
 			border-bottom: 2px solid var(--bleu-nuit);
 			padding: 0 var(--marge) 0.5rem;
+			visibility: hidden;
+			opacity: 0;
+			clip-path: inset(0 0 100% 0);
+			transition:
+				clip-path 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+				opacity 0.2s ease-out,
+				visibility 0s linear 0.3s;
 		}
 		.entete--ouvert nav {
-			display: block;
+			visibility: visible;
+			opacity: 1;
+			clip-path: inset(0 0 -2px 0);
+			transition:
+				clip-path 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+				opacity 0.15s ease-out,
+				visibility 0s;
+		}
+		/* Les entrées glissent légèrement en place, l'une après l'autre. */
+		.entete--repliable nav li {
+			opacity: 0;
+			transform: translateY(-0.4rem);
+			transition:
+				opacity 0.2s ease-out,
+				transform 0.2s ease-out;
+		}
+		.entete--ouvert nav li {
+			opacity: 1;
+			transform: none;
+			transition:
+				opacity 0.3s ease-out,
+				transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+		}
+		.entete--ouvert nav li:nth-child(2) {
+			transition-delay: 0.04s;
+		}
+		.entete--ouvert nav li:nth-child(3) {
+			transition-delay: 0.08s;
+		}
+		.entete--ouvert nav li:nth-child(4) {
+			transition-delay: 0.12s;
+		}
+		.entete--ouvert nav li:nth-child(5) {
+			transition-delay: 0.16s;
 		}
 		.entete--repliable nav ul {
 			flex-direction: column;
@@ -225,6 +269,14 @@ const estActif = (href: string) => chemin === href || (href !== '/' && chemin.st
 		}
 		.entete--repliable nav a[aria-current='page'] {
 			color: var(--bleu);
+		}
+	}
+	@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+		.entete--repliable nav,
+		.entete--ouvert nav,
+		.entete--repliable nav li,
+		.entete--ouvert nav li {
+			transition: none;
 		}
 	}
 </style>
