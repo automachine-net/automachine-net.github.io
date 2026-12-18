@@ -11,15 +11,15 @@ description: |
   Pour un laboratoire de recherche, nous avons mené ce projet depuis l’étude de faisabilité
   jusqu’à la mise en service sur site.
 caracteristiques: []
-image: /images/machines/bobineuse-rubans.jpg
-image_alt: Bobineuse de rubans supraconducteurs dans notre atelier. Enceinte grillagée avec barrières immatérielles jaunes, modules de bobinage, armoire électrique et écran de pilotage.
+image: /images/machines/bobineuse-rubans-galets.jpg
+image_alt: Ruban cuivré guidé par des galets en inox, sur un module de la bobineuse.
 blocs:
   - type: galerie
-    titre: Dans notre atelier
+    titre: En détail
     colonnes: 2
     images:
-      - image: /images/machines/bobineuse-rubans-plateau.jpg
-        alt: Plateau de bobinage horizontal et son entraînement, à l’intérieur de l’enceinte.
-      - image: /images/machines/bobineuse-rubans-capteur.jpg
-        alt: Capteur de tension et galets de guidage du ruban.
+      - image: /images/machines/bobineuse-rubans-galette.jpg
+        alt: Galette de ruban cuivré bobinée, sur son support.
+      - image: /images/machines/bobineuse-rubans-engrenages.jpg
+        alt: Engrenages et arbres de l’entraînement d’un module.
 ---

@@ -11,7 +11,7 @@ description: |
   des élévateurs pneumatiques, des tables pivotantes pour la dépose, et une trémie de
   chargement amovible, qui se place sur l’un ou l’autre des réacteurs.
 caracteristiques: []
-image: /images/machines/elevateur-atex.jpg
-image_alt: Chariot d’un élévateur pneumatique et son vérin, entre les montants en profilés aluminium de la colonne.
+image: /images/machines/elevateur-atex-ensemble.jpg
+image_alt: Vue de conception de l’installation. Deux élévateurs en colonnes fermées, un escalier, une passerelle et les réacteurs, avec une silhouette humaine pour l’échelle.
 blocs: []
 ---

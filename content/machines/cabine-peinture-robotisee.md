@@ -9,5 +9,13 @@ description: |
 caracteristiques: []
 image: /images/machines/cabine-peinture.jpg
 image_alt: Installation d’un robot industriel de la cabine de peinture. Un technicien sur un escabeau intervient sur le poignet du robot.
-blocs: []
+blocs:
+  - type: galerie
+    titre: En détail
+    colonnes: 2
+    images:
+      - image: /images/machines/cabine-peinture-bras.jpg
+        alt: Bras du robot de peinture et son faisceau de câbles et de tuyaux.
+      - image: /images/machines/cabine-peinture-armoire.jpg
+        alt: Armoire électrique de la cabine, rangées de modules et leurs voyants.
 ---
