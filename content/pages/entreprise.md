@@ -70,7 +70,7 @@ blocs:
 
   - type: appel
     fond: blanc
-    titre: Un projet de machine ?
+    titre: Une tâche à automatiser ?
     lien_libelle: Nous contacter
     lien_url: /contact
 ---
