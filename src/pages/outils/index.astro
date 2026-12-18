@@ -7,40 +7,47 @@
 // lien depuis le site, jusqu'à sa validation (décision du 2026-12-17, mise en ligne).
 //
 // Les illustrations viennent de src/components/DessinOutil.astro.
+//
+// Deux groupes (dirigeant, 2026-12-18) : les outils qui servent un projet de machine, et ceux
+// qui portent sur la matière et sa réversibilité. Côte à côte sur grand écran, ils gardent
+// les quatre vignettes de front ; le second a la touche de vert des renvois vers
+// rev.rsible.org, et ce renvoi sous ses vignettes.
 // La première version, quatre cartes de texte seules, a été jugée triste par le dirigeant ;
 // la deuxième, deux vignettes de front, trop grosses (2026-12-17).
 import Base from '../../layouts/Base.astro';
 import DessinOutil from '../../components/DessinOutil.astro';
 import { typo } from '../../scripts/typographie';
 
-const outils = [
-	{
-		href: '/outils/quiz-reglement-machines',
-		titre: 'Quiz : le nouveau règlement machines',
-		texte: 'Le règlement (UE) 2023/1230 remplace la directive machines le 20 janvier 2027.',
-		dessin: 'quiz' as const,
-	},
-	{
-		href: '/outils/flux-matieres',
-		titre: 'Où va la matière ?',
-		texte:
-			'Ce qui entre chaque année dans l’économie française, ce qui en ressort, ce qui est perdu, ce qui est recyclé.',
-		dessin: 'flux' as const,
-	},
-	{
-		href: '/outils/reversibilite',
-		titre: 'Boucle ou hélice ?',
-		texte:
-			'Quatre critères décident si un cycle de matière se referme sur lui-même ou dérive vers le déchet.',
-		dessin: 'helice' as const,
-	},
-	{
-		href: '/outils/estimateur-prix',
-		titre: 'Quel est le prix de votre machine ?',
-		texte:
-			'Quelques réponses sur votre projet, même approximatives, et une fourchette de prix en retour.',
-		dessin: 'prix' as const,
-	},
+const quiz = {
+	href: '/outils/quiz-reglement-machines',
+	titre: 'Quiz : le nouveau règlement machines',
+	texte: 'Le règlement (UE) 2023/1230 remplace la directive machines le 20 janvier 2027.',
+	dessin: 'quiz' as const,
+};
+const flux = {
+	href: '/outils/flux-matieres',
+	titre: 'Où va la matière ?',
+	texte:
+		'Ce qui entre chaque année dans l’économie française, ce qui en ressort, ce qui est perdu, ce qui est recyclé.',
+	dessin: 'flux' as const,
+};
+const helice = {
+	href: '/outils/reversibilite',
+	titre: 'Boucle ou hélice ?',
+	texte:
+		'Quatre critères décident si un cycle de matière se referme sur lui-même ou dérive vers le déchet.',
+	dessin: 'helice' as const,
+};
+const prix = {
+	href: '/outils/estimateur-prix',
+	titre: 'Quel est le prix de votre machine ?',
+	texte:
+		'Quelques réponses sur votre projet, même approximatives, et une fourchette de prix en retour.',
+	dessin: 'prix' as const,
+};
+const groupes = [
+	{ titre: 'Projet de machine', outils: [quiz, prix], matiere: false },
+	{ titre: 'Matière et réversibilité', outils: [flux, helice], matiere: true },
 ];
 ---
 
@@ -53,30 +60,39 @@ const outils = [
 	<section class="bloc bloc--clair page-outils">
 		<div class="bloc__interieur">
 			<h1 class="page-outils__titre">Outils</h1>
-			<ul class="outils">
+			<div class="groupes">
 				{
-					outils.map((o) => (
-						<li class="outil">
-							<a class="outil__lien" href={o.href}>
-								<span class="outil__visuel" aria-hidden="true">
-									<DessinOutil outil={o.dessin} />
-								</span>
-								<span class="outil__corps">
-									<span class="outil__titre">{typo(o.titre)}</span>
-									<span class="outil__texte">{typo(o.texte)}</span>
-									<span class="outil__ouvrir">Ouvrir →</span>
-								</span>
-							</a>
-						</li>
+					groupes.map((g) => (
+						<section class={g.matiere ? 'groupe groupe--matiere' : 'groupe'}>
+							<h2 class="groupe__titre">{typo(g.titre)}</h2>
+							<ul class="outils">
+								{g.outils.map((o) => (
+									<li class="outil">
+										<a class="outil__lien" href={o.href}>
+											<span class="outil__visuel" aria-hidden="true">
+												<DessinOutil outil={o.dessin} />
+											</span>
+											<span class="outil__corps">
+												<span class="outil__titre">{typo(o.titre)}</span>
+												<span class="outil__texte">{typo(o.texte)}</span>
+												<span class="outil__ouvrir">Ouvrir →</span>
+											</span>
+										</a>
+									</li>
+								))}
+							</ul>
+							{g.matiere && (
+								<p class="groupe__renvoi">
+									{typo(
+										'Recyclé ne veut pas dire réversé : la matière doit redevenir ce qu’elle était, au même usage et à la même qualité.',
+									)}{' '}
+									<a href="https://rev.rsible.org/">Découvrir le principe sur rev.rsible.org</a>
+								</p>
+							)}
+						</section>
 					))
 				}
-			</ul>
-			{/* Renvoi vers rev.rsible.org, sous les vignettes : « Où va la matière ? » et
-			    « Boucle ou hélice ? » viennent du même travail (dirigeant, 2026-12-18). */}
-			<p class="outils__renvoi">
-				{typo('Recyclé ne veut pas dire réversé : la matière doit redevenir ce qu’elle était, au même usage et à la même qualité.')}{' '}
-				<a href="https://rev.rsible.org/">{typo('Le principe, ses indicateurs et des objets à tester')}</a>
-			</p>
+			</div>
 		</div>
 	</section>
 </Base>
@@ -85,9 +101,34 @@ const outils = [
 	.page-outils {
 		padding-top: clamp(2rem, 4vw, 3rem);
 	}
-	.outils__renvoi {
-		margin: clamp(1.5rem, 3vw, 2rem) 0 0;
-		max-width: 52rem;
+	/* Deux groupes côte à côte sur grand écran (quatre vignettes de front), l'un sous
+	   l'autre en dessous. */
+	.groupes {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2rem 1.25rem;
+		align-items: start;
+	}
+	@media (max-width: 64rem) {
+		.groupes {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	.groupe__titre {
+		margin: 0 0 0.85rem;
+		padding-left: 0.75rem;
+		border-left: 4px solid var(--bleu);
+		font-size: 1.15rem;
+		line-height: 1.2;
+		color: var(--bleu-nuit);
+	}
+	.groupe--matiere .groupe__titre {
+		border-left-color: var(--vert);
+		color: var(--vert-fonce);
+	}
+	.groupe__renvoi {
+		margin: 1rem 0 0;
+		font-size: 0.95rem;
 	}
 	.page-outils__titre {
 		margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
@@ -97,14 +138,9 @@ const outils = [
 		margin: 0;
 		padding: 0;
 		display: grid;
-		/* Quatre de front sur grand écran, deux sur tablette, une sur téléphone. */
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		/* Deux par groupe, soit quatre de front sur grand écran ; une sur téléphone. */
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.25rem;
-	}
-	@media (max-width: 64rem) {
-		.outils {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
 	}
 	@media (max-width: 36rem) {
 		.outils {
