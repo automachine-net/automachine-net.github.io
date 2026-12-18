@@ -19,6 +19,8 @@ l'est, pour ne pas mélanger les visites d'essai et les vraies.
   quoi elle compterait pour zéro seconde.
 - La page Confidentialité décrit la mesure et offre une case pour s'y opposer, comme la
   CNIL l'exige. Seul ce refus est retenu par un cookie de Matomo (`mtm_consent_removed`).
+- Quelques actions sont comptées en plus des pages vues (voir plus bas, « Actions
+  suivies »).
 
 ## Ce qu'il reste à faire, une fois le site en ligne chez Infomaniak
 
@@ -80,3 +82,29 @@ Confidentialité décrit la mesure.
 
 Pour tout arrêter : décocher la case. Le traceur disparaît du site et la page
 Confidentialité revient à « aucune mesure ».
+
+## Actions suivies
+
+Choisies par le dirigeant le 2026-12-18. Matomo les range dans son rapport des
+**événements** (rubrique du comportement des visiteurs ; nom exact à vérifier sur la version
+installée). Chaque action a une catégorie, une action et un nom. Aucune donnée personnelle,
+aucun montant, rien de ce que le visiteur saisit.
+
+| Catégorie | Action | Nom | Quand |
+|---|---|---|---|
+| Contact | Téléphone | page du clic | clic sur un numéro de téléphone |
+| Contact | Courriel | page du clic | clic sur une adresse électronique |
+| Estimateur de prix | Simulation commencée | complet ou aperçu | première réponse modifiée |
+| Estimateur de prix | Résultat consulté | nature du projet (complet ou aperçu) | la fourchette arrive à l'écran après une réponse |
+| Réalisations | Détail ouvert | nom de la machine | « Voir le détail » |
+| Questions fréquentes | Question ouverte | intitulé de la question | question dépliée |
+| Quiz | Quiz commencé | complet ou extrait | première réponse |
+| Quiz | Thème terminé | nom du thème | toutes les questions d'un thème répondues |
+| Quiz | Quiz terminé | extrait | toutes les questions de l'extrait répondues |
+
+Les liens vers d'autres sites (rev.rsible.org, par exemple) sont comptés par Matomo
+lui-même, dans son rapport des liens sortants.
+
+Le code : `src/scripts/suivi.ts` (règle commune), appelé par le gabarit (contact), la page
+Réalisations, le bloc des questions fréquentes, l'estimateur et les deux quiz. Une action
+ajoutée s'ajoute aussi à ce tableau et à la page Confidentialité.
