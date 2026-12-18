@@ -90,9 +90,10 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   - `#F79F22` orange — accent unique et rare. Jamais en texte sur blanc (2,11:1).
   - `#56514F` gris — texte courant (7,82:1 sur blanc).
   - Blanc. Le violet `#3C005A` de l'ancienne charte est abandonné.
-  - **Vert (2026-12-18, dirigeant : « une touche de vert ponctuelle »)** : réservé aux
-    renvois vers rev.rsible.org, posé par une règle unique sur tout lien vers ce site
-    (`src/styles/base.css`) : `#2E7D4F` sur fond clair, `#A8D86E` sur fond sombre, flèche ↗.
+  - **Vert (2026-12-18, dirigeant : « une touche de vert ponctuelle »)** : réservé à
+    l'environnement. Renvois vers rev.rsible.org, posé par une règle unique sur tout lien
+    vers ce site (`src/styles/base.css`) : `#2E7D4F` sur fond clair, `#A8D86E` sur fond
+    sombre, flèche ↗. Bande « site léger » sur fond `#EDF5E6`.
   - WCAG AA obligatoire (4,5:1 texte courant, 3:1 grands titres), vérifié par calcul.
 - Typographies : League Spartan (titres), IBM Plex Sans (texte). woff2 auto-hébergés,
   sous-ensembles latin étendu.
@@ -205,9 +206,11 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   page Réalisations** (« ça n'a pas sa place »).
 - **Site léger (2026-12-18, dirigeant)** : « faire un site basse consommation et l'écrire
   sur le site », « plus visible ». Polices variables déclarées une fois (elles étaient
-  téléchargées trois fois) ; cache long et compression dans `public/.htaccess`. Jauge en
-  tête du pied de page sur toutes les pages (`src/components/PoidsDeLaPage.astro`) : poids
-  de la page mesuré en direct par le navigateur, face à la page d'accueil médiane sur
+  téléchargées trois fois) ; cache long et compression dans `public/.htaccess`. Bande vert
+  clair juste au-dessus du pied de page, sur toutes les pages
+  (`src/components/PoidsDeLaPage.astro` ; dans le pied de page, sur le bleu nuit, elle a été
+  jugée « bordélique » et fondue) : une phrase, une seule barre, source au survol seulement ;
+  poids de la page mesuré en direct par le navigateur, face à la page d'accueil médiane sur
   téléphone (2 362 Ko, HTTP Archive, Web Almanac 2025, à mettre à jour à chaque édition).
   Mesuré le 2026-12-18 : 80 à 400 Ko selon la page. Jamais « basse consommation », « vert »
   ou « éco » seuls : un poids mesuré et sa source.
