@@ -342,6 +342,7 @@ const uid = `prix${compteurs.__exemplaires_prix}`;
 	import { typo } from '../../scripts/typographie';
 	import { recalerLesBulles } from '../../scripts/bulle';
 	import { chaqueExemplaire, element } from '../../scripts/dom';
+	import { suivre } from '../../scripts/suivi';
 
 	// Un exemplaire par bloc « module » posé dans la page : chacun a son formulaire et son résultat.
 	chaqueExemplaire('[data-estimateur-module]', (racine) => {
@@ -547,6 +548,48 @@ const uid = `prix${compteurs.__exemplaires_prix}`;
 		form.addEventListener('input', recalculer);
 		form.addEventListener('change', recalculer);
 		recalculer();
+
+		// ---------------------------------------------------------- Suivi Matomo
+		// Deux actions comptées (src/scripts/suivi.ts) : la simulation commencée (première
+		// réponse modifiée par le visiteur) et le résultat consulté (la fourchette arrive à
+		// l'écran après cela), à la nature du projet. Jamais le montant.
+		const version = resultat.classList.contains('resultat--apercu') ? 'aperçu' : 'complet';
+		const libelleNature = (cle: string) =>
+			M.natures.find((n) => n.cle === cle)?.libelle ?? cle;
+		let commencee = false;
+		let consultee = false;
+		let resultatALEcran = false;
+		// Appelée à chaque réponse et chaque fois que le résultat entre ou sort de l'écran :
+		// dans l'aperçu, la fourchette est souvent déjà visible pendant qu'on répond.
+		const verifierConsultation = () => {
+			if (consultee || !commencee || vide || !resultatALEcran) return;
+			consultee = true;
+			suivre(
+				'Estimateur de prix',
+				'Résultat consulté',
+				`${libelleNature(lireEntrees().nature)} (${version})`,
+			);
+		};
+		const surReponse = (evenement: Event) => {
+			if (!evenement.isTrusted) return;
+			if (!commencee) {
+				commencee = true;
+				suivre('Estimateur de prix', 'Simulation commencée', version);
+			}
+			verifierConsultation();
+		};
+		form.addEventListener('input', surReponse);
+		form.addEventListener('change', surReponse);
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(
+				(entrees) => {
+					const derniere = entrees[entrees.length - 1];
+					if (derniere) resultatALEcran = derniere.isIntersecting;
+					verifierConsultation();
+				},
+				{ threshold: 0.1 },
+			).observe(resultat);
+		}
 	});
 </script>
 

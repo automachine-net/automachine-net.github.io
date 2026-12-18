@@ -156,6 +156,7 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 	import { modeles, monterScene } from '../../scripts/filaire';
 	import { chargerVisionneuse } from '../../scripts/visionneuse';
 	import { deplierEnDouceur } from '../../scripts/depliage';
+	import { suivre } from '../../scripts/suivi';
 
 	chargerVisionneuse();
 
@@ -176,9 +177,14 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 	window.addEventListener('hashchange', ouvrirDetailVise);
 
 	// Ouverture et fermeture du détail en douceur (règle commune : src/scripts/depliage.ts).
+	// Chaque ouverture est comptée par Matomo, au nom de la machine (src/scripts/suivi.ts).
 	document.querySelectorAll<HTMLDetailsElement>('details.detail').forEach((detail) => {
 		const contenu = detail.querySelector<HTMLElement>('.detail__contenu');
 		if (contenu) deplierEnDouceur(detail, contenu);
+		const machine = detail.closest('section')?.querySelector('h2')?.textContent?.trim() ?? '';
+		detail.addEventListener('toggle', () => {
+			if (detail.open) suivre('Réalisations', 'Détail ouvert', machine);
+		});
 	});
 </script>
 

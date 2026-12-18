@@ -37,10 +37,16 @@ const classeFond = classeFond_(bloc.fond);
 
 <script>
 	import { deplierEnDouceur } from '../../scripts/depliage';
+	import { suivre } from '../../scripts/suivi';
 
+	// Chaque question ouverte est comptée par Matomo, à son intitulé (src/scripts/suivi.ts).
 	document.querySelectorAll<HTMLDetailsElement>('.faq details').forEach((detail) => {
 		const reponse = detail.querySelector<HTMLElement>('.faq__reponse');
 		if (reponse) deplierEnDouceur(detail, reponse, { ouverture: 380, fermeture: 300 });
+		const question = detail.querySelector('summary')?.textContent?.trim() ?? '';
+		detail.addEventListener('toggle', () => {
+			if (detail.open) suivre('Questions fréquentes', 'Question ouverte', question);
+		});
 	});
 </script>
 

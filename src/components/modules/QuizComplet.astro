@@ -101,6 +101,7 @@ for (const question of quiz.questions) {
 
 <script>
 	import { chaqueExemplaire, element } from '../../scripts/dom';
+	import { suivre, suivreUneFois } from '../../scripts/suivi';
 
 	chaqueExemplaire('[data-quiz]', (quiz) => {
 		const annonce = element(quiz, '[data-annonce]');
@@ -110,6 +111,9 @@ for (const question of quiz.questions) {
 
 		quiz.querySelectorAll<HTMLElement>('[data-theme]').forEach((theme) => {
 			const affichageScore = element(theme, '[data-score]');
+			// Pour Matomo (src/scripts/suivi.ts) : quiz commencé, thème terminé. Jamais le score.
+			const nomDuTheme = theme.querySelector('h2')?.textContent?.trim() ?? '';
+			const nombreDeQuestions = theme.querySelectorAll('.question').length;
 			let justes = 0;
 			let repondues = 0;
 
@@ -144,6 +148,8 @@ for (const question of quiz.questions) {
 						if (juste) justes++;
 						affichageScore.textContent = `${justes} sur ${repondues}`;
 						affichageScore.hidden = false;
+						suivreUneFois('Quiz', 'Quiz commencé', 'complet');
+						if (repondues === nombreDeQuestions) suivre('Quiz', 'Thème terminé', nomDuTheme);
 					})
 				);
 			});

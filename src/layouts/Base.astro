@@ -83,5 +83,11 @@ const titreComplet =
 		</main>
 		<PoidsDeLaPage />
 		<PiedDePage />
+		<script>
+			// Clics sur téléphone et courriel comptés par Matomo, s'il est en service
+			// (src/scripts/suivi.ts).
+			import { suivreLesContacts } from '../scripts/suivi';
+			suivreLesContacts();
+		</script>
 	</body>
 </html>

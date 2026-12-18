@@ -90,6 +90,9 @@ const lettres = ['a', 'b', 'c', 'd'] as const;
 </details>
 
 <script>
+	import { suivreUneFois } from '../../scripts/suivi';
+
+	// Pour Matomo (src/scripts/suivi.ts) : extrait commencé, extrait terminé. Jamais le score.
 	document.querySelectorAll<HTMLElement>('[data-quiz] .question').forEach((q) => {
 		const bonne = q.dataset.bonne;
 		const options = q.querySelectorAll<HTMLButtonElement>('.option');
@@ -113,6 +116,11 @@ const lettres = ['a', 'b', 'c', 'd'] as const;
 					: `Non, la bonne réponse est ${(bonne ?? '').toUpperCase()}.`;
 				verdict.textContent = texte + ' ';
 				explication.hidden = false;
+				const quiz = q.closest('[data-quiz]');
+				suivreUneFois('Quiz', 'Quiz commencé', 'extrait');
+				if (quiz && !quiz.querySelector('.question:not(.repondue)')) {
+					suivreUneFois('Quiz', 'Quiz terminé', 'extrait');
+				}
 				if (annonce) {
 					annonce.textContent = '';
 					requestAnimationFrame(() => (annonce.textContent = texte));
