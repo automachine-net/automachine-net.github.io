@@ -4,10 +4,30 @@
 # 2. Redirections permanentes depuis les adresses de l'ancien site : aucune adresse connue
 #    des moteurs ne doit tomber en erreur après la bascule. La table ci-dessous est celle
 #    proposée dans docs/BASCULE.md ; elle doit être validée par le dirigeant avant la bascule.
+# 3. Sobriété (2026-12-18) : compression des textes, et fichiers qui ne changent jamais
+#    gardés un an par le navigateur, pour qu'un visiteur qui revient ne télécharge plus que
+#    la page elle-même. Chaque règle est entourée d'un <IfModule> : sans le module, elle
+#    est ignorée, le site fonctionne, il pèse seulement plus lourd.
 
 ErrorDocument 404 /404.html
 
 RewriteEngine On
+
+# Fichiers produits par la construction (dossier _astro : images, styles, scripts) : leur
+# nom contient une empreinte de leur contenu, un fichier modifié change de nom. Polices :
+# renommées si on les change (voir src/styles/polices.css). Gardés un an, sans revalidation.
+RewriteRule ^_astro/ - [E=FICHIER_IMMUABLE:1]
+RewriteRule ^fonts/ - [E=FICHIER_IMMUABLE:1]
+<IfModule mod_headers.c>
+	Header set Cache-Control "public, max-age=31536000, immutable" env=FICHIER_IMMUABLE
+</IfModule>
+
+# Textes compressés à l'envoi (pages, styles, scripts, données, dessins SVG).
+<IfModule mod_deflate.c>
+	<IfModule mod_filter.c>
+		AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml application/manifest+json
+	</IfModule>
+</IfModule>
 
 # Accueil et ses variantes.
 RewriteRule ^accueil-automachine-concepteur-et-fabricant-de-machine-speciale/?$ / [R=301,L]
