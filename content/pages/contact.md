@@ -31,7 +31,7 @@ blocs:
       - question: Quel est le délai pour une machine spéciale ?
         reponse: 'Il dépend du projet. Nous l’annonçons avec l’offre, étape par étape : étude, fabrication, mise en service.'
       - question: Qui se charge du marquage CE ?
-        reponse: Nous. Pour une machine neuve, c’est une obligation légale du fabricant. L’analyse des risques est menée dès la conception, et la machine est livrée avec sa déclaration de conformité, son marquage CE et sa notice d’instructions.
+        reponse: Nous. Pour une machine neuve, c’est une obligation légale du fabricant. Sur une machine existante, nous nous en chargeons aussi dès que nous sommes les derniers à intervenir dessus. L’analyse des risques est menée dès la conception, et la machine est livrée avec sa déclaration de conformité, son marquage CE et sa notice d’instructions.
       - question: Intervenez-vous sur une machine existante ?
         reponse: Oui. Rétrofit, remise en conformité, modification d’un équipement en service. Nous commençons par étudier la machine telle qu’elle est, sur place, avant de nous engager.
 ---
