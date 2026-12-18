@@ -35,6 +35,11 @@ import BoucleHelice from '../../components/modules/BoucleHelice.astro';
 	<section class="bloc bloc--blanc">
 		<div class="bloc__interieur">
 			<BoucleHelice />
+			<p class="plus-loin">
+				Pour aller plus loin&nbsp;: <a href="https://rev.rsible.org/"
+					>le principe de réversibilité matière, ses indicateurs et des objets à tester</a
+				>
+			</p>
 		</div>
 	</section>
 </Base>
@@ -50,5 +55,9 @@ import BoucleHelice from '../../components/modules/BoucleHelice.astro';
 	}
 	.note code {
 		font-size: 0.85em;
+	}
+	/* Renvoi vers rev.rsible.org sous le module (dirigeant, 2026-12-18). */
+	.plus-loin {
+		margin: clamp(1.5rem, 3vw, 2rem) 0 0;
 	}
 </style>

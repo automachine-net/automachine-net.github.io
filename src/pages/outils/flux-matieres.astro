@@ -22,6 +22,18 @@ import FluxMatieres from '../../components/modules/FluxMatieres.astro';
 	<section class="bloc bloc--clair">
 		<div class="bloc__interieur">
 			<FluxMatieres />
+			<p class="plus-loin">
+				Pour aller plus loin&nbsp;: <a href="https://rev.rsible.org/"
+					>le principe de réversibilité matière, ses indicateurs et des objets à tester</a
+				>
+			</p>
 		</div>
 	</section>
 </Base>
+
+<style>
+	/* Renvoi vers rev.rsible.org sous le module (dirigeant, 2026-12-18). */
+	.plus-loin {
+		margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+	}
+</style>

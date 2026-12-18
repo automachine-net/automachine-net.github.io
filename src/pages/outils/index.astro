@@ -71,6 +71,12 @@ const outils = [
 					))
 				}
 			</ul>
+			{/* Renvoi vers rev.rsible.org, sous les vignettes : « Où va la matière ? » et
+			    « Boucle ou hélice ? » viennent du même travail (dirigeant, 2026-12-18). */}
+			<p class="outils__renvoi">
+				{typo('Recyclé ne veut pas dire réversé : la matière doit redevenir ce qu’elle était, au même usage et à la même qualité.')}{' '}
+				<a href="https://rev.rsible.org/">{typo('Le principe, ses indicateurs et des objets à tester')}</a>
+			</p>
 		</div>
 	</section>
 </Base>
@@ -78,6 +84,10 @@ const outils = [
 <style>
 	.page-outils {
 		padding-top: clamp(2rem, 4vw, 3rem);
+	}
+	.outils__renvoi {
+		margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+		max-width: 52rem;
 	}
 	.page-outils__titre {
 		margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);

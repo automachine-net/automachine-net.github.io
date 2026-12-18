@@ -12,6 +12,9 @@
 // écart), pour que tout s'aligne.
 //
 // L'adresse électronique n'est affichée que si elle est renseignée dans les réglages.
+//
+// Sous les coordonnées, un renvoi vers rev.rsible.org, pour le visiteur que l'environnement
+// intéresse (dirigeant, 2026-12-18). Vert : voir les renvois dans src/styles/base.css.
 import site from '../../content/reglages/site.json';
 import { typo } from '../scripts/typographie';
 const numero = site.telephone.replace(/\s/g, '');
@@ -53,6 +56,11 @@ const horaires = site.horaires
 				</div>
 			)
 		}
+		<p class="coordonnees__renvoi">
+			La réversibilité de la matière vous intéresse&nbsp;? <a href="https://rev.rsible.org/"
+				>Le principe est expliqué sur rev.rsible.org</a
+			>
+		</p>
 	</div>
 </section>
 
@@ -90,6 +98,12 @@ const horaires = site.horaires
 	   dans sa colonne ; coupée en dernier recours plutôt que de déborder. */
 	.coordonnees__courriel {
 		overflow-wrap: anywhere;
+	}
+	.coordonnees__renvoi {
+		grid-column: 1 / -1;
+		margin: 0.5rem 0 0;
+		font-size: 0.95rem;
+		color: var(--gris);
 	}
 	/* Les horaires tiennent sur une ligne. */
 	.coordonnees__precision {

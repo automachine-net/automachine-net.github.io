@@ -54,7 +54,9 @@ blocs:
     texte: |
       En 2023, Automachine a obtenu de l’AFNOR les certifications **ISO 9001** et
       **ISO 14001** pour la conception et la fabrication de machines spéciales. Les méthodes
-      mises en place à cette occasion structurent notre travail.
+      mises en place à cette occasion structurent notre travail. Côté environnement, une
+      distinction nous tient à cœur : [recyclable ne veut pas dire
+      réversible](https://rev.rsible.org/).
 
   - type: cartes
     fond: blanc

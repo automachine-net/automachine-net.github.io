@@ -22,6 +22,12 @@
 	--bleu-nuit: #1f3044; /* bleu très sombre, fonds pleins */
 	--bleu-clair: #7aabd6; /* aplats, décor, graphiques */
 	--orange: #f79f22; /* accent unique et rare */
+	/* Vert : réservé aux renvois vers rev.rsible.org (dirigeant, 2026-12-18 : « une touche de
+	   vert ponctuelle »). Foncé sur fond clair (5,05:1 sur blanc, 4,55:1 sur gris clair),
+	   clair sur fond sombre (8,13:1 sur bleu nuit). */
+	--vert: #2e7d4f;
+	--vert-fonce: #1f5c39;
+	--vert-clair: #a8d86e;
 
 	--titres: 'League Spartan', 'Segoe UI', Arial, sans-serif;
 	--texte: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
@@ -281,6 +287,32 @@ button {
 }
 .bloc--sombre a {
 	color: var(--bleu-clair);
+}
+
+/* Renvois vers rev.rsible.org, le site du principe de réversibilité matière : la seule touche
+   de vert du site, glissée dans le fil des textes (dirigeant, 2026-12-18 : « que ça ait l'air
+   pas voyant mais que ça le soit »). Aucune classe à poser : tout lien vers ce site, écrit
+   dans le CMS comme un lien ordinaire, prend le vert et la flèche de sortie. */
+a[href^='https://rev.rsible.org'] {
+	color: var(--vert);
+	font-weight: 500;
+	text-decoration-color: var(--vert);
+}
+/* Flèche de sortie, tue pour les lecteurs d'écran (« / '' ») ; la première déclaration sert
+   aux navigateurs qui ne connaissent pas cette forme. */
+a[href^='https://rev.rsible.org']::after {
+	content: '\00a0\2197';
+	content: '\00a0\2197' / '';
+}
+a[href^='https://rev.rsible.org']:hover {
+	color: var(--vert-fonce);
+}
+.bloc--sombre a[href^='https://rev.rsible.org'] {
+	color: var(--vert-clair);
+	text-decoration-color: var(--vert-clair);
+}
+.bloc--sombre a[href^='https://rev.rsible.org']:hover {
+	color: var(--blanc);
 }
 .bloc--sombre .a-rediger {
 	color: var(--bleu-clair);

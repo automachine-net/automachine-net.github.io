@@ -40,7 +40,7 @@ blocs:
     texte: |-
       Mécanique, automatisme, robotique, électrotechnique : depuis 2011, ces compétences sont réunies dans une seule équipe. Ceux qui conçoivent votre machine sont ceux qui la construisent.
 
-      Certifications **ISO 9001** et **ISO 14001** obtenues en 2023.
+      Certifications **ISO 9001** et **ISO 14001** obtenues en 2023. Notre gérant est l’auteur du [principe de réversibilité matière](https://rev.rsible.org/) (Techniques de l’Ingénieur, 2026).
     fond: sombre
     image: /images/contenu/DSCF6411.JPG
     image_alt: L’équipe d’Automachine dans l’atelier, autour d’un robot industriel monté sur palette.
