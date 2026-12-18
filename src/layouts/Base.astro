@@ -3,6 +3,7 @@
 import '../styles/base.css';
 import Entete from '../components/Entete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
+import PoidsDeLaPage from '../components/PoidsDeLaPage.astro';
 import MesureAudience from '../components/MesureAudience.astro';
 import site from '../../content/reglages/site.json';
 import { typo } from '../scripts/typographie';
@@ -80,6 +81,7 @@ const titreComplet =
 		<main id="contenu">
 			<slot />
 		</main>
+		<PoidsDeLaPage />
 		<PiedDePage />
 	</body>
 </html>

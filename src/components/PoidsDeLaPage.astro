@@ -1,13 +1,17 @@
 ---
-// Jauge « site léger », en tête du pied de page, sur toutes les pages (dirigeant, 2026-12-18 :
-// « faire un site basse consommation et l'écrire sur le site », puis « plus visible »).
+// Bande « site léger », juste au-dessus du pied de page, sur toutes les pages (dirigeant,
+// 2026-12-18 : « faire un site basse consommation et l'écrire sur le site », « plus
+// visible »). Première version dans le pied de page, deux barres sur le bleu nuit : jugée
+// « bordélique » et fondue dans le pied de page. D'où une bande à part, vert clair, une
+// phrase et une seule barre : la piste entière est la page web ordinaire, la part pleine est
+// la page affichée. Le vert, réservé à l'environnement, la détache du reste du site.
 //
 // Le poids de la page est mesuré en direct par le navigateur du visiteur : octets reçus pour
 // la page et pour tout ce qu'elle a chargé (styles, scripts, polices, images), tels qu'ils
 // passent sur le réseau, compressés. La mesure suit les images qui arrivent au fil du
 // défilement. Rien n'est envoyé nulle part.
 //
-// Sans JavaScript, ou si le navigateur ne donne pas les tailles, la jauge affiche ce qui a
+// Sans JavaScript, ou si le navigateur ne donne pas les tailles, la bande affiche ce qui a
 // été mesuré sur toutes les pages du site le 2026-12-18 : de 80 à 400 Ko à l'affichage.
 //
 // Référence : page d'accueil médiane sur téléphone, 2 362 Ko (HTTP Archive, Web Almanac
@@ -15,44 +19,39 @@
 // du Web Almanac.
 //
 // Pas de qualificatif environnemental (directive (UE) 2024/825) : un poids mesuré et sa
-// référence sourcée, rien d'autre.
+// référence sourcée, rien d'autre. Ni feuille ni planète : le vert suffit.
+//
+// La source ne s'affiche qu'au survol de la barre ou des chiffres (dirigeant, même jour), ou
+// quand la zone reçoit le focus : clavier, ou toucher sur téléphone. Elle reste lue par les
+// lecteurs d'écran (aria-describedby).
 const REFERENCE_KO = 2362;
 const PLAFOND_KO = 400;
 const largeur = (ko: number) => `${Math.min(100, (ko / REFERENCE_KO) * 100).toFixed(1)}%`;
 ---
 
-<section class="poids" aria-labelledby="poids-titre" data-reference={REFERENCE_KO}>
-	<div class="poids__texte">
+<aside class="poids" aria-labelledby="poids-titre" data-reference={REFERENCE_KO}>
+	<div class="poids__interieur">
 		<h2 id="poids-titre" class="poids__titre">Site léger</h2>
 		<p class="poids__phrase" data-poids-phrase>
-			Une page de ce site pèse en général moins de 400&nbsp;Ko, six fois moins qu’une page
-			web ordinaire.
+			Une page de ce site pèse en général <strong>moins de 400&nbsp;Ko</strong>, six fois moins
+			qu’une page web ordinaire.
 		</p>
-	</div>
-	<div class="poids__jauge">
-		<p class="poids__ligne">
-			<span class="poids__libelle">Cette page</span>
-			<span class="poids__piste" aria-hidden="true">
-				<span
-					class="poids__barre poids__barre--site"
-					style={`width: ${largeur(PLAFOND_KO)}`}
-					data-poids-barre></span>
+		<div class="poids__mesure" tabindex="0" aria-describedby="poids-source">
+			<div class="poids__piste" aria-hidden="true">
+				<span class="poids__barre" style={`width: ${largeur(PLAFOND_KO)}`} data-poids-barre
+				></span>
+			</div>
+			<p class="poids__reperes">
+				<span>Cette page&nbsp;: <strong data-poids-valeur>&lt;&nbsp;400&nbsp;Ko</strong></span>
+				<span>Page web ordinaire&nbsp;: 2,3&nbsp;Mo</span>
+			</p>
+			<span class="poids__source" id="poids-source" role="tooltip">
+				Page web ordinaire&nbsp;: médiane des pages d’accueil sur téléphone, HTTP Archive,
+				Web Almanac 2025.
 			</span>
-			<span class="poids__valeur" data-poids-valeur>&lt;&nbsp;400&nbsp;Ko</span>
-		</p>
-		<p class="poids__ligne">
-			<span class="poids__libelle">Page web ordinaire</span>
-			<span class="poids__piste" aria-hidden="true">
-				<span class="poids__barre" style="width: 100%"></span>
-			</span>
-			<span class="poids__valeur">2,3&nbsp;Mo</span>
-		</p>
-		<p class="poids__source">
-			Page web ordinaire&nbsp;: médiane des pages d’accueil sur téléphone, HTTP Archive,
-			2025.
-		</p>
+		</div>
 	</div>
-</section>
+</aside>
 
 <script>
 	// Mesure en direct (API Resource Timing). encodedBodySize : taille reçue, avant
@@ -87,10 +86,13 @@ const largeur = (ko: number) => `${Math.min(100, (ko / REFERENCE_KO) * 100).toFi
 		const ko = mesurer();
 		if (ko === null || !phrase || !barre || !valeur || !reference) return;
 		const fois = Math.round(reference / ko);
-		phrase.textContent =
-			fois >= 2
-				? `Cette page pèse ${formater(ko)}, ${fois} fois moins qu’une page web ordinaire.`
-				: `Cette page pèse ${formater(ko)}.`;
+		const poids = document.createElement('strong');
+		poids.textContent = formater(ko);
+		phrase.replaceChildren(
+			'Cette page pèse ',
+			poids,
+			fois >= 2 ? `, ${fois}\u00a0fois moins qu’une page web ordinaire.` : '.',
+		);
 		valeur.textContent = formater(ko);
 		barre.style.width = `${Math.min(100, (ko / reference) * 100).toFixed(1)}%`;
 	};
@@ -111,95 +113,104 @@ const largeur = (ko: number) => `${Math.min(100, (ko / REFERENCE_KO) * 100).toFi
 </script>
 
 <style>
-	/* Bande en tête du pied de page : texte à gauche, jauge à droite ; l'un sous l'autre sur
-	   téléphone. Barre de la page en orange, l'accent du site ; la référence en blanc
-	   estompé. */
+	/* Contrastes calculés sur le fond #edf5e6 : vert foncé 7,1:1, vert 4,52:1, gris 7,0:1,
+	   bleu nuit 12:1 ; barre pleine sur sa piste 3,9:1. */
 	.poids {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-		gap: 1.5rem clamp(2rem, 5vw, 4rem);
-		align-items: center;
-		padding-bottom: clamp(2rem, 4vw, 2.75rem);
-		margin-bottom: clamp(2rem, 4vw, 2.75rem);
-		border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+		background: #edf5e6;
+		padding: clamp(1.75rem, 4vw, 2.5rem) var(--marge);
+	}
+	.poids__interieur {
+		max-width: var(--largeur);
+		margin: 0 auto;
 	}
 	.poids__titre {
-		font-size: 0.78rem;
+		margin: 0 0 0.5rem;
+		font-size: 0.8rem;
+		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.09em;
-		color: var(--bleu-clair);
-		margin: 0 0 0.6rem;
-		font-weight: 600;
+		color: var(--vert-fonce);
 	}
 	.poids__phrase {
-		margin: 0;
+		margin: 0 0 1.1rem;
+		max-width: 40em;
 		font-family: var(--titres);
 		font-weight: 600;
-		font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+		font-size: clamp(1.25rem, 2.2vw, 1.65rem);
 		line-height: 1.25;
-		color: var(--blanc);
-		max-width: 26em;
+		color: var(--bleu-nuit);
 	}
-	.poids__jauge {
-		display: grid;
-		gap: 0.7rem;
-	}
-	.poids__ligne {
-		display: grid;
-		grid-template-columns: 9.5rem minmax(0, 1fr) 4.5rem;
-		align-items: center;
-		gap: 1rem;
-		margin: 0;
-		font-size: 0.95rem;
-	}
-	.poids__libelle {
-		color: rgba(255, 255, 255, 0.72);
-		white-space: nowrap;
+	.poids__phrase strong,
+	.poids__reperes strong {
+		color: var(--vert-fonce);
+		font-weight: 700;
 	}
 	.poids__piste {
-		display: block;
-		height: 0.7rem;
+		height: 0.9rem;
 		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.08);
+		background: #d8e8cb;
 		overflow: hidden;
 	}
 	.poids__barre {
 		display: block;
 		height: 100%;
+		min-width: 0.9rem;
 		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.32);
-	}
-	.poids__barre--site {
-		background: var(--orange);
-		min-width: 0.7rem;
+		background: var(--vert);
 		transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 	}
-	.poids__valeur {
-		font-family: var(--titres);
-		font-weight: 600;
-		color: var(--blanc);
-		text-align: right;
-		white-space: nowrap;
+	.poids__reperes {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.25rem 1.5rem;
+		margin: 0.55rem 0 0;
+		font-size: 0.95rem;
+		color: var(--gris);
+	}
+	/* Zone de la barre et des chiffres : au survol ou au focus, la source apparaît dans une
+	   bulle au-dessus de la barre, calée à droite (côté « page web ordinaire »). Au-dessus et
+	   non en dessous : une bulle bleu nuit se perdrait sur le pied de page. */
+	.poids__mesure {
+		position: relative;
+		cursor: help;
+		border-radius: var(--rayon);
+	}
+	.poids__mesure:focus-visible {
+		outline: 2px solid var(--vert);
+		outline-offset: 6px;
 	}
 	.poids__source {
-		margin: 0.2rem 0 0;
+		position: absolute;
+		right: 0;
+		bottom: calc(100% + 0.6rem);
+		z-index: 2;
+		max-width: min(26rem, 100%);
+		padding: 0.5rem 0.75rem;
+		border-radius: var(--rayon);
+		background: var(--bleu-nuit);
+		color: var(--blanc);
 		font-size: 0.8rem;
-		color: var(--bleu-clair);
+		line-height: 1.4;
+		box-shadow: 0 6px 18px rgba(31, 48, 68, 0.18);
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(4px);
+		transition:
+			opacity 0.15s,
+			transform 0.15s,
+			visibility 0.15s;
+		pointer-events: none;
 	}
-	@media (max-width: 52rem) {
-		.poids {
-			grid-template-columns: minmax(0, 1fr);
-		}
-	}
-	@media (max-width: 30rem) {
-		.poids__ligne {
-			grid-template-columns: 8.75rem minmax(0, 1fr) 4rem;
-			gap: 0.6rem;
-			font-size: 0.88rem;
-		}
+	.poids__mesure:hover .poids__source,
+	.poids__mesure:focus .poids__source {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.poids__barre--site {
+		.poids__barre,
+		.poids__source {
 			transition: none;
 		}
 	}
