@@ -11,5 +11,8 @@
   "email": "moreau@automachine.net",
   "linkedin_libelle": "Stanislas Moreau",
   "linkedin": "https://www.linkedin.com/in/stanislas-moreau-4a43a7171/",
-  "statistiques_actives": false
+  "statistiques_actives": false,
+  "matomo_adresse": "",
+  "matomo_site": "",
+  "matomo_conservation": ""
 }

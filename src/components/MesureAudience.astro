@@ -1,0 +1,32 @@
+---
+// Traceur Matomo, chargé depuis notre propre installation (jamais un service tiers), et
+// seulement quand la mesure est en service (voir src/scripts/audience.ts).
+//
+// Réglage retenu pour l'exemption de consentement de la CNIL : aucun cookie de mesure
+// (disableCookies). Seul le refus d'un visiteur, s'il en exprime un sur la page
+// Confidentialité, est retenu par un cookie de Matomo (mtm_consent_removed) : le traceur
+// l'autorise même cookies coupés (vérifié dans son code source le 2026-12-18).
+// Le minuteur de présence (enableHeartBeatTimer) mesure le temps réellement passé sur la
+// dernière page d'une visite, sans quoi elle compterait pour zéro seconde.
+import { mesureAudience } from '../scripts/audience';
+
+const mesure = mesureAudience(Astro.site);
+---
+
+{
+	mesure && (
+		<script is:inline define:vars={{ adresse: mesure.adresse, idSite: mesure.idSite }}>
+			var _paq = (window._paq = window._paq || []);
+			_paq.push(['disableCookies']);
+			_paq.push(['setTrackerUrl', adresse + 'matomo.php']);
+			_paq.push(['setSiteId', idSite]);
+			_paq.push(['trackPageView']);
+			_paq.push(['enableLinkTracking']);
+			_paq.push(['enableHeartBeatTimer']);
+			var traceur = document.createElement('script');
+			traceur.async = true;
+			traceur.src = adresse + 'matomo.js';
+			document.head.appendChild(traceur);
+		</script>
+	)
+}

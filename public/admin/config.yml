@@ -841,8 +841,27 @@ collections:
             widget: boolean
             default: false
             hint: >-
-              À cocher seulement quand Matomo est installé. Tant que c'est décoché, la page
-              Confidentialité dit qu'aucune mesure d'audience n'existe, ce qui est la vérité.
+              À cocher seulement quand Matomo est installé et réglé (docs/STATISTIQUES.md), et
+              que les trois champs ci-dessous sont remplis. Tant que ce n'est pas le cas, rien
+              n'est mesuré et la page Confidentialité dit qu'aucune mesure d'audience n'existe.
+              L'adresse provisoire du site n'est jamais mesurée.
+          - name: matomo_adresse
+            label: Adresse de Matomo
+            widget: string
+            required: false
+            hint: Adresse de votre installation Matomo, par exemple https://stats.automachine.net/
+          - name: matomo_site
+            label: Numéro du site dans Matomo
+            widget: string
+            required: false
+            hint: Le numéro que Matomo donne au site (souvent 1). Chiffres seulement.
+          - name: matomo_conservation
+            label: Durée de conservation des visites
+            widget: string
+            required: false
+            hint: >-
+              Telle que réglée dans Matomo, par exemple « 13 mois ». Affichée dans la page
+              Confidentialité, qui doit dire combien de temps les données sont gardées.
 
       - name: navigation
         label: Menus

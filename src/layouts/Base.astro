@@ -3,6 +3,7 @@
 import '../styles/base.css';
 import Entete from '../components/Entete.astro';
 import PiedDePage from '../components/PiedDePage.astro';
+import MesureAudience from '../components/MesureAudience.astro';
 import site from '../../content/reglages/site.json';
 import { typo } from '../scripts/typographie';
 
@@ -71,6 +72,7 @@ const titreComplet =
 			type="font/woff2"
 			crossorigin
 		/>
+		<MesureAudience />
 	</head>
 	<body>
 		<a class="evitement" href="#contenu">Aller au contenu</a>

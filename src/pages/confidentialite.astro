@@ -8,10 +8,12 @@ import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
 import legal from '../../content/reglages/legal.json';
 import site from '../../content/reglages/site.json';
+import { mesureAudience } from '../scripts/audience';
 
-// La mesure d'audience n'existe que lorsque le réglage le dit : tant que Matomo n'est pas
-// installé, la page dit qu'il n'y a aucune mesure, ce qui est la vérité.
-const statistiques = (site as { statistiques_actives?: boolean }).statistiques_actives === true;
+// La mesure d'audience n'existe que lorsque les réglages le disent, et selon la même règle que
+// le chargement du traceur (src/scripts/audience.ts) : tant que Matomo n'est pas en service,
+// la page dit qu'il n'y a aucune mesure, ce qui est la vérité.
+const mesure = mesureAudience(Astro.site);
 ---
 
 <Base
@@ -60,19 +62,34 @@ const statistiques = (site as { statistiques_actives?: boolean }).statistiques_a
 
 			<h2>Mesure d’audience</h2>
 			{
-				statistiques ? (
+				mesure ? (
 					<Fragment>
 						<p>
 							L’audience est mesurée avec <strong>Matomo</strong>, installé sur notre propre
-							hébergement. Les données ne quittent pas nos serveurs et ne sont transmises à
-							personne.
+							hébergement&nbsp;: nombre de visites, pages consultées, durée des visites. Les données ne
+							quittent pas nos serveurs et ne sont transmises à personne.
+							{mesure.conservation && (
+								<Fragment> Les données de visite détaillées sont effacées au bout de {mesure.conservation}.</Fragment>
+							)}
 						</p>
 						<p>
 							La configuration retenue suit les recommandations de la CNIL permettant d’être exempté
-							de consentement&nbsp;: aucun cookie de suivi, adresse IP tronquée, pas de recoupement entre
+							de consentement&nbsp;: aucun cookie de mesure, adresse IP tronquée, pas de recoupement entre
 							sites, pas de suivi entre les visites. C’est la raison pour laquelle ce site n’affiche
-							pas de bandeau&nbsp;: il n’y a rien à accepter ou à refuser.
+							pas de bandeau&nbsp;: il n’y a rien à accepter.
 						</p>
+						<p>
+							Vous pouvez toutefois vous opposer à cette mesure en décochant la case ci-dessous. Si
+							elle n’apparaît pas, votre navigateur bloque déjà la mesure&nbsp;: vos visites ne sont pas
+							comptées.
+						</p>
+						<div class="opposition" data-opposition hidden>
+							<label class="opposition__choix">
+								<input type="checkbox" checked data-opposition-case />
+								Mesurer mes visites
+							</label>
+							<p class="opposition__etat" data-opposition-etat aria-live="polite"></p>
+						</div>
 					</Fragment>
 				) : (
 					<p>
@@ -85,11 +102,22 @@ const statistiques = (site as { statistiques_actives?: boolean }).statistiques_a
 			}
 
 			<h2>Cookies</h2>
-			<p>
-				Ce site ne dépose aucun cookie et n’enregistre rien dans votre navigateur. Aucune police,
-				aucun script et aucune image ne sont chargés depuis un serveur extérieur&nbsp;: tout est servi
-				depuis notre propre domaine.
-			</p>
+			{
+				mesure ? (
+					<p>
+						Ce site ne dépose aucun cookie, à une exception près&nbsp;: si vous vous opposez à la
+						mesure d’audience, un cookie de Matomo (mtm_consent_removed) retient ce refus. Aucune
+						police, aucun script et aucune image ne sont chargés depuis un serveur extérieur&nbsp;: tout
+						est servi depuis notre propre domaine.
+					</p>
+				) : (
+					<p>
+						Ce site ne dépose aucun cookie et n’enregistre rien dans votre navigateur. Aucune
+						police, aucun script et aucune image ne sont chargés depuis un serveur extérieur&nbsp;:
+						tout est servi depuis notre propre domaine.
+					</p>
+				)
+			}
 
 			<h2>Vos droits</h2>
 			<p>
@@ -117,7 +145,62 @@ const statistiques = (site as { statistiques_actives?: boolean }).statistiques_a
 	</div>
 </Base>
 
+<script>
+	// Opposition à la mesure d'audience, par l'interface de Matomo (optUserOut, retenu par le
+	// cookie mtm_consent_removed). La case n'apparaît qu'une fois le traceur chargé : bloqué
+	// par le navigateur, il ne mesure rien et il n'y a rien à refuser.
+	type Traceur = { isUserOptedOut: () => boolean };
+	const fenetre = window as unknown as { _paq?: unknown[] };
+	const bloc = document.querySelector<HTMLElement>('[data-opposition]');
+	const caseMesure = bloc?.querySelector<HTMLInputElement>('[data-opposition-case]');
+	const etat = bloc?.querySelector<HTMLElement>('[data-opposition-etat]');
+	const file = fenetre._paq;
+	if (bloc && caseMesure && etat && file) {
+		const afficher = (mesure: boolean) => {
+			etat.textContent = mesure
+				? 'Vos visites sont comptées, sans cookie.'
+				: 'Vos visites ne sont pas comptées. Un cookie retient ce choix.';
+		};
+		file.push([
+			function (this: Traceur) {
+				const mesure = !this.isUserOptedOut();
+				caseMesure.checked = mesure;
+				afficher(mesure);
+				bloc.hidden = false;
+			},
+		]);
+		caseMesure.addEventListener('change', () => {
+			file.push([caseMesure.checked ? 'forgetUserOptOut' : 'optUserOut']);
+			afficher(caseMesure.checked);
+		});
+	}
+</script>
+
 <style>
+	.opposition {
+		margin: 1rem 0 0;
+		padding: 1rem 1.25rem;
+		background: var(--gris-clair);
+		border-radius: var(--rayon);
+		max-width: var(--mesure);
+	}
+	.opposition__choix {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-weight: 600;
+		color: var(--bleu-nuit);
+		cursor: pointer;
+	}
+	.opposition__choix input {
+		width: 1.15rem;
+		height: 1.15rem;
+		accent-color: var(--bleu);
+	}
+	.opposition__etat {
+		margin: 0.4rem 0 0;
+		font-size: 0.9rem;
+	}
 	/* Texte en colonne lisible, calée sur le bord gauche du contenu, sous le bandeau de titre. */
 	.legal .bloc__interieur > :first-child {
 		margin-top: 0;
