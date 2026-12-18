@@ -30,7 +30,7 @@ blocs:
       - question: Travaillez-vous partout en France ?
         reponse: Oui. Nous sommes installés à Rochecorbon, près de Tours (Indre-et-Loire), et nous livrons et mettons en service sur l’ensemble du territoire.
       - question: Quels types de machines réalisez-vous ?
-        reponse: 'Des machines spéciales, conçues et fabriquées à l’unité : bancs de test, cellules robotisées, bobineuses, bornes en libre-service, équipements pour zone ATEX.'
+        reponse: 'Toutes celles que votre besoin demande, sans limite de type ni de secteur. Chaque machine est conçue et fabriquée à l’unité. Parmi nos réalisations : bancs de test, cellules robotisées, bobineuses, bornes en libre-service, équipements pour zone ATEX.'
       - question: Quel est le délai pour une machine spéciale ?
         reponse: 'Il dépend du projet. Nous l’annonçons avec l’offre, étape par étape : étude, fabrication, mise en service.'
       - question: Qui se charge du marquage CE ?
