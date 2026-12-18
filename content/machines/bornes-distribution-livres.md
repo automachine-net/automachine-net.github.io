@@ -10,7 +10,7 @@ description: |
   Installées dans des lieux publics, elles s’adressent à tous : mécanique, automatisme et
   interface ont été pensés pour le libre-service.
 caracteristiques: []
-image: /images/machines/bornes-livres-borne.jpg
-image_alt: Borne de distribution de livres installée dans un lieu public, écran tactile et contour lumineux.
+image: /images/machines/bornes-livres.jpg
+image_alt: Borne de distribution de livres installée dans un lieu public, écran tactile et bandeau lumineux.
 blocs: []
 ---
