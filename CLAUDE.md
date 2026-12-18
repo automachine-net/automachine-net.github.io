@@ -65,6 +65,11 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   case sur la page Confidentialité, retenue par le cookie `mtm_consent_removed`, que le
   traceur pose même cookies coupés (vérifié dans son code source). Installation et réglages
   côté Matomo, à faire par le dirigeant après la mise en ligne : `docs/STATISTIQUES.md`.
+  **Suivi des actions (2026-12-18, dirigeant)** : contact (téléphone, courriel),
+  estimateur (simulation commencée, résultat consulté, à la nature du projet), détail des
+  réalisations, quiz, questions fréquentes. Événements Matomo par `src/scripts/suivi.ts`,
+  tableau dans `docs/STATISTIQUES.md`, décrits sur la page Confidentialité. Jamais de
+  montant, de réponse saisie ni de donnée personnelle.
 - Langue : français uniquement. Rien à prévoir pour l'anglais.
 - Aucun service tiers côté client : polices auto-hébergées, pas de GTM/GA, pas de captcha
   externe, pas de CDN tiers. Matomo est le seul script de mesure, servi depuis notre domaine.
