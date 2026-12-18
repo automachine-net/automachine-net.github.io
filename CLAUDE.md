@@ -47,6 +47,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   gérant. Titre de la page : « Contact » en grand. Pas de rubrique « par courrier »
   (« personne ne fait ça par courrier ») : l'adresse postale reste dans le pied de page.
   Téléphone et courriel à la même taille ; horaires sur une seule ligne.
+  **2026-12-18, dirigeant** : LinkedIn retiré de la page Contact (champ vidé dans
+  `site.json`, la rubrique réapparaît s'il est rempli). FAQ marquage CE : sur une machine
+  existante, c'est aussi nous, dès que nous sommes les derniers à intervenir dessus.
 - ~~Formulaire de contact~~ (abandonné) : script PHP, SMTP authentifié via un compte mail Infomaniak dédié
   (`site@` ou `noreply@`), jamais Microsoft 365. Destinataires dans un JSON éditable dans le CMS.
   Anti-spam : champ piège + limitation de fréquence, pas de captcha externe. Aucun stockage.
@@ -188,6 +191,11 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   titre de l'accueil le dit), ni les phrases de remplissage (« une même méthode », « nous vous
   dirons franchement… », « donc à toute épreuve »). Une fiche machine ne répète pas son
   résumé, affiché juste au-dessus. Pas de surtitre « Outil » : le fil d'Ariane le dit.
+- **Moins de « des » (2026-12-18, dirigeant)** : « ça fait trop indéfini et donc moins
+  fort ». Résumés des machines sans article (« Cellule robotisée qui… », « Bornes
+  interactives… ») ; titre du carrousel de l'accueil « Ce que nous avons construit » ; appel
+  de fin de la page Entreprise « Une tâche à automatiser ? ». Dépacking : la vision 3D est
+  dite nôtre (« Notre vision 3D les repère un à un »), capture de la vision en détail.
 - **Image d'entreprise (2026-12-17)** : Automachine doit paraître d'envergure. Pas de
   présentation nominative de l'équipe, pas de hiérarchie, rien qui souligne la petite
   taille. La photo de groupe de l'accueil, sans noms, suffit.
