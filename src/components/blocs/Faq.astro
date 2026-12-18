@@ -1,6 +1,7 @@
 ---
-// Bloc « questions fréquentes ». Chaque réponse se déplie. Sans JavaScript, les balises
-// <details> fonctionnent quand même : le contenu reste accessible.
+// Bloc « questions fréquentes ». Chaque réponse se déplie, en douceur (src/scripts/depliage.ts,
+// demandé par le dirigeant le 2026-12-18). Sans JavaScript, les balises <details>
+// fonctionnent quand même : le contenu reste accessible.
 import { marked } from '../../scripts/markdown';
 import { typo } from '../../scripts/typographie';
 import { classeFond as classeFond_ } from '../../scripts/blocs';
@@ -24,13 +25,24 @@ const classeFond = classeFond_(bloc.fond);
 				bloc.questions.map((q) => (
 					<details>
 						<summary>{typo(q.question)}</summary>
-						<div class="prose" set:html={marked(q.reponse)} />
+						<div class="faq__reponse">
+							<div class="prose" set:html={marked(q.reponse)} />
+						</div>
 					</details>
 				))
 			}
 		</div>
 	</div>
 </section>
+
+<script>
+	import { deplierEnDouceur } from '../../scripts/depliage';
+
+	document.querySelectorAll<HTMLDetailsElement>('.faq details').forEach((detail) => {
+		const reponse = detail.querySelector<HTMLElement>('.faq__reponse');
+		if (reponse) deplierEnDouceur(detail, reponse, { ouverture: 380, fermeture: 300 });
+	});
+</script>
 
 <style>
 	/* Colonne lisible, mais calée sur le bord gauche du contenu comme le reste de la page, et
@@ -67,9 +79,12 @@ const classeFond = classeFond_(bloc.fond);
 		border-right: 2px solid var(--bleu);
 		border-bottom: 2px solid var(--bleu);
 		transform: rotate(45deg);
-		transition: transform 0.2s;
+		transition:
+			transform 0.3s,
+			top 0.3s;
 	}
-	.faq details[open] summary::after {
+	/* La flèche se retourne dès le clic, y compris à la fermeture (data-fermeture). */
+	.faq details[open]:not([data-fermeture]) summary::after {
 		transform: rotate(-135deg);
 		top: 1.7rem;
 	}

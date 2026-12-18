@@ -155,6 +155,7 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 <script>
 	import { modeles, monterScene } from '../../scripts/filaire';
 	import { chargerVisionneuse } from '../../scripts/visionneuse';
+	import { deplierEnDouceur } from '../../scripts/depliage';
 
 	chargerVisionneuse();
 
@@ -174,57 +175,10 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 	ouvrirDetailVise();
 	window.addEventListener('hashchange', ouvrirDetailVise);
 
-	// Ouverture et fermeture du détail en douceur : la hauteur du contenu s'anime au lieu de
-	// sauter (dirigeant, 2026-12-18). Sans JavaScript, ou pour un visiteur qui a demandé
-	// moins d'animations, le détail s'ouvre d'un coup, comme un <details> ordinaire.
-	const moinsDAnimations = window.matchMedia('(prefers-reduced-motion: reduce)');
+	// Ouverture et fermeture du détail en douceur (règle commune : src/scripts/depliage.ts).
 	document.querySelectorAll<HTMLDetailsElement>('details.detail').forEach((detail) => {
-		const bouton = detail.querySelector('summary');
 		const contenu = detail.querySelector<HTMLElement>('.detail__contenu');
-		if (!bouton || !contenu) return;
-		let animation: Animation | null = null;
-
-		bouton.addEventListener('click', (evenement) => {
-			if (moinsDAnimations.matches) return;
-			evenement.preventDefault();
-			const fermeture = detail.hasAttribute('data-fermeture');
-			const ouvrir = !detail.open || fermeture;
-			// Hauteur affichée à cet instant, y compris au milieu d'une animation interrompue.
-			const depart = detail.open ? contenu.getBoundingClientRect().height : 0;
-			animation?.cancel();
-			contenu.style.overflow = 'hidden';
-
-			if (ouvrir) {
-				detail.removeAttribute('data-fermeture');
-				detail.open = true;
-				const fin = contenu.getBoundingClientRect().height;
-				animation = contenu.animate(
-					[
-						{ height: `${depart}px`, opacity: fin ? depart / fin : 0 },
-						{ height: `${fin}px`, opacity: 1 },
-					],
-					{ duration: 460, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
-				);
-			} else {
-				detail.setAttribute('data-fermeture', '');
-				animation = contenu.animate(
-					[
-						{ height: `${depart}px`, opacity: 1 },
-						{ height: '0px', opacity: 0 },
-					],
-					{ duration: 360, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
-				);
-			}
-			const enCours = animation;
-			enCours.onfinish = () => {
-				if (!ouvrir) {
-					detail.open = false;
-					detail.removeAttribute('data-fermeture');
-				}
-				contenu.style.overflow = '';
-				animation = null;
-			};
-		});
+		if (contenu) deplierEnDouceur(detail, contenu);
 	});
 </script>
 
