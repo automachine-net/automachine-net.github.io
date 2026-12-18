@@ -72,7 +72,8 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   montant, de réponse saisie ni de donnée personnelle.
   **Matomo en service (2026-12-18)** : https://stats.automachine.net/ (Manager Infomaniak,
   site à part), site n° 1, conformité CNIL appliquée, 180 jours, rapport mensuel au
-  dirigeant ; enregistrement DNS `stats` ajouté chez EX2 par leur support. Courrier
+  dirigeant (cinq tableaux, envoyé par SMTP Infomaniak avec un mot de passe d'appareil
+  de moreau@) ; enregistrement DNS `stats` ajouté chez EX2 par leur support. Courrier
   (vérifié le 2026-12-18) : MX vers `mta-gw.infomaniak.ch`, Mailinblack n'est plus sur le
   chemin ; seul reste son `include` dans le SPF, à retirer au déménagement de la zone. État et restes
   (http non redirigé, bloqueurs) dans `docs/STATISTIQUES.md`. Le dirigeant veut qu'à terme

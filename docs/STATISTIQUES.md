@@ -38,8 +38,20 @@ Tout ce qui suit a été fait le 2026-12-18.
 - Vie privée › Conformité : conformité CNIL appliquée à tous les sites ; tout est
   « conforme » sauf la désinscription, « inconnu » parce qu'elle se fait dans le site.
   Données détaillées conservées **180 jours**, journal des visites désactivé.
-- Rapport mensuel par courriel au dirigeant, le 1er du mois à 8 h : visites, durée, pages,
-  pages d'entrée, provenance, appareils, liens sortants, événements.
+- Rapport mensuel « automachine.net » par courriel au dirigeant, le 1er du mois à 8 h
+  (Personnel › Planifier des rapports). Cinq tableaux seulement, la première version à
+  douze ayant été jugée « bordélique » : récapitulatif des visites (courbe sur 12 mois),
+  titres des pages, canaux de provenance, actions des événements, type d'appareil. La mise
+  en page est celle de Matomo, non modifiable.
+- Envoi des courriels (Système › Paramètres généraux › Paramètres du serveur de courriels) :
+  par SMTP, `mail.infomaniak.com`, port 587, TLS, authentification Login, compte
+  moreau@automachine.net, expéditeur « Statistiques automachine.net ». Le mot de passe est
+  un **mot de passe d'appareil** créé par le dirigeant dans le Manager (adresse
+  moreau@ › Appareil connecté › « Matomo (statistiques du site) ») : le supprimer coupe
+  l'envoi sans toucher au vrai mot de passe. Sans SMTP, Matomo écrit depuis
+  `noreply@stats.automachine.net`, qui ne prouve pas son origine ; le DMARC du domaine
+  (`p=quarantine`) l'écarte, et l'essai n'est jamais arrivé. Rapport d'essai reçu le
+  2026-12-18 à 17 h 04.
 - Réglages du site remplis (`content/reglages/site.json`) : mesure en service.
 - Vérifié : page vue et événement reçus et comptés.
 
