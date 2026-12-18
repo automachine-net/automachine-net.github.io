@@ -11,8 +11,8 @@
   "email": "moreau@automachine.net",
   "linkedin_libelle": "",
   "linkedin": "",
-  "statistiques_actives": false,
-  "matomo_adresse": "",
-  "matomo_site": "",
-  "matomo_conservation": ""
+  "statistiques_actives": true,
+  "matomo_adresse": "https://stats.automachine.net/",
+  "matomo_site": "1",
+  "matomo_conservation": "180 jours"
 }
