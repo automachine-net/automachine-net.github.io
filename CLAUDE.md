@@ -145,6 +145,9 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   dans les dossiers clients : Festo, Keyence, KUKA, Stäubli (SVG pris sur leurs sites
   officiels ; Stäubli n'y publie qu'une version blanche, recolorée dans le bleu-vert de son
   propre site, #2A7288). Restent possibles : Norelem, Misumi.
+  **2026-12-18, dirigeant** : rangées pleines sur téléphone (trois logos par rangée) :
+  Yoteq retiré des clients (six logos), Wago et Fusion 360 retirés des marques (neuf).
+  Un logo ajouté laissera une rangée incomplète sur téléphone.
 - **Ton des textes (2026-12-17)** : professionnel et vendeur, phrases courtes, peu de
   texte. Pas de longues listes à puces dans un bloc « texte » : utiliser le bloc « cartes »
   (étapes numérotées, compétences, secteurs). **Trois formes distinctes** (2026-12-17, filets identiques
@@ -191,6 +194,17 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   titre de l'accueil le dit), ni les phrases de remplissage (« une même méthode », « nous vous
   dirons franchement… », « donc à toute épreuve »). Une fiche machine ne répète pas son
   résumé, affiché juste au-dessus. Pas de surtitre « Outil » : le fil d'Ariane le dit.
+- **Site léger (2026-12-18, dirigeant)** : « faire un site basse consommation et l'écrire
+  sur le site », « plus visible ». Polices variables déclarées une fois (elles étaient
+  téléchargées trois fois) ; cache long et compression dans `public/.htaccess`. Jauge en
+  tête du pied de page sur toutes les pages (`src/components/PoidsDeLaPage.astro`) : poids
+  de la page mesuré en direct par le navigateur, face à la page d'accueil médiane sur
+  téléphone (2 362 Ko, HTTP Archive, Web Almanac 2025, à mettre à jour à chaque édition).
+  Mesuré le 2026-12-18 : 80 à 400 Ko selon la page. Jamais « basse consommation », « vert »
+  ou « éco » seuls : un poids mesuré et sa source.
+- **Dépliages animés (2026-12-18)** : détail des réalisations et questions fréquentes
+  s'ouvrent en douceur (`src/scripts/depliage.ts`, règle commune). Encart de l'estimateur
+  sur Contact réduit à une ligne (« trop de texte » sur téléphone).
 - **Moins de « des » (2026-12-18, dirigeant)** : « ça fait trop indéfini et donc moins
   fort ». Résumés des machines sans article (« Cellule robotisée qui… », « Bornes
   interactives… ») ; titre du carrousel de l'accueil « Ce que nous avons construit » ; appel
