@@ -10,8 +10,8 @@ description: |
   Le tri et la valorisation des matières sont un axe de développement d’Automachine : des
   machines qui rendent possible, à l’échelle industrielle, ce qui se faisait à la main.
 caracteristiques: []
-image: /images/machines/ligne-depacking.jpg
-image_alt: Rendu 3D de la ligne de dépacking. Cellule robotisée fermée par des grilles de protection, convoyeurs d’entrée et de sortie, silhouette humaine pour l’échelle.
+image: /images/machines/ligne-depacking.png
+image_alt: Rendu 3D de la ligne de dépacking. Cellule robotisée derrière des protections transparentes, armoires électriques à gauche, trémie et convoyeur à droite, mannequin pour l’échelle.
 blocs:
   - type: galerie
     titre: En détail
