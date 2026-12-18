@@ -59,7 +59,9 @@ const dimensions = (chemin: string) => {
 	return { l: l.toFixed(2), h: h.toFixed(2), r };
 };
 // Rangées équilibrées : sept logos au plus par rangée pour les clients, six pour les marques
-// (11 → 6 + 5).
+// (9 → 5 + 4). Sur téléphone, trois par rangée : six clients et neuf marques forment des
+// rangées pleines (dirigeant, 2026-12-18 : Yoteq, Wago et Fusion 360 retirés pour cela ; un
+// logo ajouté laissera une rangée incomplète sur téléphone).
 const maxParRangee = marques ? 6 : 7;
 const rangees = Math.ceil(logos.length / maxParRangee) || 1;
 const parRangee = Math.ceil(logos.length / rangees) || 1;

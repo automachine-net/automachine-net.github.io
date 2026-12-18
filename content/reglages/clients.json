@@ -6,7 +6,6 @@
     { "nom": "EDF", "logo": "/images/clients/edf.png" },
     { "nom": "ESRF", "logo": "/images/clients/esrf.png" },
     { "nom": "Faiveley Transport", "logo": "/images/clients/faiveley-transport.png" },
-    { "nom": "SNCF", "logo": "/images/clients/sncf.png" },
-    { "nom": "Yoteq", "logo": "/images/clients/yoteq.png" }
+    { "nom": "SNCF", "logo": "/images/clients/sncf.png" }
   ]
 }
