@@ -99,6 +99,7 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 								<span class="detail__ouvrir">Voir le détail</span>
 								<span class="detail__fermer">Masquer le détail</span>
 							</summary>
+							<div class="detail__contenu">
 							<div class="prose detail__texte" set:html={marked(m.data.description)} />
 							{m.data.caracteristiques.length > 0 && (
 								<dl class="detail__technique">
@@ -129,6 +130,7 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 										</div>
 									</div>
 								))}
+							</div>
 						</details>
 					</div>
 				</div>
@@ -169,6 +171,59 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 	};
 	ouvrirDetailVise();
 	window.addEventListener('hashchange', ouvrirDetailVise);
+
+	// Ouverture et fermeture du détail en douceur : la hauteur du contenu s'anime au lieu de
+	// sauter (dirigeant, 2026-12-18). Sans JavaScript, ou pour un visiteur qui a demandé
+	// moins d'animations, le détail s'ouvre d'un coup, comme un <details> ordinaire.
+	const moinsDAnimations = window.matchMedia('(prefers-reduced-motion: reduce)');
+	document.querySelectorAll<HTMLDetailsElement>('details.detail').forEach((detail) => {
+		const bouton = detail.querySelector('summary');
+		const contenu = detail.querySelector<HTMLElement>('.detail__contenu');
+		if (!bouton || !contenu) return;
+		let animation: Animation | null = null;
+
+		bouton.addEventListener('click', (evenement) => {
+			if (moinsDAnimations.matches) return;
+			evenement.preventDefault();
+			const fermeture = detail.hasAttribute('data-fermeture');
+			const ouvrir = !detail.open || fermeture;
+			// Hauteur affichée à cet instant, y compris au milieu d'une animation interrompue.
+			const depart = detail.open ? contenu.getBoundingClientRect().height : 0;
+			animation?.cancel();
+			contenu.style.overflow = 'hidden';
+
+			if (ouvrir) {
+				detail.removeAttribute('data-fermeture');
+				detail.open = true;
+				const fin = contenu.getBoundingClientRect().height;
+				animation = contenu.animate(
+					[
+						{ height: `${depart}px`, opacity: fin ? depart / fin : 0 },
+						{ height: `${fin}px`, opacity: 1 },
+					],
+					{ duration: 380, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' },
+				);
+			} else {
+				detail.setAttribute('data-fermeture', '');
+				animation = contenu.animate(
+					[
+						{ height: `${depart}px`, opacity: 1 },
+						{ height: '0px', opacity: 0 },
+					],
+					{ duration: 300, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' },
+				);
+			}
+			const enCours = animation;
+			enCours.onfinish = () => {
+				if (!ouvrir) {
+					detail.open = false;
+					detail.removeAttribute('data-fermeture');
+				}
+				contenu.style.overflow = '';
+				animation = null;
+			};
+		});
+	});
 </script>
 
 <style>
@@ -239,12 +294,13 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 		display: grid;
 		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 		gap: clamp(1.5rem, 4vw, 3rem);
-		/* Texte centré face à l'image ; en haut dès que le détail est ouvert, pour que l'image
-		   ne bouge pas quand le texte s'allonge. */
+		/* Texte centré face à l'image. L'image reste en haut : quand le détail s'ouvre, le
+		   texte remonte peu à peu à mesure qu'il s'allonge, au lieu de sauter d'un coup
+		   (dirigeant, 2026-12-18 : « tout bouge », « cheap et brutal »). */
 		align-items: center;
 	}
-	.machine__interieur:has(.detail[open]) {
-		align-items: start;
+	.machine__visuel {
+		align-self: start;
 	}
 	@media (max-width: 860px) {
 		.machine__interieur {
@@ -338,6 +394,17 @@ const fondAppel = machines.length % 2 === 0 ? 'bloc--blanc' : 'bloc--clair';
 	}
 	.detail[open] .detail__fermer {
 		display: inline;
+	}
+	/* Pendant la fermeture animée, le bouton annonce déjà « Voir le détail ». */
+	.detail[data-fermeture] .detail__ouvrir {
+		display: inline;
+	}
+	.detail[data-fermeture] .detail__fermer {
+		display: none;
+	}
+	/* flow-root : les marges du contenu restent dedans, la hauteur animée est la vraie. */
+	.detail__contenu {
+		display: flow-root;
 	}
 	.detail__texte {
 		margin-top: 1.25rem;

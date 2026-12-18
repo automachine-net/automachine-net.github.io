@@ -1,6 +1,6 @@
 ---
 nom: Banc de test de coupleurs ferroviaires
-ordre: 6
+ordre: 7
 secteur: Bancs de test
 resume: Un banc hydraulique qui vérifie le verrouillage des coupleurs de trains.
 description: |

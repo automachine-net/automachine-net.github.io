@@ -27,11 +27,11 @@ blocs:
     machines:
       - ligne-depacking
       - bobineuse-rubans-supraconducteurs
-      - bobineuse-tension-regulee
-      - elevateur-pneumatique-atex
       - cabine-peinture-robotisee
-      - banc-test-coupleurs
       - bornes-distribution-livres
+      - elevateur-pneumatique-atex
+      - bobineuse-tension-regulee
+      - banc-test-coupleurs
       - bornes-enquete-satisfaction
   - type: texte-image
     titre: Le bureau d’études et l’atelier ne font qu’un

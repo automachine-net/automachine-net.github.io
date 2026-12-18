@@ -18,8 +18,8 @@ blocs:
     titre: En détail
     colonnes: 2
     images:
+      - image: /images/machines/bobineuse-rubans-ensemble.jpg
+        alt: L’installation complète chez le client. Enceinte grillagée aux montants jaunes, modules de bobinage et armoire de commande, avec des personnes autour pour l’échelle.
       - image: /images/machines/bobineuse-rubans-galette.jpg
         alt: Galette de ruban cuivré bobinée, sur son support.
-      - image: /images/machines/bobineuse-rubans-engrenages.jpg
-        alt: Engrenages et arbres de l’entraînement d’un module.
 ---

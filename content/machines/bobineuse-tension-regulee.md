@@ -1,6 +1,6 @@
 ---
 nom: Bobineuse à tension régulée
-ordre: 3
+ordre: 6
 secteur: Recherche
 resume: Une bobineuse de fil supraconducteur dont la tension reste constante du premier au dernier tour.
 description: |

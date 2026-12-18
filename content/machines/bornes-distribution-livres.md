@@ -1,6 +1,6 @@
 ---
 nom: Bornes de distribution de livres
-ordre: 7
+ordre: 4
 secteur: Tertiaire et grand public
 resume: Des bornes en libre-service qui prêtent ou vendent jusqu’à 300 livres et bandes dessinées chacune.
 description: |

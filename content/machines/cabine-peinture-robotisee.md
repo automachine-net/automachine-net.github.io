@@ -1,6 +1,6 @@
 ---
 nom: Cabine de peinture robotisée
-ordre: 5
+ordre: 3
 secteur: Industrie
 resume: Une cabine où un robot industriel applique les revêtements sur des pièces.
 description: |

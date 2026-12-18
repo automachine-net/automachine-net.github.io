@@ -1,6 +1,6 @@
 ---
 nom: Équipement de chargement en zone ATEX
-ordre: 4
+ordre: 5
 secteur: Chimie
 resume: Des élévateurs pneumatiques, des tables pivotantes et une trémie pour charger des réacteurs en atmosphère explosive.
 description: |
