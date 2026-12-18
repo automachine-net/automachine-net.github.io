@@ -203,7 +203,12 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   peinture robotisée, banc de test de coupleurs, bornes de livres, bornes d'enquête. Faits
   tirés de l'ancien site et des dossiers clients uniquement. Photos recadrées pour ôter les
   marquages clients quand c'est possible ; restent visibles les logos SNCF et Yoteq sur les
-  bornes (leurs propres produits), **gardés par décision du dirigeant**. Un rendu PNG détouré s'affiche en entier, une photo JPG
+  bornes (leurs propres produits), **gardés par décision du dirigeant**.
+  **2026-12-18, dirigeant** : « je me fous que le nom d'un client apparaisse sur une photo si
+  la photo est belle ». Un nom ou un logo de client visible n'est plus un motif d'écarter ou
+  de recadrer une belle photo. Les textes, eux, restent au secteur, sans nom de client.
+  Sélection de photos par machine dans `ressources/images-candidates/` (hors dépôt), à
+  choisir et retoucher par le dirigeant. Un rendu PNG détouré s'affiche en entier, une photo JPG
   remplit son cadre (liste des machines et carrousel).
 - **Illustrations de secteurs fournies : écartées.** Vectoriels d'aspect banque d'images,
   vingt à quarante couleurs hors palette, correspondant à l'anti-référence du brief.
