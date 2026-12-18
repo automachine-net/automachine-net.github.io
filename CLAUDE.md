@@ -70,6 +70,11 @@ Ce fichier condense les décisions prises par le dirigeant. Elles ne se rediscut
   réalisations, quiz, questions fréquentes. Événements Matomo par `src/scripts/suivi.ts`,
   tableau dans `docs/STATISTIQUES.md`, décrits sur la page Confidentialité. Jamais de
   montant, de réponse saisie ni de donnée personnelle.
+  **Matomo en service (2026-12-18)** : https://stats.automachine.net/ (Manager Infomaniak,
+  site à part), site n° 1, conformité CNIL appliquée, 180 jours, rapport mensuel au
+  dirigeant ; enregistrement DNS `stats` ajouté chez EX2 par leur support. État et restes
+  (http non redirigé, bloqueurs) dans `docs/STATISTIQUES.md`. Le dirigeant veut qu'à terme
+  plus rien ne reste chez EX2 (zone DNS, domaine, ancien hébergement, service « Perso »).
   **GoatCounter écarté (2026-12-18, dirigeant : « On garde Matomo »)** : script bien plus
   léger (3 Ko compressé contre 22 Ko pour `matomo.js`, mesuré le même jour), mais la
   version en ligne est un service tiers payant pour un usage commercial, et la version

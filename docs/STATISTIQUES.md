@@ -22,7 +22,37 @@ l'est, pour ne pas mélanger les visites d'essai et les vraies.
 - Quelques actions sont comptées en plus des pages vues (voir plus bas, « Actions
   suivies »).
 
-## Ce qu'il reste à faire, une fois le site en ligne chez Infomaniak
+## État au 2026-12-18 : en service
+
+Tout ce qui suit a été fait le 2026-12-18.
+
+- Matomo 5.14.2 installé par le Manager Infomaniak sur **https://stats.automachine.net/**
+  (site à part de l'hébergement, dossier `/sites/stats.automachine.net`), certificat
+  Let's Encrypt gratuit. La première installation est restée bloquée tant que l'adresse
+  n'existait pas dans le DNS : il faut créer l'enregistrement **avant** d'installer.
+- Enregistrement DNS `stats` (A, 185.176.225.73) ajouté chez EX2 par leur support : la
+  zone refusait toute modification (TXT de `automachine.net` avec des TTL différents).
+- Site n° **1** « Automachine » : https://automachine.net et https://www.automachine.net,
+  Europe/Paris, euro, suivi limité à ces adresses, pas de recherche interne. Une adresse IP
+  (86.218.130.18) était exclue d'office à l'installation, origine inconnue.
+- Vie privée › Conformité : conformité CNIL appliquée à tous les sites ; tout est
+  « conforme » sauf la désinscription, « inconnu » parce qu'elle se fait dans le site.
+  Données détaillées conservées **180 jours**, journal des visites désactivé.
+- Rapport mensuel par courriel au dirigeant, le 1er du mois à 8 h : visites, durée, pages,
+  pages d'entrée, provenance, appareils, liens sortants, événements.
+- Réglages du site remplis (`content/reglages/site.json`) : mesure en service.
+- Vérifié : page vue et événement reçus et comptés.
+
+Restent :
+
+- l'adresse en `http://` ne bascule pas vers `https://` (aucune option dans le Manager pour
+  ce site) : à faire par un `.htaccess` dans le dossier de Matomo, par FTP ;
+- les bloqueurs de publicité (extensions de navigateur) bloquent `matomo.js` : ces
+  visiteurs-là ne sont pas comptés ;
+- s'il manque des chiffres dans les rapports, programmer l'archivage (`core:archive`) dans
+  le planificateur de tâches du Manager.
+
+## Marche à suivre (pour mémoire, ou pour une réinstallation)
 
 Les noms de menus ci-dessous viennent des guides d'Infomaniak et de Matomo à la date
 d'écriture (2026-12-18) : ils peuvent avoir changé, se fier à ce qui s'affiche.
